@@ -12,9 +12,10 @@
   const items = [];
   for (const r of releases) {
     items.push({type: r.product, title: r.name,
+      badge: r.latest ? 'LATEST' : r.latestLts ? 'LATEST LTS' : '',
       sub: [r.date, r.kind === 'major' ? 'feature release' : r.kind, r.lts && 'LTS', r.featured && '✨ slideshow'].filter(Boolean).join(' · '),
       href: r.featured ? `index.html#${r.id}` : `timeline.html#${r.id}`,
-      hay: `${r.name} ${r.label} ${r.version} ${r.date} ${r.product === 'ums' ? 'ums' : 'os'} ${r.lts ? 'lts' : ''}`.toLowerCase(), w: 1});
+      hay: `${r.name} ${r.label} ${r.version} ${r.date} ${r.product === 'ums' ? 'ums' : 'os'} ${r.lts ? 'lts' : ''} ${r.latest || r.latestLts ? 'latest newest current' : ''}`.toLowerCase(), w: 1});
   }
   for (const f of featured) {
     f.slides.forEach((s, i) => {
@@ -55,7 +56,7 @@
   function render() {
     hits = search(q.value); sel = Math.min(sel, Math.max(hits.length - 1, 0));
     res.innerHTML = hits.length ? hits.map((h, i) => `<li role="option" id="qr${i}" aria-selected="${i === sel}" data-i="${i}" class="${i === sel ? 'on' : ''}">
-      <span class="qt ${h.type}">${LABEL[h.type]}</span><span class="qm"><b class="${h.mono ? 'mono' : ''}">${esc(h.title)}</b><small>${esc(h.sub)}</small></span></li>`).join('')
+      <span class="qt ${h.type}">${LABEL[h.type]}</span><span class="qm"><b class="${h.mono ? 'mono' : ''}">${esc(h.title)}${h.badge ? `<span class="badge latest">${h.badge}</span>` : ''}</b><small>${esc(h.sub)}</small></span></li>`).join('')
       : '<li class="none">No matches</li>';
     q.setAttribute('aria-activedescendant', hits.length ? 'qr' + sel : '');
   }

@@ -72,6 +72,13 @@ def latest(product, lts=None):
     return next(r for r in releases if r["product"] == product and (lts is None or r["lts"] == lts))
 
 
+# Newest by date per product (and newest IGEL OS LTS), flagged on every release
+LATEST = {"os": latest("os"), "osLts": latest("os", True), "ums": latest("ums")}
+for r in releases:
+    r["latest"] = r is LATEST["os"] or r is LATEST["ums"]
+    r["latestLts"] = r is LATEST["osLts"]
+
+
 # Keep the previous timestamp when nothing but the timestamp would change
 generated = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 prev_rel, prev_feat = SITE / "api" / "releases.json", SITE / "api" / "featured.json"
@@ -99,7 +106,7 @@ meta = {"generated": generated, "version": VERSION, "base": BASE}
 dump("api/releases.json", {**meta, "count": len(releases), "releases": releases})
 dump("api/os.json", [r for r in releases if r["product"] == "os"])
 dump("api/ums.json", [r for r in releases if r["product"] == "ums"])
-dump("api/latest.json", {**meta, "os": latest("os"), "osLts": latest("os", True), "ums": latest("ums")})
+dump("api/latest.json", {**meta, **LATEST})
 dump("api/featured.json", featured)
 
 
@@ -149,7 +156,8 @@ dump("feed.json", {
                "tags": [r["product"], r["kind"]] + (["lts"] if r["lts"] else [])} for r in releases]})
 
 write("data.js", "window.IGEL=" + json.dumps(
-    {**meta, "releases": releases, "featured": featured}, ensure_ascii=False) + ";\n")
+    {**meta, "releases": releases, "featured": featured,
+     "latest": {k: v["id"] for k, v in LATEST.items()}}, ensure_ascii=False) + ";\n")
 
 # Stamp the version into every page footer so it also shows without JavaScript
 stamp = f'<a class="ver" href="{REPO}/blob/main/CHANGELOG.md">v{VERSION}</a>'

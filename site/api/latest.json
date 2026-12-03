@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03T02:44:53Z",
+  "generated": "2026-12-03T02:52:56Z",
   "version": "0.6.0",
   "base": "https://igel.graa.dev/",
   "os": {
@@ -11,7 +11,9 @@
     "date": "2026-11-20",
     "kind": "hotfix",
     "lts": false,
-    "url": "https://app.igel.com/"
+    "url": "https://app.igel.com/",
+    "latest": true,
+    "latestLts": false
   },
   "osLts": {
     "id": "os-12.8.4-pr3",
@@ -22,7 +24,9 @@
     "date": "2026-11-13",
     "kind": "hotfix",
     "lts": true,
-    "url": "https://app.igel.com/"
+    "url": "https://app.igel.com/",
+    "latest": false,
+    "latestLts": true
   },
   "ums": {
     "id": "ums-12.15.110",
@@ -33,6 +37,8 @@
     "date": "2026-11-27",
     "kind": "patch",
     "lts": false,
-    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-15-110"
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-15-110",
+    "latest": true,
+    "latestLts": false
   }
 }

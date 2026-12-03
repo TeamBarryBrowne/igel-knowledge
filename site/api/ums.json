@@ -8,7 +8,9 @@
     "date": "2026-11-27",
     "kind": "patch",
     "lts": false,
-    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-15-110"
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-15-110",
+    "latest": true,
+    "latestLts": false
   },
   {
     "id": "ums-12.15.100",
@@ -26,7 +28,9 @@
       "IGEL Managed Hypervisor VM operations",
       "Admin settings as configuration",
       "Quick Search, FIPS badges & new navigation"
-    ]
+    ],
+    "latest": false,
+    "latestLts": false
   },
   {
     "id": "ums-12.14.120",
@@ -37,7 +41,9 @@
     "date": "2026-11-11",
     "kind": "patch",
     "lts": false,
-    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-14-120"
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-14-120",
+    "latest": false,
+    "latestLts": false
   },
   {
     "id": "ums-12.13.140",
@@ -48,7 +54,9 @@
     "date": "2026-11-11",
     "kind": "patch",
     "lts": false,
-    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-13-140"
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-13-140",
+    "latest": false,
+    "latestLts": false
   },
   {
     "id": "ums-12.14.110",
@@ -59,7 +67,9 @@
     "date": "2026-10-08",
     "kind": "patch",
     "lts": false,
-    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-14-110"
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-14-110",
+    "latest": false,
+    "latestLts": false
   },
   {
     "id": "ums-12.13.130",
@@ -70,7 +80,9 @@
     "date": "2026-10-08",
     "kind": "patch",
     "lts": false,
-    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-13-130"
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-13-130",
+    "latest": false,
+    "latestLts": false
   },
   {
     "id": "ums-12.14.100",
@@ -87,7 +99,9 @@
       "Update on Shutdown",
       "Calmer App Portal sync",
       "BC&DR Emergency Mode is fully logged"
-    ]
+    ],
+    "latest": false,
+    "latestLts": false
   },
   {
     "id": "ums-12.13.120",
@@ -98,7 +112,9 @@
     "date": "2026-09-09",
     "kind": "patch",
     "lts": false,
-    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-13-120"
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-13-120",
+    "latest": false,
+    "latestLts": false
   },
   {
     "id": "ums-12.13.110",
@@ -109,7 +125,9 @@
     "date": "2026-08-20",
     "kind": "patch",
     "lts": false,
-    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-13-110"
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-13-110",
+    "latest": false,
+    "latestLts": false
   },
   {
     "id": "ums-12.13.100",
@@ -120,7 +138,9 @@
     "date": "2026-07-31",
     "kind": "major",
     "lts": false,
-    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-13-100"
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-13-100",
+    "latest": false,
+    "latestLts": false
   },
   {
     "id": "ums-12.12.110",
@@ -131,7 +151,9 @@
     "date": "2026-07-02",
     "kind": "patch",
     "lts": false,
-    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-12-110"
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-12-110",
+    "latest": false,
+    "latestLts": false
   },
   {
     "id": "ums-12.12.100",
@@ -142,7 +164,9 @@
     "date": "2026-06-10",
     "kind": "major",
     "lts": false,
-    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-12-100"
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-12-100",
+    "latest": false,
+    "latestLts": false
   },
   {
     "id": "ums-12.11.110",
@@ -153,7 +177,9 @@
     "date": "2026-04-15",
     "kind": "patch",
     "lts": false,
-    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-11-110"
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-11-110",
+    "latest": false,
+    "latestLts": false
   },
   {
     "id": "ums-12.11.100",
@@ -164,7 +190,9 @@
     "date": "2026-03-31",
     "kind": "major",
     "lts": false,
-    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-11-100"
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-11-100",
+    "latest": false,
+    "latestLts": false
   },
   {
     "id": "ums-12.10.100",
@@ -175,7 +203,9 @@
     "date": "2026-01-15",
     "kind": "major",
     "lts": false,
-    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-10-100"
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-10-100",
+    "latest": false,
+    "latestLts": false
   },
   {
     "id": "ums-12.09.110",
@@ -186,7 +216,9 @@
     "date": "2025-09-23",
     "kind": "patch",
     "lts": false,
-    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-09-110"
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-09-110",
+    "latest": false,
+    "latestLts": false
   },
   {
     "id": "ums-12.09.100",
@@ -197,7 +229,9 @@
     "date": "2025-08-26",
     "kind": "major",
     "lts": false,
-    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-09-100"
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-09-100",
+    "latest": false,
+    "latestLts": false
   },
   {
     "id": "ums-12.08.130",
@@ -208,7 +242,9 @@
     "date": "2025-07-14",
     "kind": "patch",
     "lts": false,
-    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-08-130"
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-08-130",
+    "latest": false,
+    "latestLts": false
   },
   {
     "id": "ums-12.08.120",
@@ -219,7 +255,9 @@
     "date": "2025-06-30",
     "kind": "patch",
     "lts": false,
-    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-08-120"
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-08-120",
+    "latest": false,
+    "latestLts": false
   },
   {
     "id": "ums-12.08.110",
@@ -230,7 +268,9 @@
     "date": "2025-06-17",
     "kind": "patch",
     "lts": false,
-    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-08-110"
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-08-110",
+    "latest": false,
+    "latestLts": false
   },
   {
     "id": "ums-12.08.100",
@@ -241,7 +281,9 @@
     "date": "2025-05-27",
     "kind": "major",
     "lts": false,
-    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-08-100"
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-08-100",
+    "latest": false,
+    "latestLts": false
   },
   {
     "id": "ums-12.07.110",
@@ -252,7 +294,9 @@
     "date": "2025-04-24",
     "kind": "patch",
     "lts": false,
-    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-07-110"
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-07-110",
+    "latest": false,
+    "latestLts": false
   },
   {
     "id": "ums-12.07.100",
@@ -263,7 +307,9 @@
     "date": "2025-03-06",
     "kind": "major",
     "lts": false,
-    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-07-100"
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-07-100",
+    "latest": false,
+    "latestLts": false
   },
   {
     "id": "ums-12.06.120",
@@ -274,7 +320,9 @@
     "date": "2025-01-16",
     "kind": "patch",
     "lts": false,
-    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-06-120"
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-06-120",
+    "latest": false,
+    "latestLts": false
   },
   {
     "id": "ums-12.06.110",
@@ -285,7 +333,9 @@
     "date": "2024-12-10",
     "kind": "patch",
     "lts": false,
-    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-06-110"
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-06-110",
+    "latest": false,
+    "latestLts": false
   },
   {
     "id": "ums-12.06.100",
@@ -296,7 +346,9 @@
     "date": "2024-10-24",
     "kind": "major",
     "lts": false,
-    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-06-100"
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-06-100",
+    "latest": false,
+    "latestLts": false
   },
   {
     "id": "ums-12.05.130",
@@ -307,7 +359,9 @@
     "date": "2024-08-27",
     "kind": "patch",
     "lts": false,
-    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-05-130"
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-05-130",
+    "latest": false,
+    "latestLts": false
   },
   {
     "id": "ums-12.05.120",
@@ -318,7 +372,9 @@
     "date": "2024-07-31",
     "kind": "patch",
     "lts": false,
-    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-05-120"
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-05-120",
+    "latest": false,
+    "latestLts": false
   },
   {
     "id": "ums-12.05.110",
@@ -329,7 +385,9 @@
     "date": "2024-07-22",
     "kind": "patch",
     "lts": false,
-    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-05-110"
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-05-110",
+    "latest": false,
+    "latestLts": false
   },
   {
     "id": "ums-12.05.100",
@@ -340,7 +398,9 @@
     "date": "2024-07-15",
     "kind": "major",
     "lts": false,
-    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-05-100"
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-05-100",
+    "latest": false,
+    "latestLts": false
   },
   {
     "id": "ums-12.04.120",
@@ -351,7 +411,9 @@
     "date": "2024-05-21",
     "kind": "patch",
     "lts": false,
-    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-04-120"
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-04-120",
+    "latest": false,
+    "latestLts": false
   },
   {
     "id": "ums-12.04.110",
@@ -362,7 +424,9 @@
     "date": "2024-04-23",
     "kind": "patch",
     "lts": false,
-    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-04-110"
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-04-110",
+    "latest": false,
+    "latestLts": false
   },
   {
     "id": "ums-12.04.100",
@@ -373,7 +437,9 @@
     "date": "2024-04-09",
     "kind": "major",
     "lts": false,
-    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-04-100"
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-04-100",
+    "latest": false,
+    "latestLts": false
   },
   {
     "id": "ums-12.03.110",
@@ -384,7 +450,9 @@
     "date": "2024-02-05",
     "kind": "patch",
     "lts": false,
-    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-03-110"
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-03-110",
+    "latest": false,
+    "latestLts": false
   },
   {
     "id": "ums-12.03.100",
@@ -395,7 +463,9 @@
     "date": "2023-12-13",
     "kind": "major",
     "lts": false,
-    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-03-100"
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-03-100",
+    "latest": false,
+    "latestLts": false
   },
   {
     "id": "ums-12.02.130",
@@ -406,7 +476,9 @@
     "date": "2023-11-10",
     "kind": "patch",
     "lts": false,
-    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-02-130"
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-02-130",
+    "latest": false,
+    "latestLts": false
   },
   {
     "id": "ums-12.02.120",
@@ -417,7 +489,9 @@
     "date": "2023-09-19",
     "kind": "patch",
     "lts": false,
-    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-02-120"
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-02-120",
+    "latest": false,
+    "latestLts": false
   },
   {
     "id": "ums-12.02.110",
@@ -428,7 +502,9 @@
     "date": "2023-08-16",
     "kind": "patch",
     "lts": false,
-    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-02-110"
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-02-110",
+    "latest": false,
+    "latestLts": false
   },
   {
     "id": "ums-12.02.100",
@@ -439,7 +515,9 @@
     "date": "2023-07-31",
     "kind": "major",
     "lts": false,
-    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-02-100"
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-02-100",
+    "latest": false,
+    "latestLts": false
   },
   {
     "id": "ums-12.01.110",
@@ -450,6 +528,8 @@
     "date": "2023-04-18",
     "kind": "patch",
     "lts": false,
-    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-01-110"
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-01-110",
+    "latest": false,
+    "latestLts": false
   }
 ]

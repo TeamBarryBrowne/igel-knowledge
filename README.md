@@ -6,6 +6,7 @@ What's new in **IGEL OS 12** and **IGEL UMS 12**: feature slideshows, a release 
 
 ## ✨ Features
 
+- 🏷️ **Latest**: cards for the newest IGEL OS, IGEL OS LTS and UMS release. These releases are also marked LATEST on the timeline and in search.
 - 🎞️ **Highlights**: a slideshow per feature release that covers what changed, why it matters, and how to enable it (UMS profile paths, IMI REST API, PowerShell, IGEL OS shell). Each slide links to its source.
 - 🗓️ **Timeline**: every OS and UMS 12 release, with stats and a year-by-year list.
 - 🔎 **Search**: press <kbd>/</kbd> or <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd>, then <kbd>↑</kbd>/<kbd>↓</kbd> and <kbd>Enter</kbd>. <kbd>Esc</kbd> closes it. It searches releases, slides and registry keys.
@@ -19,9 +20,11 @@ What's new in **IGEL OS 12** and **IGEL UMS 12**: feature slideshows, a release 
 | --- | --- |
 | `/api/releases.json` | All releases (OS + UMS) |
 | `/api/os.json`, `/api/ums.json` | Per product |
-| `/api/latest.json` | Latest OS and UMS |
+| `/api/latest.json` | 🏷️ Latest IGEL OS, IGEL OS LTS and UMS (`os`, `osLts`, `ums`) |
 | `/api/featured.json` | Curated slides |
 | `/feed.xml`, `/feed.json` | RSS 2.0 / JSON Feed |
+
+Every release also has `latest` (newest OS / UMS) and `latestLts` (newest OS LTS) booleans.
 
 ```powershell
 (Invoke-RestMethod https://igel.graa.dev/api/latest.json).os

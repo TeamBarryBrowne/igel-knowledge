@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03T02:44:53Z",
+  "generated": "2026-12-03T02:52:56Z",
   "version": "0.6.0",
   "base": "https://igel.graa.dev/",
   "count": 93,
@@ -13,7 +13,9 @@
       "date": "2026-11-27",
       "kind": "patch",
       "lts": false,
-      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-15-110"
+      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-15-110",
+      "latest": true,
+      "latestLts": false
     },
     {
       "id": "os-12.10.1-pr2",
@@ -24,7 +26,9 @@
       "date": "2026-11-20",
       "kind": "hotfix",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": true,
+      "latestLts": false
     },
     {
       "id": "ums-12.15.100",
@@ -42,7 +46,9 @@
         "IGEL Managed Hypervisor VM operations",
         "Admin settings as configuration",
         "Quick Search, FIPS badges & new navigation"
-      ]
+      ],
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.8.4-pr3",
@@ -53,7 +59,9 @@
       "date": "2026-11-13",
       "kind": "hotfix",
       "lts": true,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": true
     },
     {
       "id": "ums-12.14.120",
@@ -64,7 +72,9 @@
       "date": "2026-11-11",
       "kind": "patch",
       "lts": false,
-      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-14-120"
+      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-14-120",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "ums-12.13.140",
@@ -75,7 +85,9 @@
       "date": "2026-11-11",
       "kind": "patch",
       "lts": false,
-      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-13-140"
+      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-13-140",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.10.1-pr1",
@@ -86,7 +98,9 @@
       "date": "2026-11-11",
       "kind": "hotfix",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.8.4-pr2",
@@ -97,7 +111,9 @@
       "date": "2026-10-26",
       "kind": "hotfix",
       "lts": true,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.10.1",
@@ -108,7 +124,9 @@
       "date": "2026-10-26",
       "kind": "patch",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.10.0-pr3",
@@ -119,7 +137,9 @@
       "date": "2026-10-23",
       "kind": "hotfix",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.10.0-pr2",
@@ -130,7 +150,9 @@
       "date": "2026-10-12",
       "kind": "hotfix",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "ums-12.14.110",
@@ -141,7 +163,9 @@
       "date": "2026-10-08",
       "kind": "patch",
       "lts": false,
-      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-14-110"
+      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-14-110",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "ums-12.13.130",
@@ -152,7 +176,9 @@
       "date": "2026-10-08",
       "kind": "patch",
       "lts": false,
-      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-13-130"
+      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-13-130",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.8.4",
@@ -163,7 +189,9 @@
       "date": "2026-09-29",
       "kind": "patch",
       "lts": true,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "ums-12.14.100",
@@ -180,7 +208,9 @@
         "Update on Shutdown",
         "Calmer App Portal sync",
         "BC&DR Emergency Mode is fully logged"
-      ]
+      ],
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "ums-12.13.120",
@@ -191,7 +221,9 @@
       "date": "2026-09-09",
       "kind": "patch",
       "lts": false,
-      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-13-120"
+      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-13-120",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.10.0-pr1",
@@ -202,7 +234,9 @@
       "date": "2026-09-01",
       "kind": "hotfix",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.8.3",
@@ -213,7 +247,9 @@
       "date": "2026-08-21",
       "kind": "patch",
       "lts": true,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "ums-12.13.110",
@@ -224,7 +260,9 @@
       "date": "2026-08-20",
       "kind": "patch",
       "lts": false,
-      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-13-110"
+      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-13-110",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "ums-12.13.100",
@@ -235,7 +273,9 @@
       "date": "2026-07-31",
       "kind": "major",
       "lts": false,
-      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-13-100"
+      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-13-100",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.10.0",
@@ -254,7 +294,9 @@
         "Disable default repositories",
         "Windows Server 2025 PKINIT & GPG smartcards",
         "Bluetooth allow list by Manufacturer ID or Service UUID"
-      ]
+      ],
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "ums-12.12.110",
@@ -265,7 +307,9 @@
       "date": "2026-07-02",
       "kind": "patch",
       "lts": false,
-      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-12-110"
+      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-12-110",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.9.0-pr3",
@@ -276,7 +320,9 @@
       "date": "2026-06-24",
       "kind": "hotfix",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.8.2-pr1",
@@ -287,7 +333,9 @@
       "date": "2026-06-17",
       "kind": "hotfix",
       "lts": true,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.9.0-pr2",
@@ -298,7 +346,9 @@
       "date": "2026-06-16",
       "kind": "hotfix",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.8.2",
@@ -309,7 +359,9 @@
       "date": "2026-06-11",
       "kind": "patch",
       "lts": true,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "ums-12.12.100",
@@ -320,7 +372,9 @@
       "date": "2026-06-10",
       "kind": "major",
       "lts": false,
-      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-12-100"
+      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-12-100",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.9.0-pr1",
@@ -331,7 +385,9 @@
       "date": "2026-06-10",
       "kind": "hotfix",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.9.0",
@@ -351,7 +407,9 @@
         "modify_osc_image: build your own installer",
         "Smartcard username hint",
         "Persona Profiles & HTTPS peer updates"
-      ]
+      ],
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.8.1",
@@ -362,7 +420,9 @@
       "date": "2026-04-29",
       "kind": "patch",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "ums-12.11.110",
@@ -373,7 +433,9 @@
       "date": "2026-04-15",
       "kind": "patch",
       "lts": false,
-      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-11-110"
+      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-11-110",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.8.0",
@@ -384,7 +446,9 @@
       "date": "2026-04-08",
       "kind": "major",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.7.6",
@@ -395,7 +459,9 @@
       "date": "2026-04-08",
       "kind": "patch",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "ums-12.11.100",
@@ -406,7 +472,9 @@
       "date": "2026-03-31",
       "kind": "major",
       "lts": false,
-      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-11-100"
+      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-11-100",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.7.5",
@@ -417,7 +485,9 @@
       "date": "2026-02-09",
       "kind": "patch",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "ums-12.10.100",
@@ -428,7 +498,9 @@
       "date": "2026-01-15",
       "kind": "major",
       "lts": false,
-      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-10-100"
+      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-10-100",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.7.4",
@@ -439,7 +511,9 @@
       "date": "2025-12-09",
       "kind": "patch",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.7.3",
@@ -450,7 +524,9 @@
       "date": "2025-10-28",
       "kind": "patch",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.7.2-pr1",
@@ -461,7 +537,9 @@
       "date": "2025-09-30",
       "kind": "hotfix",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.7.2",
@@ -472,7 +550,9 @@
       "date": "2025-09-29",
       "kind": "patch",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "ums-12.09.110",
@@ -483,7 +563,9 @@
       "date": "2025-09-23",
       "kind": "patch",
       "lts": false,
-      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-09-110"
+      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-09-110",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "ums-12.09.100",
@@ -494,7 +576,9 @@
       "date": "2025-08-26",
       "kind": "major",
       "lts": false,
-      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-09-100"
+      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-09-100",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.7.1-pr1",
@@ -505,7 +589,9 @@
       "date": "2025-07-29",
       "kind": "hotfix",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "ums-12.08.130",
@@ -516,7 +602,9 @@
       "date": "2025-07-14",
       "kind": "patch",
       "lts": false,
-      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-08-130"
+      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-08-130",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "ums-12.08.120",
@@ -527,7 +615,9 @@
       "date": "2025-06-30",
       "kind": "patch",
       "lts": false,
-      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-08-120"
+      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-08-120",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.7.1",
@@ -538,7 +628,9 @@
       "date": "2025-06-25",
       "kind": "patch",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "ums-12.08.110",
@@ -549,7 +641,9 @@
       "date": "2025-06-17",
       "kind": "patch",
       "lts": false,
-      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-08-110"
+      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-08-110",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.7.0",
@@ -560,7 +654,9 @@
       "date": "2025-06-04",
       "kind": "major",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "ums-12.08.100",
@@ -571,7 +667,9 @@
       "date": "2025-05-27",
       "kind": "major",
       "lts": false,
-      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-08-100"
+      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-08-100",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "ums-12.07.110",
@@ -582,7 +680,9 @@
       "date": "2025-04-24",
       "kind": "patch",
       "lts": false,
-      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-07-110"
+      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-07-110",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.6.1-pr1",
@@ -593,7 +693,9 @@
       "date": "2025-04-14",
       "kind": "hotfix",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.6.1",
@@ -604,7 +706,9 @@
       "date": "2025-03-24",
       "kind": "patch",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "ums-12.07.100",
@@ -615,7 +719,9 @@
       "date": "2025-03-06",
       "kind": "major",
       "lts": false,
-      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-07-100"
+      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-07-100",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.6.0-pr2",
@@ -626,7 +732,9 @@
       "date": "2025-03-04",
       "kind": "hotfix",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.6.0",
@@ -637,7 +745,9 @@
       "date": "2025-02-10",
       "kind": "major",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "ums-12.06.120",
@@ -648,7 +758,9 @@
       "date": "2025-01-16",
       "kind": "patch",
       "lts": false,
-      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-06-120"
+      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-06-120",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.5.2",
@@ -659,7 +771,9 @@
       "date": "2024-12-16",
       "kind": "patch",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "ums-12.06.110",
@@ -670,7 +784,9 @@
       "date": "2024-12-10",
       "kind": "patch",
       "lts": false,
-      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-06-110"
+      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-06-110",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.5.1",
@@ -681,7 +797,9 @@
       "date": "2024-11-12",
       "kind": "patch",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "ums-12.06.100",
@@ -692,7 +810,9 @@
       "date": "2024-10-24",
       "kind": "major",
       "lts": false,
-      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-06-100"
+      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-06-100",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.5.0",
@@ -703,7 +823,9 @@
       "date": "2024-09-20",
       "kind": "major",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "ums-12.05.130",
@@ -714,7 +836,9 @@
       "date": "2024-08-27",
       "kind": "patch",
       "lts": false,
-      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-05-130"
+      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-05-130",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.4.2-pr1",
@@ -725,7 +849,9 @@
       "date": "2024-08-14",
       "kind": "hotfix",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "ums-12.05.120",
@@ -736,7 +862,9 @@
       "date": "2024-07-31",
       "kind": "patch",
       "lts": false,
-      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-05-120"
+      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-05-120",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "ums-12.05.110",
@@ -747,7 +875,9 @@
       "date": "2024-07-22",
       "kind": "patch",
       "lts": false,
-      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-05-110"
+      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-05-110",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.4.2",
@@ -758,7 +888,9 @@
       "date": "2024-07-17",
       "kind": "patch",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "ums-12.05.100",
@@ -769,7 +901,9 @@
       "date": "2024-07-15",
       "kind": "major",
       "lts": false,
-      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-05-100"
+      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-05-100",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.4.1-pr1",
@@ -780,7 +914,9 @@
       "date": "2024-06-18",
       "kind": "hotfix",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.4.1",
@@ -791,7 +927,9 @@
       "date": "2024-05-31",
       "kind": "patch",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "ums-12.04.120",
@@ -802,7 +940,9 @@
       "date": "2024-05-21",
       "kind": "patch",
       "lts": false,
-      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-04-120"
+      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-04-120",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.4.0",
@@ -813,7 +953,9 @@
       "date": "2024-04-24",
       "kind": "major",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "ums-12.04.110",
@@ -824,7 +966,9 @@
       "date": "2024-04-23",
       "kind": "patch",
       "lts": false,
-      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-04-110"
+      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-04-110",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "ums-12.04.100",
@@ -835,7 +979,9 @@
       "date": "2024-04-09",
       "kind": "major",
       "lts": false,
-      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-04-100"
+      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-04-100",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.3.2",
@@ -846,7 +992,9 @@
       "date": "2024-03-20",
       "kind": "patch",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "ums-12.03.110",
@@ -857,7 +1005,9 @@
       "date": "2024-02-05",
       "kind": "patch",
       "lts": false,
-      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-03-110"
+      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-03-110",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.3.1",
@@ -868,7 +1018,9 @@
       "date": "2024-02-01",
       "kind": "patch",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.3.0",
@@ -879,7 +1031,9 @@
       "date": "2023-12-19",
       "kind": "major",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.2.2-pr2",
@@ -890,7 +1044,9 @@
       "date": "2023-12-15",
       "kind": "hotfix",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "ums-12.03.100",
@@ -901,7 +1057,9 @@
       "date": "2023-12-13",
       "kind": "major",
       "lts": false,
-      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-03-100"
+      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-03-100",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.2.2",
@@ -912,7 +1070,9 @@
       "date": "2023-11-20",
       "kind": "patch",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "ums-12.02.130",
@@ -923,7 +1083,9 @@
       "date": "2023-11-10",
       "kind": "patch",
       "lts": false,
-      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-02-130"
+      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-02-130",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.2.1",
@@ -934,7 +1096,9 @@
       "date": "2023-10-31",
       "kind": "patch",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "ums-12.02.120",
@@ -945,7 +1109,9 @@
       "date": "2023-09-19",
       "kind": "patch",
       "lts": false,
-      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-02-120"
+      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-02-120",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.2.0",
@@ -956,7 +1122,9 @@
       "date": "2023-09-11",
       "kind": "major",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "ums-12.02.110",
@@ -967,7 +1135,9 @@
       "date": "2023-08-16",
       "kind": "patch",
       "lts": false,
-      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-02-110"
+      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-02-110",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "ums-12.02.100",
@@ -978,7 +1148,9 @@
       "date": "2023-07-31",
       "kind": "major",
       "lts": false,
-      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-02-100"
+      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-02-100",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.1.140",
@@ -989,7 +1161,9 @@
       "date": "2023-07-19",
       "kind": "patch",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.1.120",
@@ -1000,7 +1174,9 @@
       "date": "2023-06-05",
       "kind": "patch",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "ums-12.01.110",
@@ -1011,7 +1187,9 @@
       "date": "2023-04-18",
       "kind": "patch",
       "lts": false,
-      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-01-110"
+      "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-01-110",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.1.110",
@@ -1022,7 +1200,9 @@
       "date": "2023-04-17",
       "kind": "patch",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.1.100",
@@ -1033,7 +1213,9 @@
       "date": "2023-02-28",
       "kind": "major",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.0.910",
@@ -1044,7 +1226,9 @@
       "date": "2023-01-25",
       "kind": "patch",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     },
     {
       "id": "os-12.0.900",
@@ -1055,7 +1239,9 @@
       "date": "2022-11-23",
       "kind": "major",
       "lts": false,
-      "url": "https://app.igel.com/"
+      "url": "https://app.igel.com/",
+      "latest": false,
+      "latestLts": false
     }
   ]
 }

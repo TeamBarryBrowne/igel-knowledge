@@ -23,6 +23,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Docker image (`ghcr.io/erikgraa/igel-releases`) built on unprivileged nginx-alpine. It is tagged `latest` from `main`, and `X.Y.Z`, `X.Y` and `stable` from release tags.
 - Custom domain `igel.graa.dev`, and a configurable base URL (`--base-url` / `SITE_URL`).
 - Version shown in the footer, dark/light theme, a themed 404 page, and a logo that links home.
+- Explicit "latest" releases.
+  - A "Latest releases" strip on the home page shows IGEL OS, IGEL OS LTS and UMS cards.
+  - The timeline adds LATEST / LATEST LTS badges and a ringed dot, and search results show the same badges.
+  - The API adds `latest` / `latestLts` fields on every release, and `data.js` gains a `latest` map.
 - New release-notes-reader hedgehog icon.
 
 [Unreleased]: https://github.com/erikgraa/igel-releases/compare/v0.6.0...HEAD

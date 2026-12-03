@@ -1,11 +1,30 @@
 (function () {
-const {releases, featured, generated} = window.IGEL;
+const {releases, featured, generated, latest} = window.IGEL;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const NAME = {os:'IGEL OS', ums:'UMS'};
 const fmt = d => new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
 let filter = 'all', cur = featured[0], idx = 0;
 $('gen').textContent = generated;
+
+/* ---------- latest strip ---------- */
+const byId = Object.fromEntries(releases.map(r => [r.id, r]));
+const KIND = {major:'feature release', patch:'maintenance', hotfix:'hotfix build'};
+function renderLatest(){
+  const cards = [['os','IGEL OS'],['osLts','IGEL OS LTS'],['ums','UMS']]
+    .filter(([k]) => latest[k] && (filter==='all' || k.startsWith(filter)));
+  $('latest').innerHTML = cards.map(([k,title]) => {
+    const r = byId[latest[k]], p = r.product;
+    const feat = featured.find(f => f.product===p && r.version.startsWith(f.version.split('.').slice(0,2).join('.')+'.'));
+    const href = featured.some(f => f.id===r.id) ? `#${r.id}` : r.url;
+    return `<a class="lcard ${p}" href="${esc(href)}"${href.startsWith('#')?'':' target="_blank" rel="noopener"'}>
+      <span class="badge latest">${k==='osLts'?'LATEST LTS':'LATEST'}</span>
+      <small>${title}</small><b>${esc(r.label)}</b>
+      <span class="meta">${fmt(r.date)} · ${KIND[r.kind]}</span>
+      ${feat && feat.id!==r.id ? `<span class="meta">highlights: ${NAME[p]} ${feat.version}</span>` : ''}
+    </a>`;
+  }).join('');
+}
 
 /* ---------- featured groups ---------- */
 function renderGroups(){
@@ -79,6 +98,7 @@ $('filters').addEventListener('click', e => {
   const b = e.target.closest('.chip'); if (!b) return;
   filter = b.dataset.f;
   document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c===b));
+  renderLatest();
   if (filter!=='all' && cur.product!==filter) return select(featured.find(f => f.product===filter));
   renderGroups();
 });
@@ -91,5 +111,6 @@ function fromHash(){
   return !!f;
 }
 window.addEventListener('hashchange', fromHash);
+renderLatest();
 if (!fromHash()) select(featured[0]);
 })();

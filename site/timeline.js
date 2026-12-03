@@ -19,7 +19,7 @@ const link = r => r.featured ? `index.html#${r.id}` : r.url;
 function render(){
   $('lanes').innerHTML = prods().map(p => `<div class="tl-lane ${p}"><span class="tl-name">${LABEL[p]}</span>${
     visible(p).slice().reverse().map(r =>
-      `<button class="tl-dot ${r.kind}${r.lts?' lts':''}${r.featured?' feat':''}" style="left:${pct(r.date)}" data-id="${r.id}" aria-label="${esc(r.name)}"></button>`).join('')
+      `<button class="tl-dot ${r.kind}${r.lts?' lts':''}${r.featured?' feat':''}${r.latest||r.latestLts?' latest':''}" style="left:${pct(r.date)}" data-id="${r.id}" aria-label="${esc(r.name)}"></button>`).join('')
   }</div>`).join('');
   let ax = '';
   for (let y=2023; y<=lastYear; y++) ax += `<span style="left:${pct(y+'-01-01')}">${y}</span>`;
@@ -45,7 +45,7 @@ function render(){
         const rows = visible(p).filter(r => r.date.startsWith(y));
         return `<div class="list ${p}"><h3>${LABEL[p]}</h3>${rows.length ? rows.map(r =>
           `<div class="item ${r.kind}" id="${r.id}"><span class="d">${r.date}</span><span><span class="v">${esc(r.label)}</span>${
-            r.kind==='major'?'<span class="badge major">FEATURE</span>':''}${r.lts?'<span class="badge lts">LTS</span>':''}${r.featured?'<span class="badge feat">SLIDESHOW</span>':''}</span>${
+            r.kind==='major'?'<span class="badge major">FEATURE</span>':''}${r.lts?'<span class="badge lts">LTS</span>':''}${r.latest?'<span class="badge latest">LATEST</span>':''}${r.latestLts?'<span class="badge latest">LATEST LTS</span>':''}${r.featured?'<span class="badge feat">SLIDESHOW</span>':''}</span>${
             `<a href="${link(r)}"${r.featured?'':' target="_blank" rel="noopener"'}>${r.featured?'highlights →':'notes ↗'}</a>`}</div>`).join('')
           : '<div class="empty">No releases</div>'}</div>`;
       }).join('')
