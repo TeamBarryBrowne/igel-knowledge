@@ -15,7 +15,7 @@ What's new in **IGEL OS 12** and **IGEL UMS 12**: feature slideshows, a release 
 - 🌗 Dark and light themes.
 - 🖼️ **Link previews**: Open Graph / Twitter card tags and a preview image (`site/og.png`, rendered from `scripts/og-card.html`).
 - 🤖 **Auto-refresh**: a daily workflow picks up new releases and redeploys the site.
-- ✍️ **AI slide drafts**: a weekly workflow drafts slideshows for new feature releases with GitHub Models and opens a draft PR for review.
+- ✍️ **Copilot slide drafts**: a weekly workflow opens an issue per new feature release and assigns it to Copilot coding agent, which opens a PR with the slideshow.
 
 ## 🔌 API
 
@@ -78,15 +78,13 @@ New releases appear on the timeline and in the feeds automatically.
 
 Every run also re-reads IGEL's lifecycle page, recomputes latest and support statuses, and redeploys even when no data changed, because statuses depend on today's date. If the lifecycle page changes or can't be parsed, the workflow opens or updates an **"IGEL lifecycle page changed"** issue (label `lifecycle`).
 
-**Weekly AI slide drafts.** `.github/workflows/draft-slides.yml` runs on Mondays at 06:00 UTC and on demand (optionally for one `release` id).
-- It finds feature releases from the last 12 months without a slideshow in `json/featured.json` and fetches their release notes (OS: App Portal changelog; UMS: KB release notes).
-- [GitHub Models](https://docs.github.com/github-models) (`openai/gpt-4.1`, override with the `MODELS_MODEL` variable) drafts a deck, which `scripts/deck.py` validates against the deck schema.
-- Each draft becomes a draft PR **"Draft slideshow for …"** (label `needs-review`, branch `draft-slides/<id>`); open or previously closed PRs are not redone unless dispatched for that release.
-- Every AI slide carries a "⚠ AI draft" note; the reviewer checks it against the release notes and removes the note before merging.
-- If Models is unavailable or the draft is invalid, it opens or updates a **"Curate slides for …"** issue (label `curate-slides`) instead.
-- PRs opened with `GITHUB_TOKEN` don't trigger other workflows, so push a commit to the PR branch to run the build checks.
+**Weekly slide drafts by Copilot.** `.github/workflows/draft-slides.yml` runs on Mondays at 06:00 UTC and on demand (optionally for one `release` id).
+- It finds feature releases from the last 12 months without a slideshow in `json/featured.json`.
+- For each, it opens a **"Curate slides for …"** issue (label `curate-slides`) that embeds IGEL's release notes (OS: App Portal changelog; UMS: the KB Readme) and the deck rules (`scripts/curate_slides.py`).
+- It assigns the issue to **Copilot coding agent**, which writes the deck, runs the build (`scripts/deck.py` validates it) and opens a pull request for review. Unverified details carry ⚠ notes.
+- Open issues are never duplicated; closed ones are only redone when dispatched for that release.
 
-Both workflows need only the built-in `GITHUB_TOKEN` (the draft job uses `models: read`). No Copilot or personal token is required.
+The daily job needs only the built-in `GITHUB_TOKEN`. The weekly job uses `GITHUB_TOKEN` to open issues and the **`COPILOT_ASSIGN_TOKEN`** secret to assign Copilot (GitHub only lets a user token do that). Without the secret, the issues are still opened for a human.
 
 **Data sources**
 - IGEL OS: [IGEL App Portal](https://app.igel.com/) (`base_system`). Dates are build dates.
@@ -96,9 +94,10 @@ Both workflows need only the built-in `GITHUB_TOKEN` (the draft job uses `models
 
 1. **Settings → Pages → Source: GitHub Actions**.
 2. **Custom domain**: create a DNS `CNAME` record pointing `igel.graa.dev` to `erikgraa.github.io`. `site/CNAME` is already included. Enable **Enforce HTTPS** once the certificate has been issued.
-3. **Settings → Actions → General → Workflow permissions: Read and write**. This lets the daily refresh commit data and open issues. Also tick **Allow GitHub Actions to create and approve pull requests** so the weekly job can open draft PRs.
-4. After the first image push, set the GHCR package visibility to **Public**.
-5. Release: bump `VERSION`, update `CHANGELOG.md`, then `git tag v0.6.0 && git push --tags`.
+3. **Settings → Actions → General → Workflow permissions: Read and write**. This lets the daily refresh commit data and open issues.
+4. **Copilot drafts**: enable Copilot coding agent for the repository and add a fine-grained PAT (this repo; read/write actions, contents, issues, pull requests) as the `COPILOT_ASSIGN_TOKEN` secret. Approve the workflow runs on Copilot's PRs.
+5. After the first image push, set the GHCR package visibility to **Public**.
+6. Release: bump `VERSION`, update `CHANGELOG.md`, then `git tag v0.6.0 && git push --tags`.
 
 ## 📜 License
 

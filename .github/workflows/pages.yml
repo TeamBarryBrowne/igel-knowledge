@@ -123,7 +123,7 @@ jobs:
           git commit -m "Update IGEL release data: ${summary}"
           git push
 
-      # New feature releases without slides are handled weekly by draft-slides.yml (AI draft PR, or a curate issue as fallback)
+      # New feature releases without slides are handled weekly by draft-slides.yml (issue assigned to Copilot coding agent)
 
       # IGEL's lifecycle page changed (new hash) or could not be parsed (cached copy used): ask a human to check
       - name: Open lifecycle review issue

@@ -21,7 +21,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Daily GitHub Actions refresh of OS and UMS release dates.
   - It commits only when something changed and then redeploys Pages.
   - It uses only `GITHUB_TOKEN`.
-- Weekly AI slide drafts (`draft-slides.yml`): GitHub Models drafts decks for feature releases without a slideshow, validated by `scripts/deck.py`, as draft PRs labelled `needs-review`. Falls back to a "Curate slides for …" issue. Uses only `GITHUB_TOKEN` with `models: read`.
+- Weekly slide drafts (`draft-slides.yml`): opens a "Curate slides for …" issue per feature release without a slideshow, with IGEL's release notes embedded, and assigns it to Copilot coding agent (via the `COPILOT_ASSIGN_TOKEN` secret), which opens a PR with the deck.
 - Deck schema validation in the build (`scripts/deck.py`).
 - Docker image (`ghcr.io/erikgraa/igel-releases`) built on unprivileged nginx-alpine. It is tagged `latest` from `main`, and `X.Y.Z`, `X.Y` and `stable` from release tags.
 - Custom domain `igel.graa.dev`, and a configurable base URL (`--base-url` / `SITE_URL`).

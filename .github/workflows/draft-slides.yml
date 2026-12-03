@@ -1,19 +1,20 @@
-name: "Draft slideshows (AI)"
+name: "Draft slideshows (Copilot)"
 
-# Weekly: find feature releases without a slideshow, draft one with GitHub Models and open a draft PR
-# for human review. Falls back to a "Curate slides for …" issue when drafting fails.
-# Uses only the built-in GITHUB_TOKEN (models: read); no Copilot token or PAT.
+# Weekly: find feature releases without a slideshow, open a "Curate slides for …" issue that embeds
+# IGEL's release notes, and assign it to Copilot coding agent, which writes the deck and opens a PR.
+# Assigning Copilot needs a user token: the COPILOT_ASSIGN_TOKEN secret (fine-grained PAT with
+# read/write actions, contents, issues and pull requests). Without it the issue is left for a human.
 on:
   schedule:
     - cron: "0 6 * * 1"
   workflow_dispatch:
     inputs:
       release:
-        description: "Release id to (re)draft, e.g. ums-12.13.100 (default: newest feature releases without a slideshow)"
+        description: "Release id to (re)request, e.g. ums-12.13.100 (default: newest feature releases without a slideshow)"
         type: string
         default: ""
       max:
-        description: "Maximum number of drafts"
+        description: "Maximum number of releases"
         type: number
         default: 3
       since_days:
@@ -26,18 +27,14 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
   issues: write
-  models: read
 
 jobs:
-  draft:
+  request:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
 
       - name: Find releases without a slideshow
         id: list
@@ -57,102 +54,41 @@ jobs:
               f.write("candidates=" + json.dumps([{"id": r["id"], "name": r["name"], "date": r["date"]}]) + "\n")
           EOF
           else
-            python3 scripts/draft_slides.py --list --max "$MAX" --since-days "$SINCE"
+            python3 scripts/curate_slides.py --list --max "$MAX" --since-days "$SINCE"
           fi
 
-      - name: Draft decks and open PRs
-        id: draft
+      - name: Open issues and assign Copilot
         if: steps.list.outputs.candidates != '[]'
         env:
           GH_TOKEN: ${{ github.token }}
-          GITHUB_TOKEN: ${{ github.token }}
+          ASSIGN_TOKEN: ${{ secrets.COPILOT_ASSIGN_TOKEN }}
           CANDIDATES: ${{ steps.list.outputs.candidates }}
           EXPLICIT: ${{ inputs.release != '' }}
-          MODELS_MODEL: ${{ vars.MODELS_MODEL || 'openai/gpt-4.1' }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          gh label create needs-review --color fbca04 --description "AI-drafted content that needs a human check" --force
-          failed="[]"
-          fail() { failed=$(python3 -c 'import json,sys; f=json.loads(sys.argv[1]); f.append({"id":sys.argv[2],"name":sys.argv[3],"reason":sys.argv[4]}); print(json.dumps(f))' "$failed" "$1" "$2" "$3"); }
+          gh label create curate-slides --color ff8a3d --description "A feature release needs featured slides" --force
+          [ -n "$ASSIGN_TOKEN" ] || echo "::warning::COPILOT_ASSIGN_TOKEN is not set; issues are opened but not assigned to Copilot"
+          instructions="Write the deck exactly as the issue describes: only facts from the embedded release notes, ⚠ notes for anything unverified, then run python3 scripts/build.py and commit json/featured.json and site/. Do not change other files."
           while IFS=$'\t' read -r id name; do
-            branch="draft-slides/$id"
-            # Dedupe: an open PR always wins; a closed one (rejected or merged) is only redone on explicit request
-            open=$(gh pr list --head "$branch" --state open --json number --jq 'length')
-            closed=$(gh pr list --head "$branch" --state closed --json number --jq 'length')
-            if [ "$open" != "0" ]; then echo "::notice::$name already has an open draft PR"; continue; fi
-            if [ "$closed" != "0" ] && [ "$EXPLICIT" != "true" ]; then echo "::notice::$name had a draft PR before; dispatch with release=$id to redo it"; continue; fi
-
-            git checkout -q -B "$branch" origin/main
-            out="$RUNNER_TEMP/draft-$id.out"; : > "$out"
-            if ! GITHUB_OUTPUT="$out" python3 scripts/draft_slides.py --release "$id"; then
-              reason=$(sed -n 's/^reason=//p' "$out" | tail -1)
-              echo "::warning::$name: ${reason:-drafting failed}"
-              fail "$id" "$name" "${reason:-drafting failed}"; continue
+            title="Curate slides for $name"
+            # Dedupe on the title: an open issue is never duplicated; a closed one is only reopened on explicit request
+            existing=$(gh issue list --label curate-slides --state all --search "\"$title\" in:title" --json number,title,state \
+              --jq "map(select(.title == \"$title\")) | first // empty")
+            body="$RUNNER_TEMP/$id.md"
+            python3 scripts/curate_slides.py --issue "$id" > "$body"
+            if [ -z "$existing" ]; then
+              url=$(gh issue create --title "$title" --label curate-slides --body-file "$body")
+              number=${url##*/}
+              echo "Opened #$number: $title"
+            else
+              number=$(jq -r .number <<<"$existing"); state=$(jq -r .state <<<"$existing")
+              if [ "$state" = "OPEN" ]; then echo "::notice::#$number is already open for $name"; continue; fi
+              if [ "$EXPLICIT" != "true" ]; then echo "::notice::#$number for $name was closed; dispatch with release=$id to redo it"; continue; fi
+              gh issue reopen "$number" --comment "Requested again from ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
             fi
-            if ! python3 scripts/build.py; then fail "$id" "$name" "the site build failed with the draft"; continue; fi
-            titles=$(sed -n 's/^titles=//p' "$out" | python3 -c 'import json,sys; print("\n".join("- " + t for t in json.load(sys.stdin)))')
-            model=$(sed -n 's/^model=//p' "$out")
-            git add json site
-            git commit -q -m "Draft slideshow for $name (AI, needs review)"
-            git push -q -f origin "$branch"
-            body=$(cat <<EOB
-          An AI draft of the **$name** slideshow, written by GitHub Models (\`$model\`) from IGEL's release notes and validated against the deck schema (\`scripts/deck.py\`).
-
-          **Slides**
-          $titles
-
-          **Review checklist**
-          - [ ] Every slide matches the release notes (source link in the deck's \`source\`)
-          - [ ] Settings paths, registry keys, commands and API calls are real; replace or remove anything invented
-          - [ ] The *why it matters* text is accurate, not marketing
-          - [ ] Tidbits are correct
-          - [ ] Remove the "⚠ AI draft" note from each slide in \`json/featured.json\` (keep or add ⚠ notes for anything still unverified)
-
-          Preview locally with \`python3 scripts/build.py && python3 -m http.server -d site\`.
-          PRs opened with GITHUB_TOKEN don't trigger other workflows: push a commit (or close and reopen the PR) to run the build checks.
-          EOB
-          )
-            if ! gh pr create --draft --base main --head "$branch" --label needs-review --title "Draft slideshow for $name" --body "$body"; then
-              fail "$id" "$name" "the draft PR could not be opened (allow GitHub Actions to create pull requests in the repository settings)"
-            fi
-          done < <(python3 -c 'import json,os; [print(c["id"] + "\t" + c["name"]) for c in json.loads(os.environ["CANDIDATES"])]')
-          git checkout -q "$GITHUB_SHA"
-          echo "failed=$failed" >> "$GITHUB_OUTPUT"
-          echo "failed: $failed"
-
-      # Fallback: anything that could not be drafted gets a deduped issue so a human can write the slides
-      - name: Open slide curation issues
-        if: steps.draft.outputs.failed != '' && steps.draft.outputs.failed != '[]'
-        uses: actions/github-script@v9
-        env:
-          FAILED: ${{ steps.draft.outputs.failed }}
-        with:
-          script: |
-            const { owner, repo } = context.repo;
-            const label = 'curate-slides';
-            try {
-              await github.rest.issues.createLabel({ owner, repo, name: label, color: 'ff8a3d', description: 'A feature release needs featured slides' });
-            } catch (error) { if (error.status !== 422) throw error; }
-            const existing = await github.paginate(github.rest.issues.listForRepo, { owner, repo, state: 'open', labels: label, per_page: 100 });
-            const run = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
-            for (const f of JSON.parse(process.env.FAILED)) {
-              const title = `Curate slides for ${f.name}`;
-              const body = [
-                `The weekly AI draft for **${f.name}** (\`${f.id}\`) did not produce a PR: ${f.reason}. Run: ${run}`,
-                '',
-                'To give it a slideshow, add an entry to `json/featured.json` (see the existing entries; `scripts/deck.py` validates the shape), or re-run **Draft slideshows (AI)** with `release` = `' + f.id + '`.',
-                '',
-                'Sources: IGEL OS changelogs are in the IGEL App Portal (`https://app.igel.com/api/applications`, `base_system` → `app.json` → `changelog.en`); UMS release notes are linked from https://kb.igel.com/en/universal-management-suite/current/ums-release-notes.',
-                '',
-                'Only use settings, commands and API calls that are documented in the release notes or IGEL docs, and mark anything unverified with a ⚠ note.',
-              ].join('\n');
-              const open = existing.find(i => i.title === title);
-              if (open) {
-                await github.rest.issues.createComment({ owner, repo, issue_number: open.number, body });
-                core.info(`Updated #${open.number}: ${title}`);
-              } else {
-                const created = await github.rest.issues.create({ owner, repo, title, body, labels: [label] });
-                core.info(`Opened #${created.data.number}: ${title}`);
-              }
-            }
+            [ -n "$ASSIGN_TOKEN" ] || continue
+            jq -n --arg repo "$GITHUB_REPOSITORY" --arg instr "$instructions" \
+              '{assignees: ["copilot-swe-agent[bot]"], agent_assignment: {target_repo: $repo, base_branch: "main", custom_instructions: $instr}}' \
+              | GH_TOKEN="$ASSIGN_TOKEN" gh api --method POST "repos/$GITHUB_REPOSITORY/issues/$number/assignees" --input - --jq '[.assignees[].login] | join(", ")' \
+              && echo "Assigned #$number to Copilot" \
+              || echo "::warning::Could not assign #$number to Copilot (check COPILOT_ASSIGN_TOKEN and that Copilot coding agent is enabled)"
+          done < <(jq -r '.[] | [.id, .name] | @tsv' <<<"$CANDIDATES")

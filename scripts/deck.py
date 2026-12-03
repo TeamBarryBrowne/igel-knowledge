@@ -1,6 +1,6 @@
 """Schema check for one featured-release deck (an entry in json/featured.json).
 
-Used by build.py for every curated deck and by draft_slides.py for AI drafts.
+Used by build.py for every curated deck and by Copilot when it drafts decks from curate issues.
 validate(deck) returns a list of problems; an empty list means the deck is valid.
 """
 import re
