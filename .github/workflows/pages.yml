@@ -1,0 +1,261 @@
+name: "Build and deploy site"
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - json/**
+      - scripts/**
+      - site/**
+      - VERSION
+      - Dockerfile
+      - container/**
+      - .github/workflows/pages.yml
+  # Build and test only: refresh, commit, deploy and image only run on main
+  pull_request:
+    branches:
+      - main
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Redeploy and republish the image even if no new releases were found"
+        type: boolean
+        default: false
+
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('pages-pr-{0}', github.ref) || 'pages' }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+      issues: write
+
+    outputs:
+      # Support statuses depend on today's date, so scheduled runs always deploy; pushes and manual runs too
+      deploy: ${{ steps.changes.outputs.changed == 'true' || github.event_name == 'push' || github.event_name == 'schedule' || inputs.force == true }}
+
+    steps:
+      - uses: actions/checkout@v7
+
+      # Only fetches versions that are not yet in json/, and never removes entries
+      - name: Refresh IGEL OS and UMS release dates
+        id: refresh
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python3 scripts/update_data.py
+
+      # Also re-reads IGEL's lifecycle page (json/lifecycle.json is the fallback cache) and recomputes
+      # latest and support statuses against today's date
+      - name: Build site data, feeds, API and support status
+        id: build
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: python3 scripts/build.py
+
+      - name: Validate output
+        run: |
+          python3 - <<'EOF'
+          import json, pathlib, xml.etree.ElementTree as ET
+          s = pathlib.Path("site")
+          rel = json.loads((s / "api/releases.json").read_text())
+          assert rel["count"] > 0 and rel["count"] == len(rel["releases"]), "no releases"
+          latest = json.loads((s / "api/latest.json").read_text())
+          assert latest["os"] and latest["ums"], "latest.json incomplete"
+          assert len(json.loads((s / "feed.json").read_text())["items"]) == rel["count"], "feed.json mismatch"
+          assert len(ET.parse(s / "feed.xml").getroot().findall("./channel/item")) == rel["count"], "feed.xml mismatch"
+          assert (s / "data.js").read_text().startswith("window.IGEL="), "data.js broken"
+          version = pathlib.Path("VERSION").read_text().strip()
+          for page in s.glob("*.html"):
+              assert f">IGEL Releases v{version}</a>" in page.read_text(), f"{page} lacks the version stamp"
+              if page.name != "404.html":
+                  assert 'property="og:image"' in page.read_text(), f"{page} lacks link-preview tags"
+          assert (s / "og.png").stat().st_size > 10000, "og.png missing"
+          # Latest: os is the newest non-LTS build, osLts the newest LTS build
+          assert not latest["os"]["lts"] and latest["osLts"]["lts"], "latest.os must be non-LTS, latest.osLts LTS"
+          # Support: every release has a status, exactly one current line per product, lifecycle complete
+          from datetime import date
+          sup = json.loads((s / "api/support.json").read_text())
+          statuses = {"current", "lts", "maintained", "superseded"}
+          for r in rel["releases"]:
+              assert r.get("support", {}).get("status") in statuses, f"{r['id']} has no support status"
+          for prod in ("os", "ums"):
+              cur = [L["id"] for L in sup["lines"] if L["product"] == prod and L["status"] == "current"]
+              assert len(cur) == 1, f"{prod}: expected one current line, got {cur}"
+          assert {L["id"] for L in sup["lines"]} >= {f"{r['product']}-{r['support']['line']}" for r in rel["releases"]}, "release without a line"
+          pol = sup["policy"]
+          for k in ("os12MinYears", "ltsYears", "ltsOverlapMonths", "umsMinYears"):
+              assert isinstance(pol[k], int) and 0 < pol[k] < 10, f"policy {k} = {pol.get(k)}"
+          for k in ("os11Eom", "ums6Eom", "os11Eol", "ums6Eol"):
+              date.fromisoformat(pol[k])
+          assert pol["os12Milestone"] and pol["pageHash"], "policy incomplete"
+          for L in sup["lines"]:
+              if "eos" in L: date.fromisoformat(L["eos"])
+          for g in sup["generations"]:
+              assert g["status"] in {"supported", "ending", "ended"}, g
+              if g["end"]: date.fromisoformat(g["end"])
+          print(f"ok: {rel['count']} releases, {len(sup['lines'])} support lines, version {version}, lifecycle {pol['pageHash']}" + (" (stale cache)" if pol.get("stale") else ""))
+          EOF
+
+      # Only commit material changes: a rebuild that only moves the support "asOf"/"checked" dates is deployed, not committed
+      - name: Detect changes
+        id: changes
+        env:
+          MATERIAL: ${{ steps.build.outputs.material }}
+        run: |
+          if [ "$MATERIAL" = "true" ] || [ -n "$(git status --porcelain -- json)" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; else echo "changed=false" >> "$GITHUB_OUTPUT"; fi
+          git status --short -- json site
+
+      - name: Commit updated data
+        if: steps.changes.outputs.changed == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          NEW: ${{ steps.refresh.outputs.new_json }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add json site
+          summary=$(python3 -c 'import json,os; n=json.loads(os.environ.get("NEW") or "[]"); print(", ".join(n) if n else "rebuild")')
+          git commit -m "Update IGEL release data: ${summary}"
+          git push
+
+      # New feature releases without slides are handled weekly by draft-slides.yml (issue assigned to Copilot coding agent)
+
+      # IGEL's lifecycle page changed (new hash) or could not be parsed (cached copy used): ask a human to check
+      - name: Open lifecycle review issue
+        if: (steps.build.outputs.lifecycle_changed == 'true' || steps.build.outputs.lifecycle_stale == 'true') && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/github-script@v9
+        env:
+          CHANGED: ${{ steps.build.outputs.lifecycle_changed }}
+          STALE: ${{ steps.build.outputs.lifecycle_stale }}
+          HASH: ${{ steps.build.outputs.lifecycle_hash }}
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const label = 'lifecycle';
+            const title = 'IGEL lifecycle page changed: review support data';
+            try {
+              await github.rest.issues.createLabel({ owner, repo, name: label, color: 'b67cff', description: 'IGEL lifecycle page changed or failed to parse' });
+            } catch (error) { if (error.status !== 422) throw error; }
+            const run = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+            const reason = process.env.STALE === 'true'
+              ? 'The page could **not be fetched or parsed**, so the build fell back to the cached `json/lifecycle.json`. The parser in `scripts/build.py` (`fetch_lifecycle`) probably needs updating.'
+              : `The page text changed (new hash \`${process.env.HASH}\`). The parsed values were updated in \`json/lifecycle.json\`; check that they are still right and that no new dates (e.g. OS 12 end of maintenance) need to be surfaced.`;
+            const body = [
+              `${reason}`,
+              '',
+              '- Page: https://kb.igel.com/en/igel-product-information/current/igel-product-lifecycle',
+              '- Parsed values: `json/lifecycle.json`, rendered on `support.html` and in `api/support.json`',
+              `- Run: ${run}`,
+            ].join('\n');
+            const open = (await github.paginate(github.rest.issues.listForRepo, { owner, repo, state: 'open', labels: label, per_page: 100 }))
+              .find(i => i.title === title);
+            if (open) {
+              await github.rest.issues.createComment({ owner, repo, issue_number: open.number, body });
+              core.info(`Updated #${open.number}`);
+            } else {
+              const created = await github.rest.issues.create({ owner, repo, title, body, labels: [label] });
+              core.info(`Opened #${created.data.number}`);
+            }
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+      - name: Upload site for the container image
+        uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: site
+          if-no-files-found: error
+          retention-days: 1
+
+  deploy:
+    if: needs.build.outputs.deploy == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
+  # Publishes ghcr.io/<owner>/igel-releases:latest from exactly the site that was just deployed.
+  # Versioned and stable tags come from release.yml when a v* tag is pushed.
+  image:
+    if: needs.deploy.result == 'success'
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: site
+
+      - name: Image metadata
+        id: meta
+        run: |
+          echo "image=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+          echo "created=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+          echo "short_sha=$(git rev-parse --short=7 HEAD)" >> "$GITHUB_OUTPUT"
+          echo "version=$(cat VERSION)" >> "$GITHUB_OUTPUT"
+
+      - uses: docker/setup-qemu-action@v4
+
+      - uses: docker/setup-buildx-action@v4
+
+      - name: Build for the smoke test
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          load: true
+          tags: igel-releases:test
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Smoke test
+        run: |
+          docker run -d --name igel-smoke -p 8080:8080 igel-releases:test
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8080/healthz >/dev/null 2>&1 && break; sleep 1; done
+          bash scripts/test-container.sh http://127.0.0.1:8080 || { docker logs igel-smoke; exit 1; }
+          docker rm -f igel-smoke
+
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push multi-arch image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: |
+            ${{ steps.meta.outputs.image }}:latest
+            ${{ steps.meta.outputs.image }}:sha-${{ steps.meta.outputs.short_sha }}
+          build-args: |
+            REVISION=${{ github.sha }}
+            CREATED=${{ steps.meta.outputs.created }}
+            VERSION=${{ steps.meta.outputs.version }}-${{ steps.meta.outputs.short_sha }}
+          cache-from: type=gha

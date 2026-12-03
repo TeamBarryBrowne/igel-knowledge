@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<!-- Source of site/og.png (1200x630 link preview). Re-render after editing:
+     msedge --headless --disable-gpu --hide-scrollbars --window-size=1200,630 --screenshot=site/og.png scripts/og-card.html -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  html,body{margin:0;width:1200px;height:630px;overflow:hidden}
+  body{background:radial-gradient(900px 520px at 88% -12%,#2a1d4a 0,transparent 62%),radial-gradient(760px 460px at -8% 8%,#13314a 0,transparent 58%),#0b1020;color:#e8ecf8;font-family:"Segoe UI",system-ui,sans-serif;position:relative}
+  .top{position:absolute;left:84px;top:78px;display:flex;align-items:center;gap:30px}
+  .top img{width:150px;height:150px;filter:drop-shadow(0 14px 36px rgba(255,138,61,.4))}
+  h1{margin:0;font-size:92px;line-height:1;letter-spacing:-.035em;font-weight:800}
+  h1 span{background:linear-gradient(90deg,#ff8a3d,#ffc06e);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{margin:14px 0 0;font-size:34px;color:#c9d1ee;letter-spacing:-.01em}
+  .sub b.os{color:#80ed99}.sub b.ums{color:#4cc9f0}
+  .pills{position:absolute;left:84px;top:300px;display:flex;flex-wrap:wrap;gap:14px;width:1040px}
+  .pill{border:1px solid #25305a;background:rgba(22,31,61,.85);border-radius:999px;padding:12px 24px;font-size:26px;color:#e8ecf8}
+  .lane{position:absolute;left:84px;right:84px;height:2px;background:#25305a}
+  .lane i{position:absolute;top:-8px;width:18px;height:18px;border-radius:50%}
+  .l1{top:470px}.l1 i{background:#80ed99}
+  .l2{top:510px}.l2 i{background:#4cc9f0}
+  .lane i.hot{box-shadow:0 0 0 4px #0b1020,0 0 0 7px #ff8a3d}
+  .foot{position:absolute;left:84px;right:84px;bottom:40px;display:flex;justify-content:space-between;font-size:26px;color:#98a3c7}
+  .foot b{color:#ffc06e;font-weight:700}
+</style>
+</head>
+<body>
+  <div class="top">
+    <img src="../site/hedgehog.svg" alt="">
+    <div>
+      <h1><span>IGEL</span> Releases</h1>
+      <p class="sub">What's new in <b class="os">IGEL OS 12</b> &amp; <b class="ums">UMS 12</b></p>
+    </div>
+  </div>
+  <div class="pills">
+    <span class="pill">✨ Feature slideshows</span>
+    <span class="pill">🔧 How to enable</span>
+    <span class="pill">🗓️ Release timeline</span>
+    <span class="pill">🛟 Support status</span>
+    <span class="pill">⚙️ JSON API &amp; feeds</span>
+  </div>
+  <div class="lane l1"><i style="left:2%"></i><i style="left:13%"></i><i style="left:22%"></i><i style="left:34%"></i><i style="left:45%"></i><i style="left:55%"></i><i style="left:66%"></i><i style="left:78%"></i><i style="left:88%"></i><i class="hot" style="left:97%"></i></div>
+  <div class="lane l2"><i style="left:5%"></i><i style="left:17%"></i><i style="left:29%"></i><i style="left:40%"></i><i style="left:51%"></i><i style="left:62%"></i><i style="left:73%"></i><i style="left:84%"></i><i class="hot" style="left:95%"></i></div>
+  <div class="foot"><span><b>igel.graa.dev</b></span><span>Unofficial community project</span></div>
+</body>
+</html>

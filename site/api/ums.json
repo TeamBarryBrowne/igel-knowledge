@@ -1,0 +1,731 @@
+[
+  {
+    "id": "ums-12.15.110",
+    "product": "ums",
+    "name": "IGEL UMS 12.15.110",
+    "version": "12.15.110",
+    "label": "12.15.110",
+    "date": "2026-11-27",
+    "kind": "patch",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-15-110",
+    "latest": true,
+    "latestLts": false,
+    "support": {
+      "line": "12.15",
+      "status": "current"
+    }
+  },
+  {
+    "id": "ums-12.15.100",
+    "product": "ums",
+    "name": "IGEL UMS 12.15.100",
+    "version": "12.15.100",
+    "label": "12.15.100",
+    "date": "2026-11-16",
+    "kind": "major",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-15-100",
+    "featured": true,
+    "highlights": [
+      "Secure Terminal in the browser",
+      "IGEL Managed Hypervisor VM operations",
+      "Admin settings as configuration",
+      "Quick Search, FIPS badges & new navigation"
+    ],
+    "latest": false,
+    "latestLts": false,
+    "support": {
+      "line": "12.15",
+      "status": "current"
+    }
+  },
+  {
+    "id": "ums-12.14.120",
+    "product": "ums",
+    "name": "IGEL UMS 12.14.120",
+    "version": "12.14.120",
+    "label": "12.14.120",
+    "date": "2026-11-11",
+    "kind": "patch",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-14-120",
+    "latest": false,
+    "latestLts": false,
+    "support": {
+      "line": "12.14",
+      "status": "maintained"
+    }
+  },
+  {
+    "id": "ums-12.13.140",
+    "product": "ums",
+    "name": "IGEL UMS 12.13.140",
+    "version": "12.13.140",
+    "label": "12.13.140",
+    "date": "2026-11-11",
+    "kind": "patch",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-13-140",
+    "latest": false,
+    "latestLts": false,
+    "support": {
+      "line": "12.13",
+      "status": "maintained"
+    }
+  },
+  {
+    "id": "ums-12.14.110",
+    "product": "ums",
+    "name": "IGEL UMS 12.14.110",
+    "version": "12.14.110",
+    "label": "12.14.110",
+    "date": "2026-10-08",
+    "kind": "patch",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-14-110",
+    "latest": false,
+    "latestLts": false,
+    "support": {
+      "line": "12.14",
+      "status": "maintained"
+    }
+  },
+  {
+    "id": "ums-12.13.130",
+    "product": "ums",
+    "name": "IGEL UMS 12.13.130",
+    "version": "12.13.130",
+    "label": "12.13.130",
+    "date": "2026-10-08",
+    "kind": "patch",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-13-130",
+    "latest": false,
+    "latestLts": false,
+    "support": {
+      "line": "12.13",
+      "status": "maintained"
+    }
+  },
+  {
+    "id": "ums-12.14.100",
+    "product": "ums",
+    "name": "IGEL UMS 12.14.100",
+    "version": "12.14.100",
+    "label": "12.14.100",
+    "date": "2026-09-09",
+    "kind": "major",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-14-100",
+    "featured": true,
+    "highlights": [
+      "Update on Shutdown",
+      "Calmer App Portal sync",
+      "BC&DR Emergency Mode is fully logged"
+    ],
+    "latest": false,
+    "latestLts": false,
+    "support": {
+      "line": "12.14",
+      "status": "maintained"
+    }
+  },
+  {
+    "id": "ums-12.13.120",
+    "product": "ums",
+    "name": "IGEL UMS 12.13.120",
+    "version": "12.13.120",
+    "label": "12.13.120",
+    "date": "2026-09-09",
+    "kind": "patch",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-13-120",
+    "latest": false,
+    "latestLts": false,
+    "support": {
+      "line": "12.13",
+      "status": "maintained"
+    }
+  },
+  {
+    "id": "ums-12.13.110",
+    "product": "ums",
+    "name": "IGEL UMS 12.13.110",
+    "version": "12.13.110",
+    "label": "12.13.110",
+    "date": "2026-08-20",
+    "kind": "patch",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-13-110",
+    "latest": false,
+    "latestLts": false,
+    "support": {
+      "line": "12.13",
+      "status": "maintained"
+    }
+  },
+  {
+    "id": "ums-12.13.100",
+    "product": "ums",
+    "name": "IGEL UMS 12.13.100",
+    "version": "12.13.100",
+    "label": "12.13.100",
+    "date": "2026-07-31",
+    "kind": "major",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-13-100",
+    "featured": true,
+    "highlights": [
+      "Business Continuity and Disaster Recovery (BC&DR)",
+      "BC&DR criteria in Default Directory Rules",
+      "Manage IGEL Managed Containers remotely",
+      "A proxy per Distributed App Repository",
+      "Optional offline_access scope",
+      "Older platforms dropped"
+    ],
+    "latest": false,
+    "latestLts": false,
+    "support": {
+      "line": "12.13",
+      "status": "maintained"
+    }
+  },
+  {
+    "id": "ums-12.12.110",
+    "product": "ums",
+    "name": "IGEL UMS 12.12.110",
+    "version": "12.12.110",
+    "label": "12.12.110",
+    "date": "2026-07-02",
+    "kind": "patch",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-12-110",
+    "latest": false,
+    "latestLts": false,
+    "support": {
+      "line": "12.12",
+      "status": "superseded"
+    }
+  },
+  {
+    "id": "ums-12.12.100",
+    "product": "ums",
+    "name": "IGEL UMS 12.12.100",
+    "version": "12.12.100",
+    "label": "12.12.100",
+    "date": "2026-06-10",
+    "kind": "major",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-12-100",
+    "featured": true,
+    "highlights": [
+      "Persona Profiles",
+      "Stronger password hashing",
+      "Administrative Tasks & Default Directory Rules in the Web App",
+      "SCEP for UMS as CA Proxy",
+      "Configurable “Stay logged in”",
+      "Tomcat 11 and Oracle 19c"
+    ],
+    "latest": false,
+    "latestLts": false,
+    "support": {
+      "line": "12.12",
+      "status": "superseded"
+    }
+  },
+  {
+    "id": "ums-12.11.110",
+    "product": "ums",
+    "name": "IGEL UMS 12.11.110",
+    "version": "12.11.110",
+    "label": "12.11.110",
+    "date": "2026-04-15",
+    "kind": "patch",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-11-110",
+    "latest": false,
+    "latestLts": false,
+    "support": {
+      "line": "12.11",
+      "status": "superseded"
+    }
+  },
+  {
+    "id": "ums-12.11.100",
+    "product": "ums",
+    "name": "IGEL UMS 12.11.100",
+    "version": "12.11.100",
+    "label": "12.11.100",
+    "date": "2026-03-31",
+    "kind": "major",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-11-100",
+    "featured": true,
+    "highlights": [
+      "Unauthenticated file disclosure fixed",
+      "Run jobs immediately",
+      "PostgreSQL 16, 17 and 18",
+      "UMS is the App update proxy by default",
+      "Turn off “Stay logged in for 30 days”",
+      "Administrative permissions in the Web App"
+    ],
+    "latest": false,
+    "latestLts": false,
+    "support": {
+      "line": "12.11",
+      "status": "superseded"
+    }
+  },
+  {
+    "id": "ums-12.10.100",
+    "product": "ums",
+    "name": "IGEL UMS 12.10.100",
+    "version": "12.10.100",
+    "label": "12.10.100",
+    "date": "2026-01-15",
+    "kind": "major",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-10-100",
+    "featured": true,
+    "highlights": [
+      "Jobs in the Web App",
+      "License management in the Web App",
+      "Permissions on object directories",
+      "Java 21 and Elasticsearch 8",
+      "Admin CLI: encrypt and encode",
+      "License deployment task and ED25519 for ICG"
+    ],
+    "latest": false,
+    "latestLts": false,
+    "support": {
+      "line": "12.10",
+      "status": "superseded"
+    }
+  },
+  {
+    "id": "ums-12.09.110",
+    "product": "ums",
+    "name": "IGEL UMS 12.09.110",
+    "version": "12.09.110",
+    "label": "12.09.110",
+    "date": "2025-09-23",
+    "kind": "patch",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-09-110",
+    "latest": false,
+    "latestLts": false,
+    "support": {
+      "line": "12.9",
+      "status": "superseded"
+    }
+  },
+  {
+    "id": "ums-12.09.100",
+    "product": "ums",
+    "name": "IGEL UMS 12.09.100",
+    "version": "12.09.100",
+    "label": "12.09.100",
+    "date": "2025-08-26",
+    "kind": "major",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-09-100",
+    "latest": false,
+    "latestLts": false,
+    "support": {
+      "line": "12.9",
+      "status": "superseded"
+    }
+  },
+  {
+    "id": "ums-12.08.130",
+    "product": "ums",
+    "name": "IGEL UMS 12.08.130",
+    "version": "12.08.130",
+    "label": "12.08.130",
+    "date": "2025-07-14",
+    "kind": "patch",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-08-130",
+    "latest": false,
+    "latestLts": false,
+    "support": {
+      "line": "12.8",
+      "status": "superseded"
+    }
+  },
+  {
+    "id": "ums-12.08.120",
+    "product": "ums",
+    "name": "IGEL UMS 12.08.120",
+    "version": "12.08.120",
+    "label": "12.08.120",
+    "date": "2025-06-30",
+    "kind": "patch",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-08-120",
+    "latest": false,
+    "latestLts": false,
+    "support": {
+      "line": "12.8",
+      "status": "superseded"
+    }
+  },
+  {
+    "id": "ums-12.08.110",
+    "product": "ums",
+    "name": "IGEL UMS 12.08.110",
+    "version": "12.08.110",
+    "label": "12.08.110",
+    "date": "2025-06-17",
+    "kind": "patch",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-08-110",
+    "latest": false,
+    "latestLts": false,
+    "support": {
+      "line": "12.8",
+      "status": "superseded"
+    }
+  },
+  {
+    "id": "ums-12.08.100",
+    "product": "ums",
+    "name": "IGEL UMS 12.08.100",
+    "version": "12.08.100",
+    "label": "12.08.100",
+    "date": "2025-05-27",
+    "kind": "major",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-08-100",
+    "latest": false,
+    "latestLts": false,
+    "support": {
+      "line": "12.8",
+      "status": "superseded"
+    }
+  },
+  {
+    "id": "ums-12.07.110",
+    "product": "ums",
+    "name": "IGEL UMS 12.07.110",
+    "version": "12.07.110",
+    "label": "12.07.110",
+    "date": "2025-04-24",
+    "kind": "patch",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-07-110",
+    "latest": false,
+    "latestLts": false,
+    "support": {
+      "line": "12.7",
+      "status": "superseded"
+    }
+  },
+  {
+    "id": "ums-12.07.100",
+    "product": "ums",
+    "name": "IGEL UMS 12.07.100",
+    "version": "12.07.100",
+    "label": "12.07.100",
+    "date": "2025-03-06",
+    "kind": "major",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-07-100",
+    "latest": false,
+    "latestLts": false,
+    "support": {
+      "line": "12.7",
+      "status": "superseded"
+    }
+  },
+  {
+    "id": "ums-12.06.120",
+    "product": "ums",
+    "name": "IGEL UMS 12.06.120",
+    "version": "12.06.120",
+    "label": "12.06.120",
+    "date": "2025-01-16",
+    "kind": "patch",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-06-120",
+    "latest": false,
+    "latestLts": false,
+    "support": {
+      "line": "12.6",
+      "status": "superseded"
+    }
+  },
+  {
+    "id": "ums-12.06.110",
+    "product": "ums",
+    "name": "IGEL UMS 12.06.110",
+    "version": "12.06.110",
+    "label": "12.06.110",
+    "date": "2024-12-10",
+    "kind": "patch",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-06-110",
+    "latest": false,
+    "latestLts": false,
+    "support": {
+      "line": "12.6",
+      "status": "superseded"
+    }
+  },
+  {
+    "id": "ums-12.06.100",
+    "product": "ums",
+    "name": "IGEL UMS 12.06.100",
+    "version": "12.06.100",
+    "label": "12.06.100",
+    "date": "2024-10-24",
+    "kind": "major",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-06-100",
+    "latest": false,
+    "latestLts": false,
+    "support": {
+      "line": "12.6",
+      "status": "superseded"
+    }
+  },
+  {
+    "id": "ums-12.05.130",
+    "product": "ums",
+    "name": "IGEL UMS 12.05.130",
+    "version": "12.05.130",
+    "label": "12.05.130",
+    "date": "2024-08-27",
+    "kind": "patch",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-05-130",
+    "latest": false,
+    "latestLts": false,
+    "support": {
+      "line": "12.5",
+      "status": "superseded"
+    }
+  },
+  {
+    "id": "ums-12.05.120",
+    "product": "ums",
+    "name": "IGEL UMS 12.05.120",
+    "version": "12.05.120",
+    "label": "12.05.120",
+    "date": "2024-07-31",
+    "kind": "patch",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-05-120",
+    "latest": false,
+    "latestLts": false,
+    "support": {
+      "line": "12.5",
+      "status": "superseded"
+    }
+  },
+  {
+    "id": "ums-12.05.110",
+    "product": "ums",
+    "name": "IGEL UMS 12.05.110",
+    "version": "12.05.110",
+    "label": "12.05.110",
+    "date": "2024-07-22",
+    "kind": "patch",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-05-110",
+    "latest": false,
+    "latestLts": false,
+    "support": {
+      "line": "12.5",
+      "status": "superseded"
+    }
+  },
+  {
+    "id": "ums-12.05.100",
+    "product": "ums",
+    "name": "IGEL UMS 12.05.100",
+    "version": "12.05.100",
+    "label": "12.05.100",
+    "date": "2024-07-15",
+    "kind": "major",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-05-100",
+    "latest": false,
+    "latestLts": false,
+    "support": {
+      "line": "12.5",
+      "status": "superseded"
+    }
+  },
+  {
+    "id": "ums-12.04.120",
+    "product": "ums",
+    "name": "IGEL UMS 12.04.120",
+    "version": "12.04.120",
+    "label": "12.04.120",
+    "date": "2024-05-21",
+    "kind": "patch",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-04-120",
+    "latest": false,
+    "latestLts": false,
+    "support": {
+      "line": "12.4",
+      "status": "superseded"
+    }
+  },
+  {
+    "id": "ums-12.04.110",
+    "product": "ums",
+    "name": "IGEL UMS 12.04.110",
+    "version": "12.04.110",
+    "label": "12.04.110",
+    "date": "2024-04-23",
+    "kind": "patch",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-04-110",
+    "latest": false,
+    "latestLts": false,
+    "support": {
+      "line": "12.4",
+      "status": "superseded"
+    }
+  },
+  {
+    "id": "ums-12.04.100",
+    "product": "ums",
+    "name": "IGEL UMS 12.04.100",
+    "version": "12.04.100",
+    "label": "12.04.100",
+    "date": "2024-04-09",
+    "kind": "major",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-04-100",
+    "latest": false,
+    "latestLts": false,
+    "support": {
+      "line": "12.4",
+      "status": "superseded"
+    }
+  },
+  {
+    "id": "ums-12.03.110",
+    "product": "ums",
+    "name": "IGEL UMS 12.03.110",
+    "version": "12.03.110",
+    "label": "12.03.110",
+    "date": "2024-02-05",
+    "kind": "patch",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-03-110",
+    "latest": false,
+    "latestLts": false,
+    "support": {
+      "line": "12.3",
+      "status": "superseded"
+    }
+  },
+  {
+    "id": "ums-12.03.100",
+    "product": "ums",
+    "name": "IGEL UMS 12.03.100",
+    "version": "12.03.100",
+    "label": "12.03.100",
+    "date": "2023-12-13",
+    "kind": "major",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-03-100",
+    "latest": false,
+    "latestLts": false,
+    "support": {
+      "line": "12.3",
+      "status": "superseded"
+    }
+  },
+  {
+    "id": "ums-12.02.130",
+    "product": "ums",
+    "name": "IGEL UMS 12.02.130",
+    "version": "12.02.130",
+    "label": "12.02.130",
+    "date": "2023-11-10",
+    "kind": "patch",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-02-130",
+    "latest": false,
+    "latestLts": false,
+    "support": {
+      "line": "12.2",
+      "status": "superseded"
+    }
+  },
+  {
+    "id": "ums-12.02.120",
+    "product": "ums",
+    "name": "IGEL UMS 12.02.120",
+    "version": "12.02.120",
+    "label": "12.02.120",
+    "date": "2023-09-19",
+    "kind": "patch",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-02-120",
+    "latest": false,
+    "latestLts": false,
+    "support": {
+      "line": "12.2",
+      "status": "superseded"
+    }
+  },
+  {
+    "id": "ums-12.02.110",
+    "product": "ums",
+    "name": "IGEL UMS 12.02.110",
+    "version": "12.02.110",
+    "label": "12.02.110",
+    "date": "2023-08-16",
+    "kind": "patch",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-02-110",
+    "latest": false,
+    "latestLts": false,
+    "support": {
+      "line": "12.2",
+      "status": "superseded"
+    }
+  },
+  {
+    "id": "ums-12.02.100",
+    "product": "ums",
+    "name": "IGEL UMS 12.02.100",
+    "version": "12.02.100",
+    "label": "12.02.100",
+    "date": "2023-07-31",
+    "kind": "major",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-02-100",
+    "latest": false,
+    "latestLts": false,
+    "support": {
+      "line": "12.2",
+      "status": "superseded"
+    }
+  },
+  {
+    "id": "ums-12.01.110",
+    "product": "ums",
+    "name": "IGEL UMS 12.01.110",
+    "version": "12.01.110",
+    "label": "12.01.110",
+    "date": "2023-04-18",
+    "kind": "patch",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-01-110",
+    "latest": false,
+    "latestLts": false,
+    "support": {
+      "line": "12.1",
+      "status": "superseded"
+    }
+  }
+]

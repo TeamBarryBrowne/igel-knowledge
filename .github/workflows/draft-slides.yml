@@ -1,0 +1,94 @@
+name: "Draft slideshows (Copilot)"
+
+# Weekly: find feature releases without a slideshow, open a "Curate slides for …" issue that embeds
+# IGEL's release notes, and assign it to Copilot coding agent, which writes the deck and opens a PR.
+# Assigning Copilot needs a user token: the COPILOT_ASSIGN_TOKEN secret (fine-grained PAT with
+# read/write actions, contents, issues and pull requests). Without it the issue is left for a human.
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "Release id to (re)request, e.g. ums-12.13.100 (default: newest feature releases without a slideshow)"
+        type: string
+        default: ""
+      max:
+        description: "Maximum number of releases"
+        type: number
+        default: 3
+      since_days:
+        description: "Only consider releases from the last N days"
+        type: number
+        default: 365
+
+concurrency:
+  group: draft-slides
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  request:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Find releases without a slideshow
+        id: list
+        env:
+          RELEASE: ${{ inputs.release }}
+          MAX: ${{ inputs.max || 3 }}
+          SINCE: ${{ inputs.since_days || 365 }}
+        run: |
+          if [ -n "$RELEASE" ]; then
+            python3 - <<'EOF'
+          import json, os
+          rid = os.environ["RELEASE"].strip()
+          r = next((x for x in json.load(open("site/api/releases.json"))["releases"] if x["id"] == rid), None)
+          if not r:
+              raise SystemExit(f"unknown release {rid}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("candidates=" + json.dumps([{"id": r["id"], "name": r["name"], "date": r["date"]}]) + "\n")
+          EOF
+          else
+            python3 scripts/curate_slides.py --list --max "$MAX" --since-days "$SINCE"
+          fi
+
+      - name: Open issues and assign Copilot
+        if: steps.list.outputs.candidates != '[]'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ASSIGN_TOKEN: ${{ secrets.COPILOT_ASSIGN_TOKEN }}
+          CANDIDATES: ${{ steps.list.outputs.candidates }}
+          EXPLICIT: ${{ inputs.release != '' }}
+        run: |
+          gh label create curate-slides --color ff8a3d --description "A feature release needs featured slides" --force
+          [ -n "$ASSIGN_TOKEN" ] || echo "::warning::COPILOT_ASSIGN_TOKEN is not set; issues are opened but not assigned to Copilot"
+          instructions="Write the deck exactly as the issue describes: only facts from the embedded release notes, ⚠ notes for anything unverified, then run python3 scripts/build.py and commit json/featured.json and site/. Do not change other files."
+          while IFS=$'\t' read -r id name; do
+            title="Curate slides for $name"
+            # Dedupe on the title: an open issue is never duplicated; a closed one is only reopened on explicit request
+            existing=$(gh issue list --label curate-slides --state all --search "\"$title\" in:title" --json number,title,state \
+              --jq "map(select(.title == \"$title\")) | first // empty")
+            body="$RUNNER_TEMP/$id.md"
+            python3 scripts/curate_slides.py --issue "$id" > "$body"
+            if [ -z "$existing" ]; then
+              url=$(gh issue create --title "$title" --label curate-slides --body-file "$body")
+              number=${url##*/}
+              echo "Opened #$number: $title"
+            else
+              number=$(jq -r .number <<<"$existing"); state=$(jq -r .state <<<"$existing")
+              if [ "$state" = "OPEN" ]; then echo "::notice::#$number is already open for $name"; continue; fi
+              if [ "$EXPLICIT" != "true" ]; then echo "::notice::#$number for $name was closed; dispatch with release=$id to redo it"; continue; fi
+              gh issue reopen "$number" --comment "Requested again from ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            fi
+            [ -n "$ASSIGN_TOKEN" ] || continue
+            jq -n --arg repo "$GITHUB_REPOSITORY" --arg instr "$instructions" \
+              '{assignees: ["copilot-swe-agent[bot]"], agent_assignment: {target_repo: $repo, base_branch: "main", custom_instructions: $instr}}' \
+              | GH_TOKEN="$ASSIGN_TOKEN" gh api --method POST "repos/$GITHUB_REPOSITORY/issues/$number/assignees" --input - --jq '[.assignees[].login] | join(", ")' \
+              && echo "Assigned #$number to Copilot" \
+              || echo "::warning::Could not assign #$number to Copilot (check COPILOT_ASSIGN_TOKEN and that Copilot coding agent is enabled)"
+          done < <(jq -r '.[] | [.id, .name] | @tsv' <<<"$CANDIDATES")
