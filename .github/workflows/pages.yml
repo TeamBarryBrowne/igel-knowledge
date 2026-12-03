@@ -1,0 +1,220 @@
+name: "Build and deploy site"
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - json/**
+      - scripts/**
+      - site/**
+      - VERSION
+      - Dockerfile
+      - container/**
+      - .github/workflows/pages.yml
+  # Build and test only: refresh, commit, deploy and image only run on main
+  pull_request:
+    branches:
+      - main
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Redeploy and republish the image even if no new releases were found"
+        type: boolean
+        default: false
+
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('pages-pr-{0}', github.ref) || 'pages' }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+      issues: write
+
+    outputs:
+      # Scheduled runs only deploy when new data was committed; pushes and manual runs always deploy
+      deploy: ${{ steps.changes.outputs.changed == 'true' || github.event_name == 'push' || inputs.force == true }}
+
+    steps:
+      - uses: actions/checkout@v7
+
+      # Only fetches versions that are not yet in json/, and never removes entries
+      - name: Refresh IGEL OS and UMS release dates
+        id: refresh
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python3 scripts/update_data.py
+
+      - name: Build site data, feeds and API
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: python3 scripts/build.py
+
+      - name: Validate output
+        run: |
+          python3 - <<'EOF'
+          import json, pathlib, xml.etree.ElementTree as ET
+          s = pathlib.Path("site")
+          rel = json.loads((s / "api/releases.json").read_text())
+          assert rel["count"] > 0 and rel["count"] == len(rel["releases"]), "no releases"
+          latest = json.loads((s / "api/latest.json").read_text())
+          assert latest["os"] and latest["ums"], "latest.json incomplete"
+          assert len(json.loads((s / "feed.json").read_text())["items"]) == rel["count"], "feed.json mismatch"
+          assert len(ET.parse(s / "feed.xml").getroot().findall("./channel/item")) == rel["count"], "feed.xml mismatch"
+          assert (s / "data.js").read_text().startswith("window.IGEL="), "data.js broken"
+          version = pathlib.Path("VERSION").read_text().strip()
+          for page in s.glob("*.html"):
+              assert f">v{version}</a>" in page.read_text(), f"{page} lacks the version stamp"
+          print(f"ok: {rel['count']} releases, version {version}")
+          EOF
+
+      - name: Detect changes
+        id: changes
+        run: |
+          if [ -n "$(git status --porcelain -- json site)" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; else echo "changed=false" >> "$GITHUB_OUTPUT"; fi
+          git status --short -- json site
+
+      - name: Commit updated data
+        if: steps.changes.outputs.changed == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          NEW: ${{ steps.refresh.outputs.new_json }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add json site
+          summary=$(python3 -c 'import json,os; n=json.loads(os.environ.get("NEW") or "[]"); print(", ".join(n) if n else "rebuild")')
+          git commit -m "Update IGEL release data: ${summary}"
+          git push
+
+      # Newly detected feature releases get an issue so someone can write their slides in json/featured.json
+      - name: Open slide curation issues
+        if: steps.refresh.outputs.curate_json != '' && steps.refresh.outputs.curate_json != '[]' && github.ref == 'refs/heads/main'
+        uses: actions/github-script@v9
+        env:
+          CURATE: ${{ steps.refresh.outputs.curate_json }}
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const label = 'curate-slides';
+            try {
+              await github.rest.issues.createLabel({ owner, repo, name: label, color: 'ff8a3d', description: 'A new feature release needs featured slides' });
+            } catch (error) { if (error.status !== 422) throw error; }
+            const existing = await github.paginate(github.rest.issues.listForRepo, { owner, repo, state: 'all', labels: label, per_page: 100 });
+            for (const release of JSON.parse(process.env.CURATE)) {
+              const title = `Curate slides for ${release}`;
+              if (existing.some(i => i.title === title)) { core.info(`Already exists: ${title}`); continue; }
+              const body = [
+                `**${release}** was detected by the daily refresh and is already on the timeline and in the feeds.`,
+                '',
+                'To give it a slideshow, add an entry to `json/featured.json` (see the existing entries for the shape: `id`, `product`, `version`, `date`, `source`, `sourceLabel`, `stack`, `tidbits`, `slides[]` with `area`, `title`, `what`, `why`, `enable[]`).',
+                '',
+                'Sources: IGEL OS changelogs are in the IGEL App Portal (`https://app.igel.com/api/applications`, `base_system` → `app.json` → `changelog.en`); UMS release notes are linked from https://kb.igel.com/en/universal-management-suite/current/ums-release-notes.',
+                '',
+                'Only use settings, commands and API calls that are documented in the release notes or IGEL docs, and mark anything unverified with a ⚠ note.',
+              ].join('\n');
+              const created = await github.rest.issues.create({ owner, repo, title, body, labels: [label] });
+              core.info(`Opened #${created.data.number}: ${title}`);
+            }
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+      - name: Upload site for the container image
+        uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: site
+          if-no-files-found: error
+          retention-days: 1
+
+  deploy:
+    if: needs.build.outputs.deploy == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
+  # Publishes ghcr.io/<owner>/igel-releases:latest from exactly the site that was just deployed.
+  # Versioned and stable tags come from release.yml when a v* tag is pushed.
+  image:
+    if: needs.deploy.result == 'success'
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: site
+
+      - name: Image metadata
+        id: meta
+        run: |
+          echo "image=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+          echo "created=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+          echo "short_sha=$(git rev-parse --short=7 HEAD)" >> "$GITHUB_OUTPUT"
+          echo "version=$(cat VERSION)" >> "$GITHUB_OUTPUT"
+
+      - uses: docker/setup-qemu-action@v4
+
+      - uses: docker/setup-buildx-action@v4
+
+      - name: Build for the smoke test
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          load: true
+          tags: igel-notes:test
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Smoke test
+        run: |
+          docker run -d --name igel-smoke -p 8080:8080 igel-notes:test
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8080/healthz >/dev/null 2>&1 && break; sleep 1; done
+          bash scripts/test-container.sh http://127.0.0.1:8080 || { docker logs igel-smoke; exit 1; }
+          docker rm -f igel-smoke
+
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push multi-arch image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: |
+            ${{ steps.meta.outputs.image }}:latest
+            ${{ steps.meta.outputs.image }}:sha-${{ steps.meta.outputs.short_sha }}
+          build-args: |
+            REVISION=${{ github.sha }}
+            CREATED=${{ steps.meta.outputs.created }}
+            VERSION=${{ steps.meta.outputs.version }}-${{ steps.meta.outputs.short_sha }}
+          cache-from: type=gha

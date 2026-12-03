@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IGEL Notes: IGEL OS 12 &amp; UMS 12 release timeline</title>
+<link rel="icon" href="hedgehog.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="application/rss+xml" title="IGEL Notes (RSS)" href="feed.xml">
+<link rel="alternate" type="application/feed+json" title="IGEL Notes (JSON Feed)" href="feed.json">
+<script src="theme.js"></script>
+<style>
+.tl{padding:18px 20px 12px}
+.tl-lane{height:64px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0 6px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-size:22px;letter-spacing:-.02em}
+.stat small{color:var(--muted);font-size:12px}
+.stat.os b{color:var(--os)}.stat.ums b{color:var(--ums)}
+.year{margin-top:26px}
+.year h2{font-size:20px;margin:0 0 10px;display:flex;align-items:baseline;gap:12px}
+.year h2 small{font-size:12.5px;color:var(--muted);font-weight:400}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cols.single{grid-template-columns:1fr}
+@media (max-width:860px){.cols{grid-template-columns:1fr}}
+.list{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.list.os{--lc:var(--os)}.list.ums{--lc:var(--ums)}
+.list h3{margin:0;padding:8px 14px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--lc);border-bottom:1px solid var(--line)}
+.item{display:grid;grid-template-columns:90px 1fr auto;gap:10px;align-items:center;padding:7px 14px;border-top:1px solid var(--line);font-size:13.5px;scroll-margin-top:90px;transition:background .3s}
+.item:first-of-type{border-top:0}
+.item .d{color:var(--muted);font:12px var(--mono)}
+.item .v{font-weight:600}
+.item.hotfix .v{font-weight:400;color:var(--muted)}
+.item.flash{background:rgba(255,138,61,.18)}
+.badge{font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:5px;margin-left:6px;letter-spacing:.03em;vertical-align:1px}
+.badge.major{background:color-mix(in srgb,var(--lc) 18%,transparent);color:var(--lc)}
+.badge.lts{border:1px solid var(--lc);color:var(--lc)}
+.badge.feat{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#1b1206}
+.item a{font-size:12px;text-decoration:none;white-space:nowrap}
+.empty{padding:10px 14px;color:var(--muted);font-size:13px}
+.toggle{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-left:auto}
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html" class="logo" title="IGEL Notes home"><img src="hedgehog.svg" alt="IGEL Notes home"></a>
+  <div>
+    <h1><span class="g">IGEL Notes</span>: release timeline</h1>
+    <p>Every IGEL OS 12 and UMS 12 release since late 2022. Glowing releases have a feature slideshow.</p>
+  </div>
+  <nav class="feeds">
+    <a href="index.html">✨ Highlights</a><a href="timeline.html" class="here">🗓️ Timeline</a>
+    <a href="api.html">⚙️ API</a>
+    <a href="feed.xml">📡 RSS</a><a href="feed.json">🧾 JSON Feed</a>
+    <button class="search-btn" id="searchBtn" aria-label="Search (press /)">🔎 Search <kbd>/</kbd></button><button class="theme-btn" id="themeBtn">☀️ Light</button>
+  </nav>
+</header>
+
+<div class="wrap">
+  <div class="filters" id="filters">
+    <button class="chip active" data-f="all">All releases</button>
+    <button class="chip" data-f="os">IGEL OS 12</button>
+    <button class="chip" data-f="ums">UMS 12</button>
+    <label class="toggle"><input type="checkbox" id="hotfix" checked> show hotfix (PR) builds</label>
+  </div>
+
+  <div class="tl" id="tl">
+    <div id="lanes"></div>
+    <div class="tl-axis" id="axis"></div>
+    <div class="tl-legend">
+      <span><i style="width:14px;height:14px"></i>feature release</span>
+      <span><i></i>maintenance</span>
+      <span><i style="width:5px;height:5px"></i>hotfix (PR)</span>
+      <span><i style="background:transparent;box-shadow:inset 0 0 0 2px var(--muted)"></i>LTS</span>
+      <span><i style="background:var(--accent);box-shadow:0 0 8px var(--accent)"></i>has a slideshow</span>
+    </div>
+    <div class="tl-tip" id="tip"></div>
+  </div>
+
+  <div class="stats" id="stats"></div>
+  <div id="years"></div>
+</div>
+<footer>OS dates are App Portal build dates. UMS dates are from the IGEL KB, with 12.06.120 corrected from 2024-01-16 to 2025-01-16. Not affiliated with IGEL Technology. Press / to search.<br>IGEL Notes <a class="ver" href="https://github.com/erikgraa/igel-releases/blob/main/CHANGELOG.md">v0.6.0</a> · data generated <span id="gen"></span> · <a href="https://github.com/erikgraa/igel-releases">source</a></footer>
+
+<script src="data.js"></script>
+<script src="search.js"></script>
+<script src="timeline.js"></script>
+</body>
+</html>

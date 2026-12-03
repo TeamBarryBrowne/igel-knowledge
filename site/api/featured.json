@@ -1,0 +1,376 @@
+[
+  {
+    "id": "os-12.10.0",
+    "product": "os",
+    "version": "12.10.0",
+    "date": "2026-07-31",
+    "source": "https://app.igel.com/api/application/base_system/12.10.0/app.json",
+    "sourceLabel": "IGEL App Portal changelog (Base System 12.10.0)",
+    "stack": [
+      "Base System 12.10.0",
+      "OpenSSL 1.1 removed",
+      "Surface Pro 10 supported"
+    ],
+    "tidbits": [
+      [
+        "🔗",
+        "Pairs with UMS 12.14: OS 12.10.0 adds <b>BC&amp;DR Emergency Mode</b>, and UMS 12.14.100 logs every Emergency Mode action in Unified Logging."
+      ],
+      [
+        "🧯",
+        "Legacy, unused OpenSSL 1.1 binaries and obsolete certs in <code>/wfs/client-certs</code> are gone."
+      ],
+      [
+        "💻",
+        "Microsoft Surface Pro 10 is now officially supported. 12.9.0 quietly shipped its kernel modules ahead of time."
+      ],
+      [
+        "⌨️",
+        "On the Lenovo L13 2-in-1 Gen 6, <kbd>Ctrl</kbd>+<kbd>F12</kbd> jumps to the browser URL bar."
+      ]
+    ],
+    "slides": [
+      {
+        "area": "Audio",
+        "title": "Rule-based default audio device",
+        "what": "Define prioritized rules by class (HDMI/DisplayPort, Speakers, Headphones, Microphone…) or by specific card/port. The highest-priority rule matching a connected device wins, and rules re-apply whenever devices are added or removed.",
+        "why": "Hot-desking users plug into different docks and headsets all day. The right speaker and mic are now picked automatically, which cuts “I can’t hear you” tickets.",
+        "enable": [
+          {
+            "label": "Profile (UMS)",
+            "code": "Devices > Audio > Options > default output/input rules\n  Priority, Type [Class|Device], Class, Card, Port, Profile"
+          },
+          {
+            "label": "IGEL OS shell",
+            "code": "# List available input/output devices\nigel-default-sound-setter --list\n\n# Registry keys (% = rule instance)\nuserinterface.sound.default_output.rules%.priority\nuserinterface.sound.default_output.rules%.class\nuserinterface.sound.default_input.rules%.class"
+          }
+        ]
+      },
+      {
+        "area": "Network",
+        "title": "Network bonding in the setup",
+        "what": "New setup panels for bonding groups: mode, LACP rate, MII/ARP link monitoring, ARP targets, up/down delays and transmit hash policy, with Ethernet interfaces assigned to a bond and an optional primary.",
+        "why": "Redundant uplinks for kiosks, control rooms and trading floors, where a single cable pull must not drop the session.",
+        "enable": [
+          {
+            "label": "Profile (UMS)",
+            "code": "Network > LAN Interfaces > Bonding groups > Group N\n  Bond mode, LACP rate, Bond link monitoring, ARP targets\nNetwork > LAN Interfaces > Ethernet > Interface N\n  Bonding group, This is the primary device in the bond"
+          },
+          {
+            "label": "IGEL OS shell",
+            "code": "# Registry keys (% = instance)\nnetwork.interfaces.bonding.bond%.mode\nnetwork.interfaces.bonding.bond%.lacp_rate\nnetwork.interfaces.ethernet.device%.bond_index\nnetwork.interfaces.ethernet.device%.bond_primary"
+          }
+        ]
+      },
+      {
+        "area": "App Management",
+        "title": "Disable default repositories",
+        "what": "One switch disables all repositories with priority 110 or lower, the built-in repositories, and repositories provided by the UMS acting as update proxy.",
+        "why": "This gives you strict control of where apps and updates come from, which suits air-gapped and regulated fleets.",
+        "enable": [
+          {
+            "label": "Profile (UMS)",
+            "code": "System > Update > Disable default repositories = enabled"
+          },
+          {
+            "label": "IGEL OS shell",
+            "code": "# registry key, bool (default: disabled)\nsetparam update.disable_default_repos true"
+          }
+        ],
+        "note": "Settings changed locally are overwritten by UMS-assigned profiles on managed devices."
+      },
+      {
+        "area": "Smartcard",
+        "title": "Windows Server 2025 PKINIT & GPG smartcards",
+        "what": "A parameter for the Kerberos PKINIT PAChecksum2 extension, which must be on for Windows Server 2025 and later domain controllers. Also new: the components to use smartcards with GPG (scdaemon, pinentry).",
+        "why": "Smartcard logon keeps working as domain controllers move to Windows Server 2025.",
+        "enable": [
+          {
+            "label": "IGEL OS shell",
+            "code": "# default: true\nsetparam auth.krb5.realms.pkinit.pkinit_send_pachecksum2 true\n\n# GPG smartcard\nsystem.security.gpg.pinentry-program   # /bin/pinentry-qt (default)\nsystem.security.gpg.scdaemon.pcsc-shared  # true (default)"
+          }
+        ]
+      },
+      {
+        "area": "Bluetooth",
+        "title": "Bluetooth allow list by Manufacturer ID or Service UUID",
+        "what": "Bluetooth Access Control filters can now match a Manufacturer ID (e.g. 0x004c) or 128-bit Service UUIDs, on top of Class-of-Device rules from 12.9.0.",
+        "why": "Allow the exact headset model your org bought and block everything else.",
+        "enable": [
+          {
+            "label": "Profile (UMS)",
+            "code": "Devices > Bluetooth > Access Control > Manufacturer ID / Service UUIDs"
+          },
+          {
+            "label": "IGEL OS shell",
+            "code": "devices.bluetooth.access_control.cod_filter%.manufacturer_key\ndevices.bluetooth.access_control.cod_filter%.service_uuids"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "os-12.9.0",
+    "product": "os",
+    "version": "12.9.0",
+    "date": "2026-06-08",
+    "source": "https://app.igel.com/api/application/base_system/12.9.0/app.json",
+    "sourceLabel": "IGEL App Portal changelog (Base System 12.9.0)",
+    "stack": [
+      "Base System 12.9.0",
+      "shim signed MS 2011 + 2023"
+    ],
+    "tidbits": [
+      [
+        "📅",
+        "12.9.0 landed three days before 12.8.2 <b>LTS</b>. From here the 12.8.x line continues as the long-term-support track (12.8.3, 12.8.4 LTS)."
+      ],
+      [
+        "⠿",
+        "Braille displays now work with the Orca screen reader."
+      ],
+      [
+        "🪪",
+        "Smartcard removal can now do <i>nothing</i>, in addition to log out and lock."
+      ],
+      [
+        "🔢",
+        "Version naming trivia: OS 12 started as <code>12.01.100</code>-style and switched to <code>12.2.0</code> semver in Sep 2023, while UMS kept <code>12.xx.yyy</code>."
+      ]
+    ],
+    "slides": [
+      {
+        "area": "Secure Boot",
+        "title": "Dual-signed shim bootloader",
+        "what": "The shim is now signed with both the Microsoft 2011 and 2023 UEFI CA certificates.",
+        "why": "The Microsoft 2011 Secure Boot certificates start expiring in June 2026. Dual signing keeps devices booting on old and new firmware alike, which makes this the most important upgrade reason in the release.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "# No configuration. Update the Base System to 12.9.0 or later.\n# Watch for: downgrades below 12.7.0 and revoked older shims (see Known Issues)."
+          }
+        ]
+      },
+      {
+        "area": "Bluetooth",
+        "title": "Bluetooth Access Control",
+        "what": "Allow-list rules by Major/Minor Class of Device. Only matching devices can pair and connect, and previously paired devices that no longer match are unpaired automatically.",
+        "why": "Stops data-exfiltration and keystroke-injection risks from random Bluetooth peripherals.",
+        "enable": [
+          {
+            "label": "Profile (UMS)",
+            "code": "Devices > Bluetooth > Access Control\n  Enable Bluetooth Access Control = enabled\n  Class of Device Whitelist = <rules>"
+          },
+          {
+            "label": "IGEL OS shell",
+            "code": "setparam devices.bluetooth.access_control.enabled true"
+          }
+        ]
+      },
+      {
+        "area": "WiFi",
+        "title": "Only managed Wi-Fi networks",
+        "what": "The Wi-Fi tray app can show only managed SSIDs, so users can’t join unmanaged networks.",
+        "why": "Keeps endpoints off hotel/café Wi-Fi and rogue hotspots in kiosk and frontline scenarios.",
+        "enable": [
+          {
+            "label": "IGEL OS shell",
+            "code": "setparam network.interfaces.wirelesslan.device0.show_only_managed_ssids true"
+          }
+        ]
+      },
+      {
+        "area": "OSC Installer",
+        "title": "modify_osc_image: build your own installer",
+        "what": "A new tool to customize OSC installation images by preinstalling apps, certificates and settings, enabling unattended installs, and choosing reboot or shutdown afterwards.",
+        "why": "Zero-touch mass rollouts: image a pallet of devices that come up already configured.",
+        "enable": [
+          {
+            "label": "Tool",
+            "code": "modify_osc_image   # see the tool's help for options\n# Caution: an OSC install overwrites existing OS and data partitions"
+          }
+        ]
+      },
+      {
+        "area": "Smartcard",
+        "title": "Smartcard username hint",
+        "what": "AD/Kerberos smartcard logon can take a username hint, so one card can log in to accounts other than the one in its certificate.",
+        "why": "Admins with separate privileged accounts can use one smartcard.",
+        "enable": [
+          {
+            "label": "Profile (UMS)",
+            "code": "Security > Logon > Active Directory/Kerberos > Enable smartcard username hint"
+          },
+          {
+            "label": "IGEL OS shell",
+            "code": "setparam auth.login.smartcard_userhint true\n# Removal action: log out (default) / lock device / no action\ngetparam auth.login.sc_removal_action"
+          }
+        ]
+      },
+      {
+        "area": "Remote Management",
+        "title": "Persona Profiles & HTTPS peer updates",
+        "what": "Initial support for UMS Persona Profiles, a SCEP “Challenge Password” for certificate enrollment via UMS as CA proxy, and HTTPS for Distributed Peer Update.",
+        "why": "Persona Profiles bring user-centric configuration, and peer-to-peer updates are now encrypted in transit.",
+        "enable": [
+          {
+            "label": "UMS",
+            "code": "Assign a Persona Profile in the UMS Web App (requires a UMS version with Persona Profiles)"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ums-12.15.100",
+    "product": "ums",
+    "version": "12.15.100",
+    "date": "2026-11-16",
+    "source": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-15-100",
+    "sourceLabel": "IGEL KB: Notes for Release IGEL UMS 12.15.100",
+    "stack": [
+      "Tomcat 11.0.26",
+      "Azul Zulu JRE 21.0.12.1",
+      "PostgreSQL 11–18",
+      "Edge 154+ / Chrome 155+"
+    ],
+    "tidbits": [
+      [
+        "🧹",
+        "Windows Server 2019 is <b>removed</b> from the supported UMS environments, so plan for 2022/2025."
+      ],
+      [
+        "⏱️",
+        "Fixed: admin tasks repeating every <i>n</i> minutes skipped runs between the top of the hour and their start minute."
+      ],
+      [
+        "🚫",
+        "Jobs can no longer be set to “Never”. Toggle them <b>Inactive</b> instead."
+      ],
+      [
+        "🔐",
+        "Devices now get a qualified HTTP 401 (<code>WWW-Authenticate</code>) to tell “unregistered” from “can’t authenticate right now”."
+      ],
+      [
+        "🦕",
+        "Apache Derby’s regular support has expired, and support will end in a later UMS version."
+      ]
+    ],
+    "slides": [
+      {
+        "area": "Web App · Devices",
+        "title": "Secure Terminal in the browser",
+        "what": "Open a secure remote terminal session to IGEL OS 12 devices straight from the UMS Web App.",
+        "why": "Help desk gets a shell in seconds, while access stays brokered by the UMS.",
+        "enable": [
+          {
+            "label": "Web App",
+            "code": "Devices > select device > Secure Terminal\n# Prerequisite: KB \"Configuring the Secure Terminal in IGEL UMS\""
+          }
+        ]
+      },
+      {
+        "area": "Web App · IMH",
+        "title": "IGEL Managed Hypervisor VM operations",
+        "what": "A dedicated IMH section with External Storages, an Exporter Image Inventory (Deploy → Publish → Retire) and VM actions: Start, Stop, Backup, Restore and Reimage, in bulk too.",
+        "why": "Windows VMs on IGEL endpoints can be lifecycle-managed from the same console as the OS.",
+        "enable": [
+          {
+            "label": "Web App",
+            "code": "IGEL Managed Hypervisor > External Storages > Create\nIGEL Managed Hypervisor > Exporter Image Inventory > Deploy / Publish / Retire\nProfiles > IMH VM profile > External Storage + Image/Version"
+          }
+        ]
+      },
+      {
+        "area": "UMS common",
+        "title": "Admin settings as configuration",
+        "what": "Some administrator settings can be supplied by an external configuration file or environment variables.",
+        "why": "Infrastructure-as-code for the UMS: reproducible installs and HA nodes.",
+        "enable": [
+          {
+            "label": "PowerShell",
+            "code": "# Pattern only. Key names are in the KB article referenced by the release notes\n[Environment]::SetEnvironmentVariable('<UMS_SETTING>', '<value>', 'Machine')"
+          }
+        ],
+        "note": "⚠ The release notes don't name the keys, so verify them in the KB before use."
+      },
+      {
+        "area": "Web App",
+        "title": "Quick Search, FIPS badges & new navigation",
+        "what": "Quick Search across Devices, Profiles, Priority and Persona Profiles, CICs and Files. FIPS status shows on device cards, with warnings for BCrypt or app assignments that may affect FIPS compliance.",
+        "why": "Faster navigation in big trees, and compliance drift is visible at a glance.",
+        "enable": [
+          {
+            "label": "IMI API",
+            "code": "# Scripted device lookup via IMI REST (verify against the IMI reference)\n$ums = 'https://ums.contoso.local:8443'\n$s = New-Object Microsoft.PowerShell.Commands.WebRequestSession\nInvoke-RestMethod -Method Post \"$ums/umsapi/v3/login\" -Credential (Get-Credential) -Authentication Basic -WebSession $s\n(Invoke-RestMethod \"$ums/umsapi/v3/thinclients\" -WebSession $s) | Where-Object name -like '*kiosk*'"
+          }
+        ],
+        "note": "⚠ The IMI v3 endpoints still need checking against the IMI API reference."
+      }
+    ]
+  },
+  {
+    "id": "ums-12.14.100",
+    "product": "ums",
+    "version": "12.14.100",
+    "date": "2026-09-09",
+    "source": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-14-100",
+    "sourceLabel": "IGEL KB: Notes for Release IGEL UMS 12.14.100",
+    "stack": [
+      "Tomcat 11.0.24",
+      "Azul Zulu 21.0.12+8"
+    ],
+    "tidbits": [
+      [
+        "🙃",
+        "Fixed: the <b>Active</b> toggle for jobs was inverted, so creating an “active” job gave you an inactive one."
+      ],
+      [
+        "🏷️",
+        "The device badge now reads “New settings available” instead of “Update available”."
+      ],
+      [
+        "🖥️",
+        "The Shadow button is disabled while a dual-boot device is running Windows."
+      ]
+    ],
+    "slides": [
+      {
+        "area": "Web App · Devices",
+        "title": "Update on Shutdown",
+        "what": "The “Update on Shutdown” command is available for IGEL OS 12 devices.",
+        "why": "Updates roll out when users log off, with no mid-shift reboots.",
+        "enable": [
+          {
+            "label": "Web App",
+            "code": "Devices > select device(s) > Update on Shutdown"
+          }
+        ]
+      },
+      {
+        "area": "UMS common",
+        "title": "Calmer App Portal sync",
+        "what": "Burst refreshes are merged into one run, sync jobs are coordinated across multi-node UMS, and read requests retry automatically on HTTP 429/502/503/504.",
+        "why": "Fewer failed app syncs and less database load in HA deployments.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "# On by default after upgrading to 12.14.100"
+          }
+        ]
+      },
+      {
+        "area": "Unified Logging",
+        "title": "BC&DR Emergency Mode is fully logged",
+        "what": "Every action performed in BC&DR Emergency Mode is written to Unified Logging.",
+        "why": "Break-glass actions stay auditable.",
+        "enable": [
+          {
+            "label": "Web App",
+            "code": "Logging > Unified Logging > filter on Emergency Mode actions"
+          }
+        ]
+      }
+    ]
+  }
+]
