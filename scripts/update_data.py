@@ -18,7 +18,7 @@ JSON = ROOT / "json"
 APPS = "https://app.igel.com/api/applications"
 UMS_INDEX = "https://kb.igel.com/en/universal-management-suite/current/ums-release-notes"
 UMS_PAGE = "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-{}"
-UA = {"User-Agent": "igel-notes-updater (+https://github.com/erikgraa/igel-releases)"}
+UA = {"User-Agent": "igel-releases-updater (+https://github.com/erikgraa/igel-releases)"}
 
 
 def get(url):
@@ -79,14 +79,6 @@ def update_ums():
     return rows, new
 
 
-def is_feature(product, row):
-    # Same rule as build.py: OS x.y.0/.100/.900 without PR, UMS x.y.100
-    if product == "ums":
-        return row["v"].endswith(".100")
-    pub = row["pub"]
-    return " PR " not in pub and bool(re.search(r"^12\.\d+\.(0|900|100)\b", re.sub(r"^12\.0+(\d)", r"12.\1", pub)))
-
-
 def main():
     os_rows, os_new = update_os()
     ums_rows, ums_new = update_ums()
@@ -95,15 +87,12 @@ def main():
     if ums_new:
         save("ums-dates.json", ums_rows)
     found = [f"IGEL OS {r['pub']} ({r['d']})" for r in os_new] + [f"IGEL UMS {r['v']} ({r['d']})" for r in ums_new]
-    curate = [f"IGEL OS {r['pub']}" for r in os_new if is_feature("os", r)] + \
-             [f"IGEL UMS {r['v']}" for r in ums_new if is_feature("ums", r)]
     print("New releases: " + (", ".join(found) if found else "none"))
     out = os.environ.get("GITHUB_OUTPUT")
     if out:
         with open(out, "a", encoding="utf-8") as f:
             f.write(f"new_count={len(found)}\n")
             f.write(f"new_json={json.dumps(found)}\n")
-            f.write(f"curate_json={json.dumps(curate)}\n")
 
 
 if __name__ == "__main__":

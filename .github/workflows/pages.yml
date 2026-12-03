@@ -72,7 +72,10 @@ jobs:
           assert (s / "data.js").read_text().startswith("window.IGEL="), "data.js broken"
           version = pathlib.Path("VERSION").read_text().strip()
           for page in s.glob("*.html"):
-              assert f">IGEL Notes v{version}</a>" in page.read_text(), f"{page} lacks the version stamp"
+              assert f">IGEL Releases v{version}</a>" in page.read_text(), f"{page} lacks the version stamp"
+              if page.name != "404.html":
+                  assert 'property="og:image"' in page.read_text(), f"{page} lacks link-preview tags"
+          assert (s / "og.png").stat().st_size > 10000, "og.png missing"
           # Latest: os is the newest non-LTS build, osLts the newest LTS build
           assert not latest["os"]["lts"] and latest["osLts"]["lts"], "latest.os must be non-LTS, latest.osLts LTS"
           # Support: every release has a status, exactly one current line per product, lifecycle complete
@@ -120,35 +123,7 @@ jobs:
           git commit -m "Update IGEL release data: ${summary}"
           git push
 
-      # Newly detected feature releases get an issue so someone can write their slides in json/featured.json
-      - name: Open slide curation issues
-        if: steps.refresh.outputs.curate_json != '' && steps.refresh.outputs.curate_json != '[]' && github.ref == 'refs/heads/main'
-        uses: actions/github-script@v9
-        env:
-          CURATE: ${{ steps.refresh.outputs.curate_json }}
-        with:
-          script: |
-            const { owner, repo } = context.repo;
-            const label = 'curate-slides';
-            try {
-              await github.rest.issues.createLabel({ owner, repo, name: label, color: 'ff8a3d', description: 'A new feature release needs featured slides' });
-            } catch (error) { if (error.status !== 422) throw error; }
-            const existing = await github.paginate(github.rest.issues.listForRepo, { owner, repo, state: 'all', labels: label, per_page: 100 });
-            for (const release of JSON.parse(process.env.CURATE)) {
-              const title = `Curate slides for ${release}`;
-              if (existing.some(i => i.title === title)) { core.info(`Already exists: ${title}`); continue; }
-              const body = [
-                `**${release}** was detected by the daily refresh and is already on the timeline and in the feeds.`,
-                '',
-                'To give it a slideshow, add an entry to `json/featured.json` (see the existing entries for the shape: `id`, `product`, `version`, `date`, `source`, `sourceLabel`, `stack`, `tidbits`, `slides[]` with `area`, `title`, `what`, `why`, `enable[]`).',
-                '',
-                'Sources: IGEL OS changelogs are in the IGEL App Portal (`https://app.igel.com/api/applications`, `base_system` → `app.json` → `changelog.en`); UMS release notes are linked from https://kb.igel.com/en/universal-management-suite/current/ums-release-notes.',
-                '',
-                'Only use settings, commands and API calls that are documented in the release notes or IGEL docs, and mark anything unverified with a ⚠ note.',
-              ].join('\n');
-              const created = await github.rest.issues.create({ owner, repo, title, body, labels: [label] });
-              core.info(`Opened #${created.data.number}: ${title}`);
-            }
+      # New feature releases without slides are handled weekly by draft-slides.yml (AI draft PR, or a curate issue as fallback)
 
       # IGEL's lifecycle page changed (new hash) or could not be parsed (cached copy used): ask a human to check
       - name: Open lifecycle review issue
@@ -253,13 +228,13 @@ jobs:
         with:
           context: .
           load: true
-          tags: igel-notes:test
+          tags: igel-releases:test
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
       - name: Smoke test
         run: |
-          docker run -d --name igel-smoke -p 8080:8080 igel-notes:test
+          docker run -d --name igel-smoke -p 8080:8080 igel-releases:test
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8080/healthz >/dev/null 2>&1 && break; sleep 1; done
           bash scripts/test-container.sh http://127.0.0.1:8080 || { docker logs igel-smoke; exit 1; }
           docker rm -f igel-smoke

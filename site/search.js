@@ -1,4 +1,4 @@
-/* IGEL Notes search: / or Ctrl/Cmd+K opens, ↑/↓ move, Enter opens, Esc closes. */
+/* IGEL Releases search: / or Ctrl/Cmd+K opens, ↑/↓ move, Enter opens, Esc closes. */
 (function () {
   if (!window.IGEL) return;
   const {releases, featured, support} = window.IGEL;
@@ -48,7 +48,7 @@
   const box = document.createElement('div');
   box.className = 'search';
   box.hidden = true;
-  box.innerHTML = `<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search IGEL Notes">
+  box.innerHTML = `<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search IGEL Releases">
     <div class="search-in"><span aria-hidden="true">🔎</span><input id="q" type="search" autocomplete="off" spellcheck="false"
       placeholder="Search releases, features, registry keys…" aria-controls="qres" aria-autocomplete="list"><kbd>Esc</kbd></div>
     <ul id="qres" class="search-res" role="listbox"></ul>

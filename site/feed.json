@@ -1,6 +1,6 @@
 {
   "version": "https://jsonfeed.org/version/1.1",
-  "title": "IGEL Notes: IGEL OS 12 & UMS 12 releases",
+  "title": "IGEL Releases: IGEL OS 12 & UMS 12",
   "home_page_url": "https://igel.graa.dev/",
   "feed_url": "https://igel.graa.dev/feed.json",
   "items": [
@@ -239,9 +239,9 @@
     {
       "id": "ums-12.13.100",
       "title": "IGEL UMS 12.13.100",
-      "url": "https://igel.graa.dev/timeline.html#ums-12.13.100",
+      "url": "https://igel.graa.dev/#ums-12.13.100",
       "external_url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-13-100",
-      "content_text": "IGEL UMS 12.13.100 released 2026-07-31.",
+      "content_text": "Highlights: Business Continuity and Disaster Recovery (BC&DR); BC&DR criteria in Default Directory Rules; Manage IGEL Managed Containers remotely; A proxy per Distributed App Repository; Optional offline_access scope; Older platforms dropped",
       "date_published": "2026-07-31T00:00:00Z",
       "tags": [
         "ums",
@@ -325,9 +325,9 @@
     {
       "id": "ums-12.12.100",
       "title": "IGEL UMS 12.12.100",
-      "url": "https://igel.graa.dev/timeline.html#ums-12.12.100",
+      "url": "https://igel.graa.dev/#ums-12.12.100",
       "external_url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-12-100",
-      "content_text": "IGEL UMS 12.12.100 released 2026-06-10.",
+      "content_text": "Highlights: Persona Profiles; Stronger password hashing; Administrative Tasks & Default Directory Rules in the Web App; SCEP for UMS as CA Proxy; Configurable “Stay logged in”; Tomcat 11 and Oracle 19c",
       "date_published": "2026-06-10T00:00:00Z",
       "tags": [
         "ums",
@@ -385,9 +385,9 @@
     {
       "id": "os-12.8.0",
       "title": "IGEL OS 12.8.0",
-      "url": "https://igel.graa.dev/timeline.html#os-12.8.0",
+      "url": "https://igel.graa.dev/#os-12.8.0",
       "external_url": "https://app.igel.com/",
-      "content_text": "IGEL OS 12.8.0 released 2026-04-08.",
+      "content_text": "Highlights: Mutter replaces xfwm4; Full accessibility suite; Automatic peer discovery for updates; UMS-as-CA-Proxy certificates; WPA3 Enterprise 192-bit & server cert checks; EU ErP Lot 6 power defaults",
       "date_published": "2026-04-08T00:00:00Z",
       "tags": [
         "os",
@@ -409,9 +409,9 @@
     {
       "id": "ums-12.11.100",
       "title": "IGEL UMS 12.11.100",
-      "url": "https://igel.graa.dev/timeline.html#ums-12.11.100",
+      "url": "https://igel.graa.dev/#ums-12.11.100",
       "external_url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-11-100",
-      "content_text": "IGEL UMS 12.11.100 released 2026-03-31.",
+      "content_text": "Highlights: Unauthenticated file disclosure fixed; Run jobs immediately; PostgreSQL 16, 17 and 18; UMS is the App update proxy by default; Turn off “Stay logged in for 30 days”; Administrative permissions in the Web App",
       "date_published": "2026-03-31T00:00:00Z",
       "tags": [
         "ums",
@@ -433,9 +433,9 @@
     {
       "id": "ums-12.10.100",
       "title": "IGEL UMS 12.10.100",
-      "url": "https://igel.graa.dev/timeline.html#ums-12.10.100",
+      "url": "https://igel.graa.dev/#ums-12.10.100",
       "external_url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-10-100",
-      "content_text": "IGEL UMS 12.10.100 released 2026-01-15.",
+      "content_text": "Highlights: Jobs in the Web App; License management in the Web App; Permissions on object directories; Java 21 and Elasticsearch 8; Admin CLI: encrypt and encode; License deployment task and ED25519 for ICG",
       "date_published": "2026-01-15T00:00:00Z",
       "tags": [
         "ums",

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Smoke test of a running IGEL Notes container: content types, headers, 404 and a non-zero release count.
+# Smoke test of a running IGEL Releases container: content types, headers, 404 and a non-zero release count.
 # Usage: scripts/test-container.sh [base-url]   (default http://127.0.0.1:8080)
 set -euo pipefail
 

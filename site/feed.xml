@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-  <title>IGEL Notes: IGEL OS 12 &amp; UMS 12 releases</title>
+  <title>IGEL Releases: IGEL OS 12 &amp; UMS 12</title>
   <link>https://igel.graa.dev/</link>
   <atom:link href="https://igel.graa.dev/feed.xml" rel="self" type="application/rss+xml"/>
   <description>New IGEL OS 12 and UMS 12 releases with feature highlights.</description>
-  <generator>IGEL Notes 0.6.0</generator>
-  <lastBuildDate>Thu, 03 Dec 2026 03:00:40 +0000</lastBuildDate>
+  <generator>IGEL Releases 0.6.0</generator>
+  <lastBuildDate>Thu, 03 Dec 2026 03:09:02 +0000</lastBuildDate>
   <item>
     <title>IGEL UMS 12.15.110</title>
     <link>https://igel.graa.dev/timeline.html#ums-12.15.110</link>
@@ -161,11 +161,11 @@
   </item>
   <item>
     <title>IGEL UMS 12.13.100</title>
-    <link>https://igel.graa.dev/timeline.html#ums-12.13.100</link>
+    <link>https://igel.graa.dev/#ums-12.13.100</link>
     <guid isPermaLink="false">ums-12.13.100</guid>
     <category>IGEL UMS</category>
     <pubDate>Fri, 31 Jul 2026 00:00:00 +0000</pubDate>
-    <description>IGEL UMS 12.13.100 released 2026-07-31.</description>
+    <description>Highlights: Business Continuity and Disaster Recovery (BC&amp;DR); BC&amp;DR criteria in Default Directory Rules; Manage IGEL Managed Containers remotely; A proxy per Distributed App Repository; Optional offline_access scope; Older platforms dropped</description>
   </item>
   <item>
     <title>IGEL OS 12.10.0</title>
@@ -217,11 +217,11 @@
   </item>
   <item>
     <title>IGEL UMS 12.12.100</title>
-    <link>https://igel.graa.dev/timeline.html#ums-12.12.100</link>
+    <link>https://igel.graa.dev/#ums-12.12.100</link>
     <guid isPermaLink="false">ums-12.12.100</guid>
     <category>IGEL UMS</category>
     <pubDate>Wed, 10 Jun 2026 00:00:00 +0000</pubDate>
-    <description>IGEL UMS 12.12.100 released 2026-06-10.</description>
+    <description>Highlights: Persona Profiles; Stronger password hashing; Administrative Tasks &amp; Default Directory Rules in the Web App; SCEP for UMS as CA Proxy; Configurable “Stay logged in”; Tomcat 11 and Oracle 19c</description>
   </item>
   <item>
     <title>IGEL OS 12.9.0 PR 1</title>
@@ -257,11 +257,11 @@
   </item>
   <item>
     <title>IGEL OS 12.8.0</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.8.0</link>
+    <link>https://igel.graa.dev/#os-12.8.0</link>
     <guid isPermaLink="false">os-12.8.0</guid>
     <category>IGEL OS</category>
     <pubDate>Wed, 08 Apr 2026 00:00:00 +0000</pubDate>
-    <description>IGEL OS 12.8.0 released 2026-04-08.</description>
+    <description>Highlights: Mutter replaces xfwm4; Full accessibility suite; Automatic peer discovery for updates; UMS-as-CA-Proxy certificates; WPA3 Enterprise 192-bit &amp; server cert checks; EU ErP Lot 6 power defaults</description>
   </item>
   <item>
     <title>IGEL OS 12.7.6</title>
@@ -273,11 +273,11 @@
   </item>
   <item>
     <title>IGEL UMS 12.11.100</title>
-    <link>https://igel.graa.dev/timeline.html#ums-12.11.100</link>
+    <link>https://igel.graa.dev/#ums-12.11.100</link>
     <guid isPermaLink="false">ums-12.11.100</guid>
     <category>IGEL UMS</category>
     <pubDate>Tue, 31 Mar 2026 00:00:00 +0000</pubDate>
-    <description>IGEL UMS 12.11.100 released 2026-03-31.</description>
+    <description>Highlights: Unauthenticated file disclosure fixed; Run jobs immediately; PostgreSQL 16, 17 and 18; UMS is the App update proxy by default; Turn off “Stay logged in for 30 days”; Administrative permissions in the Web App</description>
   </item>
   <item>
     <title>IGEL OS 12.7.5</title>
@@ -289,11 +289,11 @@
   </item>
   <item>
     <title>IGEL UMS 12.10.100</title>
-    <link>https://igel.graa.dev/timeline.html#ums-12.10.100</link>
+    <link>https://igel.graa.dev/#ums-12.10.100</link>
     <guid isPermaLink="false">ums-12.10.100</guid>
     <category>IGEL UMS</category>
     <pubDate>Thu, 15 Jan 2026 00:00:00 +0000</pubDate>
-    <description>IGEL UMS 12.10.100 released 2026-01-15.</description>
+    <description>Highlights: Jobs in the Web App; License management in the Web App; Permissions on object directories; Java 21 and Elasticsearch 8; Admin CLI: encrypt and encode; License deployment task and ED25519 for ICG</description>
   </item>
   <item>
     <title>IGEL OS 12.7.4</title>

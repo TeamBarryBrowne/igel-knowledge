@@ -7,10 +7,12 @@ The base URL used in feeds is configurable: --base-url, or the SITE_URL environm
 The "generated" timestamp only changes when the content changes, so rebuilding
 unchanged data produces no diff.
 """
-import argparse, hashlib, json, os, re, html
+import argparse, hashlib, json, os, re, html, sys
 from datetime import datetime, timezone
 from email.utils import format_datetime
 from pathlib import Path
+
+from deck import validate as validate_deck
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -31,6 +33,9 @@ def load(name):
 
 
 featured = load("featured.json")
+for f in featured:
+    if problems := validate_deck(f):
+        sys.exit(f"json/featured.json: {f.get('id')}: " + "; ".join(problems))
 
 
 def os_release(row):
@@ -93,7 +98,7 @@ def fetch_lifecycle():
     cached = json.loads(LIFECYCLE_CACHE.read_text(encoding="utf-8")) if LIFECYCLE_CACHE.exists() else None
     try:
         from urllib.request import Request, urlopen
-        raw = urlopen(Request(LIFECYCLE_URL, headers={"User-Agent": "igel-notes (+" + REPO + ")"}), timeout=30).read().decode("utf-8", "replace")
+        raw = urlopen(Request(LIFECYCLE_URL, headers={"User-Agent": "igel-releases (+" + REPO + ")"}), timeout=30).read().decode("utf-8", "replace")
         t = re.sub(r"<(script|style)[\s\S]*?</\1>", " ", raw)
         t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t)))
 
@@ -265,11 +270,11 @@ items = [f"""  <item>
 write("feed.xml", f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-  <title>IGEL Notes: IGEL OS 12 &amp; UMS 12 releases</title>
+  <title>IGEL Releases: IGEL OS 12 &amp; UMS 12</title>
   <link>{BASE}</link>
   <atom:link href="{BASE}feed.xml" rel="self" type="application/rss+xml"/>
   <description>New IGEL OS 12 and UMS 12 releases with feature highlights.</description>
-  <generator>IGEL Notes {VERSION}</generator>
+  <generator>IGEL Releases {VERSION}</generator>
   <lastBuildDate>{format_datetime(gen_dt)}</lastBuildDate>
 {chr(10).join(items)}
 </channel>
@@ -278,7 +283,7 @@ write("feed.xml", f"""<?xml version="1.0" encoding="UTF-8"?>
 
 dump("feed.json", {
     "version": "https://jsonfeed.org/version/1.1",
-    "title": "IGEL Notes: IGEL OS 12 & UMS 12 releases",
+    "title": "IGEL Releases: IGEL OS 12 & UMS 12",
     "home_page_url": BASE, "feed_url": BASE + "feed.json",
     "items": [{"id": r["id"], "title": r["name"], "url": page(r),
                "external_url": r["url"], "content_text": summary(r),
@@ -289,11 +294,39 @@ write("data.js", "window.IGEL=" + json.dumps(
     {**meta, "releases": releases, "featured": featured,
      "latest": {k: v["id"] if v else None for k, v in LATEST.items()}, "support": SUPPORT}, ensure_ascii=False) + ";\n")
 
-# Stamp "IGEL Notes vX.Y.Z" (one link to the changelog) into every page footer so it also shows without JavaScript
-stamp = f'<a class="ver" href="{REPO}/blob/main/CHANGELOG.md">IGEL Notes v{VERSION}</a>'
+# Stamp "IGEL Releases vX.Y.Z" (one link to the changelog) into every page footer so it also shows without JavaScript
+stamp = f'<a class="ver" href="{REPO}/blob/main/CHANGELOG.md">IGEL Releases v{VERSION}</a>'
 for p in SITE.glob("*.html"):
     text = p.read_text(encoding="utf-8")
-    new = re.sub(r'(IGEL Notes )?<a class="ver"[^>]*>[^<]*</a>', stamp, text)
+    new = re.sub(r'(IGEL Releases )?<a class="ver"[^>]*>[^<]*</a>', stamp, text)
+    if new != text:
+        p.write_text(new, encoding="utf-8", newline="\n")
+        material.append(p.name)
+
+# Link previews (Open Graph / Twitter card) built from each page's own <title> and description, so they follow BASE
+def social(page, text):
+    esc = lambda s: s.replace('"', "&quot;")
+    title = re.search(r"<title>(.*?)</title>", text, re.S).group(1).strip()
+    m = re.search(r'<meta name="description" content="([^"]*)"', text)
+    desc = m.group(1) if m else "What's new in IGEL OS 12 and IGEL UMS 12: feature slideshows, timeline, support status and a JSON API."
+    url = BASE if page == "index.html" else BASE + page
+    tags = [("property", "og:type", "website"), ("property", "og:site_name", "IGEL Releases"),
+            ("property", "og:title", title), ("property", "og:description", desc), ("property", "og:url", url),
+            ("property", "og:image", BASE + "og.png"), ("property", "og:image:width", "1200"),
+            ("property", "og:image:height", "630"), ("property", "og:image:alt", "IGEL Releases: what's new in IGEL OS 12 &amp; UMS 12"),
+            ("name", "twitter:card", "summary_large_image"), ("name", "twitter:title", title),
+            ("name", "twitter:description", desc), ("name", "twitter:image", BASE + "og.png")]
+    return "<!-- social -->\n" + "\n".join(f'<meta {a}="{k}" content="{esc(v)}">' for a, k, v in tags) + "\n<!-- /social -->"
+
+for p in SITE.glob("*.html"):
+    if p.name == "404.html":
+        continue
+    text = p.read_text(encoding="utf-8")
+    block = social(p.name, text)
+    if "<!-- social -->" in text:
+        new = re.sub(r"<!-- social -->.*?<!-- /social -->", lambda _: block, text, flags=re.S)
+    else:
+        new = re.sub(r'(<link rel="icon"[^>]*>)', lambda m: block + "\n" + m.group(1), text, count=1)
     if new != text:
         p.write_text(new, encoding="utf-8", newline="\n")
         material.append(p.name)
@@ -305,6 +338,6 @@ if os.environ.get("GITHUB_OUTPUT"):
         out.write(f"lifecycle_stale={'true' if LC.get('stale') else 'false'}\n")
         out.write(f"lifecycle_hash={LC['pageHash']}\n")
 
-print(f"IGEL Notes {VERSION}: {len(releases)} releases ({len(featured)} featured), {len(lines)} support lines, base {BASE}")
+print(f"IGEL Releases {VERSION}: {len(releases)} releases ({len(featured)} featured), {len(lines)} support lines, base {BASE}")
 print(f"lifecycle: hash {LC['pageHash']}" + (" (changed)" if LC_CHANGED else "") + (" (STALE cache)" if LC.get("stale") else ""))
 print("material changes: " + (", ".join(material) if material else "none"))

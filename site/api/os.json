@@ -339,6 +339,15 @@
     "kind": "major",
     "lts": false,
     "url": "https://app.igel.com/",
+    "featured": true,
+    "highlights": [
+      "Mutter replaces xfwm4",
+      "Full accessibility suite",
+      "Automatic peer discovery for updates",
+      "UMS-as-CA-Proxy certificates",
+      "WPA3 Enterprise 192-bit & server cert checks",
+      "EU ErP Lot 6 power defaults"
+    ],
     "latest": false,
     "latestLts": false,
     "support": {

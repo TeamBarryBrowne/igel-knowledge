@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03T03:00:40Z",
+  "generated": "2026-12-03T03:09:02Z",
   "version": "0.6.0",
   "base": "https://igel.graa.dev/",
   "count": 93,
@@ -354,6 +354,15 @@
       "kind": "major",
       "lts": false,
       "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-13-100",
+      "featured": true,
+      "highlights": [
+        "Business Continuity and Disaster Recovery (BC&DR)",
+        "BC&DR criteria in Default Directory Rules",
+        "Manage IGEL Managed Containers remotely",
+        "A proxy per Distributed App Repository",
+        "Optional offline_access scope",
+        "Older platforms dropped"
+      ],
       "latest": false,
       "latestLts": false,
       "support": {
@@ -483,6 +492,15 @@
       "kind": "major",
       "lts": false,
       "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-12-100",
+      "featured": true,
+      "highlights": [
+        "Persona Profiles",
+        "Stronger password hashing",
+        "Administrative Tasks & Default Directory Rules in the Web App",
+        "SCEP for UMS as CA Proxy",
+        "Configurable “Stay logged in”",
+        "Tomcat 11 and Oracle 19c"
+      ],
       "latest": false,
       "latestLts": false,
       "support": {
@@ -578,6 +596,15 @@
       "kind": "major",
       "lts": false,
       "url": "https://app.igel.com/",
+      "featured": true,
+      "highlights": [
+        "Mutter replaces xfwm4",
+        "Full accessibility suite",
+        "Automatic peer discovery for updates",
+        "UMS-as-CA-Proxy certificates",
+        "WPA3 Enterprise 192-bit & server cert checks",
+        "EU ErP Lot 6 power defaults"
+      ],
       "latest": false,
       "latestLts": false,
       "support": {
@@ -613,6 +640,15 @@
       "kind": "major",
       "lts": false,
       "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-11-100",
+      "featured": true,
+      "highlights": [
+        "Unauthenticated file disclosure fixed",
+        "Run jobs immediately",
+        "PostgreSQL 16, 17 and 18",
+        "UMS is the App update proxy by default",
+        "Turn off “Stay logged in for 30 days”",
+        "Administrative permissions in the Web App"
+      ],
       "latest": false,
       "latestLts": false,
       "support": {
@@ -647,6 +683,15 @@
       "kind": "major",
       "lts": false,
       "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-10-100",
+      "featured": true,
+      "highlights": [
+        "Jobs in the Web App",
+        "License management in the Web App",
+        "Permissions on object directories",
+        "Java 21 and Elasticsearch 8",
+        "Admin CLI: encrypt and encode",
+        "License deployment task and ED25519 for ICG"
+      ],
       "latest": false,
       "latestLts": false,
       "support": {
