@@ -1,7 +1,9 @@
 /* IGEL Notes search: / or Ctrl/Cmd+K opens, ↑/↓ move, Enter opens, Esc closes. */
 (function () {
   if (!window.IGEL) return;
-  const {releases, featured} = window.IGEL;
+  const {releases, featured, support} = window.IGEL;
+  const STATUS = {current: 'Current', lts: 'LTS', maintained: 'Maintained', superseded: 'Superseded', supported: 'Supported', ending: 'Ending', ended: 'Ended'};
+  const fmt = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'});
   const NAME = {os: 'IGEL OS', ums: 'IGEL UMS'};
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const NOT_KEYS = /\.(com|net|org|dev|io|json|xml|html|txt|sh|exe|msi|ps1|zip|tar|gz|deb|conf|cfg|log|pem|crt)$/i;
@@ -12,10 +14,25 @@
   const items = [];
   for (const r of releases) {
     items.push({type: r.product, title: r.name,
-      badge: r.latest ? 'LATEST' : r.latestLts ? 'LATEST LTS' : '',
+      badge: r.latest ? 'LATEST' : r.latestLts ? 'LATEST LTS' : '', status: r.support && r.support.status,
       sub: [r.date, r.kind === 'major' ? 'feature release' : r.kind, r.lts && 'LTS', r.featured && '✨ slideshow'].filter(Boolean).join(' · '),
       href: r.featured ? `index.html#${r.id}` : `timeline.html#${r.id}`,
-      hay: `${r.name} ${r.label} ${r.version} ${r.date} ${r.product === 'ums' ? 'ums' : 'os'} ${r.lts ? 'lts' : ''} ${r.latest || r.latestLts ? 'latest newest current' : ''}`.toLowerCase(), w: 1});
+      hay: `${r.name} ${r.label} ${r.version} ${r.date} ${r.product === 'ums' ? 'ums' : 'os'} ${r.lts ? 'lts' : ''} ${r.latest || r.latestLts ? 'latest newest current' : ''} ${r.support ? r.support.status + ' support' : ''}`.toLowerCase(), w: 1});
+  }
+  if (support) {
+    for (const L of support.lines) {
+      const name = `${NAME[L.product]} ${L.line} line`;
+      items.push({type: 'support', title: name, status: L.status,
+        sub: `latest ${L.latestBuild} · ${fmt(L.last)}${L.eos ? ' · est. end ' + fmt(L.eos) : ''}`,
+        href: `support.html#${L.id}`,
+        hay: `${name} ${L.line} ${L.product === 'ums' ? 'ums' : 'os'} ${L.status} support lifecycle eos end ${L.lts ? 'lts' : ''}`.toLowerCase(), w: 1});
+    }
+    for (const g of support.generations) {
+      items.push({type: 'support', title: g.name, status: g.status,
+        sub: g.end ? `end of maintenance ${fmt(g.end)}` : g.detail,
+        href: `support.html#${g.product}`,
+        hay: `${g.name} ${g.status} support lifecycle eol eom end of maintenance life generation`.toLowerCase(), w: 1});
+    }
   }
   for (const f of featured) {
     f.slides.forEach((s, i) => {
@@ -52,11 +69,11 @@
       })
       .sort((a, b) => b[1] - a[1]).slice(0, 40).map(x => x[0]);
   }
-  const LABEL = {os: 'OS', ums: 'UMS', slide: 'FEATURE', key: 'KEY'};
+  const LABEL = {os: 'OS', ums: 'UMS', slide: 'FEATURE', key: 'KEY', support: 'SUPPORT'};
   function render() {
     hits = search(q.value); sel = Math.min(sel, Math.max(hits.length - 1, 0));
     res.innerHTML = hits.length ? hits.map((h, i) => `<li role="option" id="qr${i}" aria-selected="${i === sel}" data-i="${i}" class="${i === sel ? 'on' : ''}">
-      <span class="qt ${h.type}">${LABEL[h.type]}</span><span class="qm"><b class="${h.mono ? 'mono' : ''}">${esc(h.title)}${h.badge ? `<span class="badge latest">${h.badge}</span>` : ''}</b><small>${esc(h.sub)}</small></span></li>`).join('')
+      <span class="qt ${h.type}">${LABEL[h.type]}</span><span class="qm"><b class="${h.mono ? 'mono' : ''}">${esc(h.title)}${h.badge ? `<span class="badge latest">${h.badge}</span>` : ''}${h.status ? `<span class="pill ${h.status}">${STATUS[h.status]}</span>` : ''}</b><small>${esc(h.sub)}</small></span></li>`).join('')
       : '<li class="none">No matches</li>';
     q.setAttribute('aria-activedescendant', hits.length ? 'qr' + sel : '');
   }

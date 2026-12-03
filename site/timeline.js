@@ -1,5 +1,7 @@
 (function () {
-const {releases, generated} = window.IGEL;
+const {releases, generated, support} = window.IGEL;
+const STATUS = {current:'Current', lts:'LTS', maintained:'Maintained', superseded:'Superseded'};
+const lineById = Object.fromEntries(support.lines.map(L => [L.id, L]));
 const $ = id => document.getElementById(id);
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt = d => new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
@@ -14,12 +16,15 @@ const t0 = t('2022-10-01'), t1 = t((lastYear + 1) + '-01-01');
 const pct = d => ((t(d)-t0)/(t1-t0)*100).toFixed(2)+'%';
 const prods = () => ['os','ums'].filter(p => filter==='all' || filter===p);
 const visible = p => releases.filter(r => r.product===p && ($('hotfix').checked || r.kind!=='hotfix'));
+const supp = () => $('supp').checked;
+const spill = r => supp() ? `<span class="pill ${r.support.status}" title="${esc(lineById[r.product+'-'+r.support.line].note)}">${STATUS[r.support.status]}</span>` : '';
 const link = r => r.featured ? `index.html#${r.id}` : r.url;
 
 function render(){
+  $('tl').classList.toggle('supp', supp());
   $('lanes').innerHTML = prods().map(p => `<div class="tl-lane ${p}"><span class="tl-name">${LABEL[p]}</span>${
     visible(p).slice().reverse().map(r =>
-      `<button class="tl-dot ${r.kind}${r.lts?' lts':''}${r.featured?' feat':''}${r.latest||r.latestLts?' latest':''}" style="left:${pct(r.date)}" data-id="${r.id}" aria-label="${esc(r.name)}"></button>`).join('')
+      `<button class="tl-dot ${r.kind}${r.lts?' lts':''}${r.featured?' feat':''}${r.latest||r.latestLts?' latest':''}${supp()?' s-'+r.support.status:''}" style="left:${pct(r.date)}" data-id="${r.id}" aria-label="${esc(r.name)}"></button>`).join('')
   }</div>`).join('');
   let ax = '';
   for (let y=2023; y<=lastYear; y++) ax += `<span style="left:${pct(y+'-01-01')}">${y}</span>`;
@@ -45,7 +50,7 @@ function render(){
         const rows = visible(p).filter(r => r.date.startsWith(y));
         return `<div class="list ${p}"><h3>${LABEL[p]}</h3>${rows.length ? rows.map(r =>
           `<div class="item ${r.kind}" id="${r.id}"><span class="d">${r.date}</span><span><span class="v">${esc(r.label)}</span>${
-            r.kind==='major'?'<span class="badge major">FEATURE</span>':''}${r.lts?'<span class="badge lts">LTS</span>':''}${r.latest?'<span class="badge latest">LATEST</span>':''}${r.latestLts?'<span class="badge latest">LATEST LTS</span>':''}${r.featured?'<span class="badge feat">SLIDESHOW</span>':''}</span>${
+            r.kind==='major'?'<span class="badge major">FEATURE</span>':''}${r.lts?'<span class="badge lts">LTS</span>':''}${r.latest?'<span class="badge latest">LATEST</span>':''}${r.latestLts?'<span class="badge latest">LATEST LTS</span>':''}${spill(r)}${r.featured?'<span class="badge feat">SLIDESHOW</span>':''}</span>${
             `<a href="${link(r)}"${r.featured?'':' target="_blank" rel="noopener"'}>${r.featured?'highlights →':'notes ↗'}</a>`}</div>`).join('')
           : '<div class="empty">No releases</div>'}</div>`;
       }).join('')
@@ -56,7 +61,7 @@ function render(){
 $('lanes').addEventListener('mouseover', e => {
   const b = e.target.closest('.tl-dot'); if (!b) return;
   const r = byId[b.dataset.id], box = $('tl').getBoundingClientRect(), bb = b.getBoundingClientRect();
-  $('tip').innerHTML = `<b>${esc(r.name)}</b> · ${fmt(r.date)}${r.featured?' · ✨ slideshow':''}`;
+  $('tip').innerHTML = `<b>${esc(r.name)}</b> · ${fmt(r.date)}${r.featured?' · ✨ slideshow':''}${supp()?' · '+STATUS[r.support.status]+' line':''}`;
   $('tip').style.left = (bb.left-box.left+bb.width/2)+'px'; $('tip').style.top = (bb.top-box.top)+'px';
   $('tip').style.display = 'block';
 });
@@ -77,6 +82,7 @@ $('filters').addEventListener('click', e => {
   render();
 });
 $('hotfix').addEventListener('change', render);
+$('supp').addEventListener('change', render);
 
 // #<release-id> scrolls to and highlights that release (used by search and the feeds)
 function jump(){

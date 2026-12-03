@@ -1,10 +1,21 @@
 (function () {
-const {releases, featured, generated, latest} = window.IGEL;
+const {releases, featured, generated, latest, support} = window.IGEL;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const NAME = {os:'IGEL OS', ums:'UMS'};
 const fmt = d => new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
 let filter = 'all', cur = featured[0], idx = 0;
+const STATUS = {current:'Current', lts:'LTS', maintained:'Maintained', superseded:'Superseded', supported:'Supported', ending:'Ending', ended:'Ended'};
+const pill = s => `<span class="pill ${s}" title="Support status (derived, see Support page)">${STATUS[s]}</span>`;
+const lineOf = r => support.lines.find(L => L.product===r.product && L.line===r.version.split('.').slice(0,2).map(Number).join('.'));
+
+/* ---------- end-of-support alerts: generations whose end of maintenance is within a year either way ---------- */
+function renderAlerts(){
+  const dd = d => Math.round((Date.parse(d)-Date.parse(support.asOf))/864e5);
+  const hits = support.generations.filter(g => g.end && (filter==='all' || g.product===filter) && Math.abs(dd(g.end)) < 365);
+  $('eosAlerts').innerHTML = hits.map(g => `<a class="eos-alert ${g.status}" href="support.html#${g.product}">${g.status==='ended'?'⛔':'⏳'} <b>${esc(g.name)}</b> ${
+    g.status==='ended' ? `maintenance ended ${fmt(g.end)} (${-dd(g.end)} days ago)` : `maintenance ends ${fmt(g.end)} (in ${dd(g.end)} days)`} <span>Support dates →</span></a>`).join('');
+}
 $('gen').textContent = generated;
 
 /* ---------- latest strip ---------- */
@@ -21,6 +32,7 @@ function renderLatest(){
       <span class="badge latest">${k==='osLts'?'LATEST LTS':'LATEST'}</span>
       <small>${title}</small><b>${esc(r.label)}</b>
       <span class="meta">${fmt(r.date)} · ${KIND[r.kind]}</span>
+      ${k==='osLts' && lineOf(r).eos ? `<span class="meta">LTS est. end ${fmt(lineOf(r).eos)}</span>` : ''}
       ${feat && feat.id!==r.id ? `<span class="meta">highlights: ${NAME[p]} ${feat.version}</span>` : ''}
     </a>`;
   }).join('');
@@ -34,7 +46,7 @@ function renderGroups(){
     const list = featured.filter(f => f.product===p);
     const total = releases.filter(r => r.product===p && r.kind!=='hotfix').length;
     return `<div class="grp ${p}"><h3>${p==='os'?'IGEL OS 12':'UMS 12'} <small>${list.length} featured · ${total} releases · <a href="timeline.html#${p}">timeline →</a></small></h3><div class="row">${
-      list.map(f => `<button class="rel${f.id===cur.id?' active':''}" data-id="${f.id}"><b>${NAME[p]} ${f.version}</b><small>${fmt(f.date)}</small><div class="n">${f.slides.length} headlines</div></button>`).join('')
+      list.map(f => `<button class="rel${f.id===cur.id?' active':''}" data-id="${f.id}"><b>${NAME[p]} ${f.version}</b><small>${fmt(f.date)}</small><div class="n">${f.slides.length} headlines ${pill(lineOf(f).status)}</div></button>`).join('')
     }</div></div>`;
   }).join('');
 }
@@ -48,7 +60,12 @@ function select(f, slide){
   cur = f; idx = 0;
   $('deck').className = 'deck ' + f.product;
   $('relTitle').innerHTML = `<span class="tag ${f.product}">${f.product.toUpperCase()}</span>${NAME[f.product]} ${f.version}`;
-  $('relDate').textContent = 'Released ' + fmt(f.date);
+  const L = lineOf(f);
+  $('relDate').innerHTML = 'Released ' + fmt(f.date) + ' ' + pill(L.status);
+  $('supportBox').innerHTML = `<p style="margin:0 0 6px">${NAME[f.product]} ${L.line} line ${pill(L.status)}</p>
+    <p style="margin:0 0 6px;color:var(--muted)">${esc(L.note)}</p>
+    <p style="margin:0 0 6px">Latest build in this line: <b>${esc(L.latestBuild)}</b> (${fmt(L.last)})${L.eos ? `<br>Estimated end: <b>${fmt(L.eos)}</b>` : ''}</p>
+    <a href="support.html#${f.product}">All support dates →</a>`;
   const N = f.slides.length + 1;
   $('slides').innerHTML = `<article class="slide overview" data-i="0">
     <div class="kicker">Headlines · 1/${N}</div>
@@ -98,7 +115,7 @@ $('filters').addEventListener('click', e => {
   const b = e.target.closest('.chip'); if (!b) return;
   filter = b.dataset.f;
   document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c===b));
-  renderLatest();
+  renderLatest(); renderAlerts();
   if (filter!=='all' && cur.product!==filter) return select(featured.find(f => f.product===filter));
   renderGroups();
 });
@@ -111,6 +128,6 @@ function fromHash(){
   return !!f;
 }
 window.addEventListener('hashchange', fromHash);
-renderLatest();
+renderLatest(); renderAlerts();
 if (!fromHash()) select(featured[0]);
 })();

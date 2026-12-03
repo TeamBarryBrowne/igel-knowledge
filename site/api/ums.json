@@ -10,7 +10,11 @@
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-15-110",
     "latest": true,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.15",
+      "status": "current"
+    }
   },
   {
     "id": "ums-12.15.100",
@@ -30,7 +34,11 @@
       "Quick Search, FIPS badges & new navigation"
     ],
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.15",
+      "status": "current"
+    }
   },
   {
     "id": "ums-12.14.120",
@@ -43,7 +51,11 @@
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-14-120",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.14",
+      "status": "maintained"
+    }
   },
   {
     "id": "ums-12.13.140",
@@ -56,7 +68,11 @@
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-13-140",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.13",
+      "status": "maintained"
+    }
   },
   {
     "id": "ums-12.14.110",
@@ -69,7 +85,11 @@
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-14-110",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.14",
+      "status": "maintained"
+    }
   },
   {
     "id": "ums-12.13.130",
@@ -82,7 +102,11 @@
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-13-130",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.13",
+      "status": "maintained"
+    }
   },
   {
     "id": "ums-12.14.100",
@@ -101,7 +125,11 @@
       "BC&DR Emergency Mode is fully logged"
     ],
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.14",
+      "status": "maintained"
+    }
   },
   {
     "id": "ums-12.13.120",
@@ -114,7 +142,11 @@
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-13-120",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.13",
+      "status": "maintained"
+    }
   },
   {
     "id": "ums-12.13.110",
@@ -127,7 +159,11 @@
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-13-110",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.13",
+      "status": "maintained"
+    }
   },
   {
     "id": "ums-12.13.100",
@@ -140,7 +176,11 @@
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-13-100",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.13",
+      "status": "maintained"
+    }
   },
   {
     "id": "ums-12.12.110",
@@ -153,7 +193,11 @@
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-12-110",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.12",
+      "status": "superseded"
+    }
   },
   {
     "id": "ums-12.12.100",
@@ -166,7 +210,11 @@
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-12-100",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.12",
+      "status": "superseded"
+    }
   },
   {
     "id": "ums-12.11.110",
@@ -179,7 +227,11 @@
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-11-110",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.11",
+      "status": "superseded"
+    }
   },
   {
     "id": "ums-12.11.100",
@@ -192,7 +244,11 @@
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-11-100",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.11",
+      "status": "superseded"
+    }
   },
   {
     "id": "ums-12.10.100",
@@ -205,7 +261,11 @@
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-10-100",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.10",
+      "status": "superseded"
+    }
   },
   {
     "id": "ums-12.09.110",
@@ -218,7 +278,11 @@
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-09-110",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.9",
+      "status": "superseded"
+    }
   },
   {
     "id": "ums-12.09.100",
@@ -231,7 +295,11 @@
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-09-100",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.9",
+      "status": "superseded"
+    }
   },
   {
     "id": "ums-12.08.130",
@@ -244,7 +312,11 @@
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-08-130",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.8",
+      "status": "superseded"
+    }
   },
   {
     "id": "ums-12.08.120",
@@ -257,7 +329,11 @@
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-08-120",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.8",
+      "status": "superseded"
+    }
   },
   {
     "id": "ums-12.08.110",
@@ -270,7 +346,11 @@
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-08-110",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.8",
+      "status": "superseded"
+    }
   },
   {
     "id": "ums-12.08.100",
@@ -283,7 +363,11 @@
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-08-100",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.8",
+      "status": "superseded"
+    }
   },
   {
     "id": "ums-12.07.110",
@@ -296,7 +380,11 @@
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-07-110",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.7",
+      "status": "superseded"
+    }
   },
   {
     "id": "ums-12.07.100",
@@ -309,7 +397,11 @@
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-07-100",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.7",
+      "status": "superseded"
+    }
   },
   {
     "id": "ums-12.06.120",
@@ -322,7 +414,11 @@
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-06-120",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.6",
+      "status": "superseded"
+    }
   },
   {
     "id": "ums-12.06.110",
@@ -335,7 +431,11 @@
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-06-110",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.6",
+      "status": "superseded"
+    }
   },
   {
     "id": "ums-12.06.100",
@@ -348,7 +448,11 @@
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-06-100",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.6",
+      "status": "superseded"
+    }
   },
   {
     "id": "ums-12.05.130",
@@ -361,7 +465,11 @@
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-05-130",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.5",
+      "status": "superseded"
+    }
   },
   {
     "id": "ums-12.05.120",
@@ -374,7 +482,11 @@
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-05-120",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.5",
+      "status": "superseded"
+    }
   },
   {
     "id": "ums-12.05.110",
@@ -387,7 +499,11 @@
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-05-110",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.5",
+      "status": "superseded"
+    }
   },
   {
     "id": "ums-12.05.100",
@@ -400,7 +516,11 @@
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-05-100",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.5",
+      "status": "superseded"
+    }
   },
   {
     "id": "ums-12.04.120",
@@ -413,7 +533,11 @@
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-04-120",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.4",
+      "status": "superseded"
+    }
   },
   {
     "id": "ums-12.04.110",
@@ -426,7 +550,11 @@
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-04-110",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.4",
+      "status": "superseded"
+    }
   },
   {
     "id": "ums-12.04.100",
@@ -439,7 +567,11 @@
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-04-100",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.4",
+      "status": "superseded"
+    }
   },
   {
     "id": "ums-12.03.110",
@@ -452,7 +584,11 @@
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-03-110",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.3",
+      "status": "superseded"
+    }
   },
   {
     "id": "ums-12.03.100",
@@ -465,7 +601,11 @@
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-03-100",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.3",
+      "status": "superseded"
+    }
   },
   {
     "id": "ums-12.02.130",
@@ -478,7 +618,11 @@
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-02-130",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.2",
+      "status": "superseded"
+    }
   },
   {
     "id": "ums-12.02.120",
@@ -491,7 +635,11 @@
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-02-120",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.2",
+      "status": "superseded"
+    }
   },
   {
     "id": "ums-12.02.110",
@@ -504,7 +652,11 @@
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-02-110",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.2",
+      "status": "superseded"
+    }
   },
   {
     "id": "ums-12.02.100",
@@ -517,7 +669,11 @@
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-02-100",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.2",
+      "status": "superseded"
+    }
   },
   {
     "id": "ums-12.01.110",
@@ -530,6 +686,10 @@
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-01-110",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.1",
+      "status": "superseded"
+    }
   }
 ]

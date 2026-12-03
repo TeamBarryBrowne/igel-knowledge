@@ -38,6 +38,13 @@
 .item a{font-size:12px;text-decoration:none;white-space:nowrap}
 .empty{padding:10px 14px;color:var(--muted);font-size:13px}
 .toggle{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-left:auto}
+.toggle+.toggle{margin-left:14px}
+.tl-dot.s-superseded{opacity:.25}
+.tl-dot.s-maintained{box-shadow:0 0 0 2px #e0b100}
+.tl-dot.s-lts{box-shadow:0 0 0 2px #b67cff}
+.item .pill{margin-left:6px}
+.tl-legend .sup{display:none}
+.tl.supp .tl-legend .sup{display:inline-flex}
 </style>
 </head>
 <body>
@@ -48,7 +55,7 @@
     <p>Every IGEL OS 12 and UMS 12 release since late 2022. Glowing releases have a feature slideshow.</p>
   </div>
   <nav class="feeds">
-    <a href="index.html">✨ Highlights</a><a href="timeline.html" class="here">🗓️ Timeline</a>
+    <a href="index.html">✨ Highlights</a><a href="timeline.html" class="here">🗓️ Timeline</a><a href="support.html">🛟 Support</a>
     <a href="api.html">⚙️ API</a>
     <a href="feed.xml">📡 RSS</a><a href="feed.json">🧾 JSON Feed</a>
     <button class="search-btn" id="searchBtn" aria-label="Search (press /)">🔎 Search <kbd>/</kbd></button><button class="theme-btn" id="themeBtn">☀️ Light</button>
@@ -60,6 +67,7 @@
     <button class="chip active" data-f="all">All releases</button>
     <button class="chip" data-f="os">IGEL OS 12</button>
     <button class="chip" data-f="ums">UMS 12</button>
+    <label class="toggle"><input type="checkbox" id="supp"> 🛟 support status</label>
     <label class="toggle"><input type="checkbox" id="hotfix" checked> show hotfix (PR) builds</label>
   </div>
 
@@ -73,6 +81,9 @@
       <span><i style="background:transparent;box-shadow:inset 0 0 0 2px var(--muted)"></i>LTS</span>
       <span><i style="background:var(--accent);box-shadow:0 0 8px var(--accent)"></i>has a slideshow</span>
       <span><i style="background:transparent;outline:2px solid #ff3d71;outline-offset:2px"></i>latest</span>
+      <span class="sup"><i style="box-shadow:0 0 0 2px #b67cff"></i>LTS line</span>
+      <span class="sup"><i style="box-shadow:0 0 0 2px #e0b100"></i>maintained line</span>
+      <span class="sup"><i style="opacity:.25"></i>superseded line (<a href="support.html">support →</a>)</span>
     </div>
     <div class="tl-tip" id="tip"></div>
   </div>
@@ -80,7 +91,7 @@
   <div class="stats" id="stats"></div>
   <div id="years"></div>
 </div>
-<footer>OS dates are App Portal build dates. UMS dates are from the IGEL KB, with 12.06.120 corrected from 2024-01-16 to 2025-01-16. Not affiliated with IGEL Technology. Press / to search.<br>IGEL Notes <a class="ver" href="https://github.com/erikgraa/igel-releases/blob/main/CHANGELOG.md">v0.6.0</a> · data generated <span id="gen"></span> · <a href="https://github.com/erikgraa/igel-releases">source</a></footer>
+<footer>OS dates are App Portal build dates. UMS dates are from the IGEL KB, with 12.06.120 corrected from 2024-01-16 to 2025-01-16. Not affiliated with IGEL Technology. Press / to search.<br><a class="ver" href="https://github.com/erikgraa/igel-releases/blob/main/CHANGELOG.md">IGEL Notes v0.6.0</a> · data generated <span id="gen"></span> · <a href="https://github.com/erikgraa/igel-releases">source</a></footer>
 
 <script src="data.js"></script>
 <script src="search.js"></script>

@@ -164,6 +164,7 @@ html[data-theme=light] .search{background:rgba(30,40,90,.25)}
 .qt.ums{background:rgba(76,201,240,.15);color:var(--ums)}
 .qt.slide{background:rgba(255,138,61,.15);color:var(--accent)}
 .qt.key{background:rgba(255,209,102,.12);color:var(--warn)}
+.qt.support{background:rgba(168,85,247,.14);color:#b67cff}
 .search-help{display:flex;flex-wrap:wrap;gap:14px;padding:9px 16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted)}
 .search-help kbd{margin-right:2px}
 /* API page */
@@ -196,3 +197,26 @@ html[data-theme=light] .search{background:rgba(30,40,90,.25)}
 .lcard .badge{position:absolute;top:12px;right:12px;margin:0}
 .tl-dot.latest{outline:2px solid #ff3d71;outline-offset:3px;opacity:1;z-index:3}
 .search-res .badge.latest{font-size:9.5px}
+
+/* support status */
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 8px;border-radius:999px;text-transform:uppercase;white-space:nowrap;vertical-align:1px}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.current,.pill.supported{background:rgba(34,197,94,.15);color:#22c55e}
+.pill.lts{background:rgba(168,85,247,.16);color:#b67cff}
+.pill.maintained{background:rgba(250,204,21,.16);color:#e0b100}
+.pill.superseded,.pill.ending{background:rgba(249,115,22,.15);color:#f97316}
+.pill.ended{background:rgba(239,68,68,.15);color:#ef4444}
+html[data-theme=light] .pill.current,html[data-theme=light] .pill.supported{color:#15803d}
+html[data-theme=light] .pill.lts{color:#7e3fd0}
+html[data-theme=light] .pill.maintained{color:#8a6a00}
+html[data-theme=light] .pill.superseded,html[data-theme=light] .pill.ending{color:#c2410c}
+html[data-theme=light] .pill.ended{color:#b91c1c}
+.eos-alerts{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.eos-alerts:empty{display:none}
+.eos-alert{display:flex;gap:8px;align-items:center;padding:10px 14px;border-radius:12px;border:1px solid rgba(239,68,68,.35);background:rgba(239,68,68,.08);color:var(--text);text-decoration:none;font-size:14px}
+.eos-alert.ending{border-color:rgba(249,115,22,.4);background:rgba(249,115,22,.08)}
+.eos-alert span{margin-left:auto;color:var(--muted);font-size:13px}
+.eos-alert:hover{border-color:var(--accent)}
+.deck-head .date .pill{margin-left:6px}
+.rel .n .pill{margin-left:4px;font-size:10px;padding:1px 6px}
+.search-res .pill{font-size:9.5px;padding:1px 6px;margin-left:6px}

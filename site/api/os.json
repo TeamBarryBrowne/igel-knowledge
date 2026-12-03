@@ -10,7 +10,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": true,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.10",
+      "status": "current"
+    }
   },
   {
     "id": "os-12.8.4-pr3",
@@ -23,7 +27,12 @@
     "lts": true,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": true
+    "latestLts": true,
+    "support": {
+      "line": "12.8",
+      "status": "lts",
+      "eos": "2028-06-11"
+    }
   },
   {
     "id": "os-12.10.1-pr1",
@@ -36,7 +45,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.10",
+      "status": "current"
+    }
   },
   {
     "id": "os-12.8.4-pr2",
@@ -49,7 +62,12 @@
     "lts": true,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.8",
+      "status": "lts",
+      "eos": "2028-06-11"
+    }
   },
   {
     "id": "os-12.10.1",
@@ -62,7 +80,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.10",
+      "status": "current"
+    }
   },
   {
     "id": "os-12.10.0-pr3",
@@ -75,7 +97,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.10",
+      "status": "current"
+    }
   },
   {
     "id": "os-12.10.0-pr2",
@@ -88,7 +114,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.10",
+      "status": "current"
+    }
   },
   {
     "id": "os-12.8.4",
@@ -101,7 +131,12 @@
     "lts": true,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.8",
+      "status": "lts",
+      "eos": "2028-06-11"
+    }
   },
   {
     "id": "os-12.10.0-pr1",
@@ -114,7 +149,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.10",
+      "status": "current"
+    }
   },
   {
     "id": "os-12.8.3",
@@ -127,7 +166,12 @@
     "lts": true,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.8",
+      "status": "lts",
+      "eos": "2028-06-11"
+    }
   },
   {
     "id": "os-12.10.0",
@@ -148,7 +192,11 @@
       "Bluetooth allow list by Manufacturer ID or Service UUID"
     ],
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.10",
+      "status": "current"
+    }
   },
   {
     "id": "os-12.9.0-pr3",
@@ -161,7 +209,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.9",
+      "status": "superseded"
+    }
   },
   {
     "id": "os-12.8.2-pr1",
@@ -174,7 +226,12 @@
     "lts": true,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.8",
+      "status": "lts",
+      "eos": "2028-06-11"
+    }
   },
   {
     "id": "os-12.9.0-pr2",
@@ -187,7 +244,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.9",
+      "status": "superseded"
+    }
   },
   {
     "id": "os-12.8.2",
@@ -200,7 +261,12 @@
     "lts": true,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.8",
+      "status": "lts",
+      "eos": "2028-06-11"
+    }
   },
   {
     "id": "os-12.9.0-pr1",
@@ -213,7 +279,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.9",
+      "status": "superseded"
+    }
   },
   {
     "id": "os-12.9.0",
@@ -235,7 +305,11 @@
       "Persona Profiles & HTTPS peer updates"
     ],
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.9",
+      "status": "superseded"
+    }
   },
   {
     "id": "os-12.8.1",
@@ -248,7 +322,12 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.8",
+      "status": "lts",
+      "eos": "2028-06-11"
+    }
   },
   {
     "id": "os-12.8.0",
@@ -261,7 +340,12 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.8",
+      "status": "lts",
+      "eos": "2028-06-11"
+    }
   },
   {
     "id": "os-12.7.6",
@@ -274,7 +358,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.7",
+      "status": "superseded"
+    }
   },
   {
     "id": "os-12.7.5",
@@ -287,7 +375,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.7",
+      "status": "superseded"
+    }
   },
   {
     "id": "os-12.7.4",
@@ -300,7 +392,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.7",
+      "status": "superseded"
+    }
   },
   {
     "id": "os-12.7.3",
@@ -313,7 +409,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.7",
+      "status": "superseded"
+    }
   },
   {
     "id": "os-12.7.2-pr1",
@@ -326,7 +426,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.7",
+      "status": "superseded"
+    }
   },
   {
     "id": "os-12.7.2",
@@ -339,7 +443,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.7",
+      "status": "superseded"
+    }
   },
   {
     "id": "os-12.7.1-pr1",
@@ -352,7 +460,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.7",
+      "status": "superseded"
+    }
   },
   {
     "id": "os-12.7.1",
@@ -365,7 +477,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.7",
+      "status": "superseded"
+    }
   },
   {
     "id": "os-12.7.0",
@@ -378,7 +494,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.7",
+      "status": "superseded"
+    }
   },
   {
     "id": "os-12.6.1-pr1",
@@ -391,7 +511,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.6",
+      "status": "superseded"
+    }
   },
   {
     "id": "os-12.6.1",
@@ -404,7 +528,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.6",
+      "status": "superseded"
+    }
   },
   {
     "id": "os-12.6.0-pr2",
@@ -417,7 +545,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.6",
+      "status": "superseded"
+    }
   },
   {
     "id": "os-12.6.0",
@@ -430,7 +562,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.6",
+      "status": "superseded"
+    }
   },
   {
     "id": "os-12.5.2",
@@ -443,7 +579,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.5",
+      "status": "superseded"
+    }
   },
   {
     "id": "os-12.5.1",
@@ -456,7 +596,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.5",
+      "status": "superseded"
+    }
   },
   {
     "id": "os-12.5.0",
@@ -469,7 +613,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.5",
+      "status": "superseded"
+    }
   },
   {
     "id": "os-12.4.2-pr1",
@@ -482,7 +630,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.4",
+      "status": "superseded"
+    }
   },
   {
     "id": "os-12.4.2",
@@ -495,7 +647,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.4",
+      "status": "superseded"
+    }
   },
   {
     "id": "os-12.4.1-pr1",
@@ -508,7 +664,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.4",
+      "status": "superseded"
+    }
   },
   {
     "id": "os-12.4.1",
@@ -521,7 +681,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.4",
+      "status": "superseded"
+    }
   },
   {
     "id": "os-12.4.0",
@@ -534,7 +698,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.4",
+      "status": "superseded"
+    }
   },
   {
     "id": "os-12.3.2",
@@ -547,7 +715,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.3",
+      "status": "superseded"
+    }
   },
   {
     "id": "os-12.3.1",
@@ -560,7 +732,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.3",
+      "status": "superseded"
+    }
   },
   {
     "id": "os-12.3.0",
@@ -573,7 +749,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.3",
+      "status": "superseded"
+    }
   },
   {
     "id": "os-12.2.2-pr2",
@@ -586,7 +766,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.2",
+      "status": "superseded"
+    }
   },
   {
     "id": "os-12.2.2",
@@ -599,7 +783,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.2",
+      "status": "superseded"
+    }
   },
   {
     "id": "os-12.2.1",
@@ -612,7 +800,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.2",
+      "status": "superseded"
+    }
   },
   {
     "id": "os-12.2.0",
@@ -625,7 +817,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.2",
+      "status": "superseded"
+    }
   },
   {
     "id": "os-12.1.140",
@@ -638,7 +834,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.1",
+      "status": "superseded"
+    }
   },
   {
     "id": "os-12.1.120",
@@ -651,7 +851,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.1",
+      "status": "superseded"
+    }
   },
   {
     "id": "os-12.1.110",
@@ -664,7 +868,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.1",
+      "status": "superseded"
+    }
   },
   {
     "id": "os-12.1.100",
@@ -677,7 +885,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.1",
+      "status": "superseded"
+    }
   },
   {
     "id": "os-12.0.910",
@@ -690,7 +902,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.0",
+      "status": "superseded"
+    }
   },
   {
     "id": "os-12.0.900",
@@ -703,6 +919,10 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.0",
+      "status": "superseded"
+    }
   }
 ]

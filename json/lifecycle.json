@@ -1,0 +1,13 @@
+{
+  "source": "https://kb.igel.com/en/igel-product-information/current/igel-product-lifecycle",
+  "os12MinYears": 3,
+  "ltsYears": 2,
+  "ltsOverlapMonths": 6,
+  "umsMinYears": 3,
+  "os12Milestone": "December 2029",
+  "os11Eom": "2026-06-30",
+  "ums6Eom": "2023-10-31",
+  "os11Eol": "2023-04-01",
+  "ums6Eol": "2023-04-01",
+  "pageHash": "ff859eacd2026201"
+}

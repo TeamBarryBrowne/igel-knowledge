@@ -7,7 +7,7 @@ The base URL used in feeds is configurable: --base-url, or the SITE_URL environm
 The "generated" timestamp only changes when the content changes, so rebuilding
 unchanged data produces no diff.
 """
-import argparse, json, os, re, html
+import argparse, hashlib, json, os, re, html
 from datetime import datetime, timezone
 from email.utils import format_datetime
 from pathlib import Path
@@ -69,14 +69,135 @@ releases.sort(key=lambda r: (r["date"], r["id"]), reverse=True)
 
 
 def latest(product, lts=None):
-    return next(r for r in releases if r["product"] == product and (lts is None or r["lts"] == lts))
+    return next((r for r in releases if r["product"] == product and (lts is None or r["lts"] == lts)), None)
 
 
-# Newest by date per product (and newest IGEL OS LTS), flagged on every release
-LATEST = {"os": latest("os"), "osLts": latest("os", True), "ums": latest("ums")}
+# Newest by date per product: IGEL OS "latest" is the newest regular (non-LTS) build, "osLts" the newest LTS build
+LATEST = {"os": latest("os", False), "osLts": latest("os", True), "ums": latest("ums")}
 for r in releases:
     r["latest"] = r is LATEST["os"] or r is LATEST["ums"]
     r["latestLts"] = r is LATEST["osLts"]
+
+
+# ---------- support / lifecycle ----------
+LIFECYCLE_URL = "https://kb.igel.com/en/igel-product-information/current/igel-product-lifecycle"
+LIFECYCLE_CACHE = ROOT / "json" / "lifecycle.json"
+LIFECYCLE_FIELDS = ("os12MinYears", "ltsYears", "ltsOverlapMonths", "umsMinYears", "os12Milestone",
+                    "os11Eom", "ums6Eom", "os11Eol", "ums6Eol", "pageHash")
+MAINTAINED_DAYS = 120
+TODAY = datetime.now(timezone.utc).date()
+
+
+def fetch_lifecycle():
+    """Parse IGEL's lifecycle page every build; fall back to the committed cache if offline or the layout changed."""
+    cached = json.loads(LIFECYCLE_CACHE.read_text(encoding="utf-8")) if LIFECYCLE_CACHE.exists() else None
+    try:
+        from urllib.request import Request, urlopen
+        raw = urlopen(Request(LIFECYCLE_URL, headers={"User-Agent": "igel-notes (+" + REPO + ")"}), timeout=30).read().decode("utf-8", "replace")
+        t = re.sub(r"<(script|style)[\s\S]*?</\1>", " ", raw)
+        t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t)))
+
+        def find(pat):
+            m = re.search(pat, t, re.I)
+            if not m:
+                raise ValueError(f"pattern not found: {pat}")
+            return m.group(1)
+
+        def iso(s):
+            for f in ("%B %d, %Y", "%B %Y"):
+                try:
+                    return datetime.strptime(s.strip(), f).date().isoformat()
+                except ValueError:
+                    pass
+            raise ValueError(f"not a date: {s}")
+
+        words = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6}
+        num = lambda s: int(s) if s.isdigit() else words[s.lower()]
+        eom_dates = re.findall(r"([A-Z][a-z]+ \d{1,2}, \d{4})", find(r"EOM - End of Maintenance (IGEL OS 11:.*?)Explanation of Terms"))
+        lc = {
+            "source": LIFECYCLE_URL,
+            "os12MinYears": num(find(r"at minimum a full (\w+)-year product lifecycle for every stable software release version of IGEL OS 12")),
+            "ltsYears": num(find(r"An LTS version has a (\w+)-year lifecycle")),
+            "ltsOverlapMonths": num(find(r"at least (\w+) months? of (?:support )?overlap")),
+            "umsMinYears": num(find(r"Universal Management Suite \(UMS\) IGEL guarantees at minimum a full (\w+)-year")),
+            "os12Milestone": find(r"Next Lifecycle Milestone Update to be provided in ([A-Z][a-z]+ \d{4})"),
+            "os11Eom": iso(eom_dates[0]),
+            "ums6Eom": iso(eom_dates[1]),
+            "os11Eol": iso(find(r"EOL - End of Life IGEL OS 12: IGEL OS 11: UMS 6: ICG 2: Next Lifecycle Update in [A-Z][a-z]+ \d{4} ([A-Z][a-z]+ \d{4})")),
+        }
+        lc["ums6Eol"] = lc["os11Eol"]  # same overview row ("April 2023")
+        lc["pageHash"] = hashlib.sha256(t.encode()).hexdigest()[:16]
+        changed = bool(cached and cached.get("pageHash") != lc["pageHash"])
+        text = json.dumps(lc, indent=2) + "\n"
+        if not cached or LIFECYCLE_CACHE.read_text(encoding="utf-8") != text:
+            LIFECYCLE_CACHE.write_text(text, encoding="utf-8", newline="\n")
+        return {**lc, "checked": TODAY.isoformat(), "stale": False}, changed
+    except Exception as e:
+        if not cached:
+            raise
+        print(f"WARN lifecycle fetch/parse failed, using cached json/lifecycle.json: {e}")
+        return {**cached, "checked": None, "stale": True}, False
+
+
+LC, LC_CHANGED = fetch_lifecycle()
+
+
+def add_years(iso_date, years):
+    y, m, d = map(int, iso_date.split("-"))
+    return f"{y + years:04d}-{m:02d}-{min(d, 28) if m == 2 else d:02d}"
+
+
+def line_of(r):
+    return r["product"] + "-" + ".".join(str(int(p)) for p in r["version"].split(".")[:2])
+
+
+lines = {}
+for r in sorted(releases, key=lambda r: (r["date"], r["id"])):
+    lid = line_of(r)
+    L = lines.setdefault(lid, {"id": lid, "product": r["product"], "line": lid.split("-", 1)[1],
+                               "first": r["date"], "last": r["date"], "builds": 0, "lts": False})
+    L.update(last=r["date"], latestBuild=r["label"], latestId=r["id"], builds=L["builds"] + 1)
+    if r["lts"]:
+        L["lts"] = True
+        L.setdefault("ltsStart", r["date"])
+
+# Derived, not published by IGEL: current = line of the latest release, lts = line of the latest LTS,
+# maintained = got a build in the last MAINTAINED_DAYS days, superseded = everything else
+cur_line = {"os": line_of(LATEST["os"]), "ums": line_of(LATEST["ums"])}
+lts_line = line_of(LATEST["osLts"]) if LATEST["osLts"] else None
+for L in lines.values():
+    age = (TODAY - datetime.fromisoformat(L["last"]).date()).days
+    upgrade = LATEST[L["product"]]["label"]
+    if L["id"] == cur_line[L["product"]]:
+        L.update(status="current", note="Newest release line. Gets features and fixes.")
+    elif L["id"] == lts_line:
+        L.update(status="lts", eos=add_years(L["ltsStart"], LC["ltsYears"]), eosBasis="derived",
+                 note=f"Long-term support: bug and security fixes only. Estimated end = first LTS build + {LC['ltsYears']} years (IGEL rule).")
+    elif age <= MAINTAINED_DAYS:
+        L.update(status="maintained", note=f"Still receiving builds (last {L['last']}). Plan the move to {upgrade}.")
+    else:
+        L.update(status="superseded", note=f"No builds for {age} days. IGEL ships fixes in newer lines: upgrade to {upgrade}.")
+
+for r in releases:
+    L = lines[line_of(r)]
+    r["support"] = {"line": L["line"], "status": L["status"]} | ({"eos": L["eos"]} if "eos" in L else {})
+
+GENERATIONS = [
+    {"product": "os", "name": "IGEL OS 12", "status": "supported", "end": None,
+     "detail": f"≥{LC['os12MinYears']}-year lifecycle per stable release. Next lifecycle milestone update: {LC['os12Milestone']}."},
+    {"product": "ums", "name": "UMS 12", "status": "supported", "end": None,
+     "detail": f"≥{LC['umsMinYears']}-year lifecycle per stable release. Manages IGEL OS 11 and IGEL OS 12."},
+    {"product": "os", "name": "IGEL OS 11", "eol": LC["os11Eol"], "end": LC["os11Eom"],
+     "detail": "Updates (maintenance) only with active IGEL maintenance or an IGEL OS 11 subscription."},
+    {"product": "ums", "name": "UMS 6", "eol": LC["ums6Eol"], "end": LC["ums6Eom"],
+     "detail": "Bug-fix maintenance only; UMS 12 replaces it."},
+]
+for g in GENERATIONS:
+    if g["end"]:
+        g["status"] = "ended" if g["end"] < TODAY.isoformat() else "ending"
+
+SUPPORT = {"asOf": TODAY.isoformat(), "policy": LC, "maintainedDays": MAINTAINED_DAYS, "generations": GENERATIONS,
+           "lines": sorted(lines.values(), key=lambda L: (L["product"], [int(p) for p in L["line"].split(".")]), reverse=True)}
 
 
 # Keep the previous timestamp when nothing but the timestamp would change
@@ -92,10 +213,18 @@ gen_dt = datetime.strptime(generated, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timez
 (SITE / "api").mkdir(parents=True, exist_ok=True)
 
 
+# Date-only fields refresh on every build; a file whose only change is one of these is not a material change
+VOLATILE = re.compile(r'"(asOf|checked|stale)": ?(null|true|false|"[^"]*")')
+material = []
+
+
 def write(path, text):
     p = SITE / path
-    if not p.exists() or p.read_text(encoding="utf-8") != text:
+    old = p.read_text(encoding="utf-8") if p.exists() else None
+    if old != text:
         p.write_text(text, encoding="utf-8", newline="\n")
+        if old is None or VOLATILE.sub("", old) != VOLATILE.sub("", text):
+            material.append(path)
 
 
 def dump(path, obj):
@@ -108,6 +237,7 @@ dump("api/os.json", [r for r in releases if r["product"] == "os"])
 dump("api/ums.json", [r for r in releases if r["product"] == "ums"])
 dump("api/latest.json", {**meta, **LATEST})
 dump("api/featured.json", featured)
+dump("api/support.json", {**meta, **SUPPORT})
 
 
 def summary(r):
@@ -157,14 +287,24 @@ dump("feed.json", {
 
 write("data.js", "window.IGEL=" + json.dumps(
     {**meta, "releases": releases, "featured": featured,
-     "latest": {k: v["id"] for k, v in LATEST.items()}}, ensure_ascii=False) + ";\n")
+     "latest": {k: v["id"] if v else None for k, v in LATEST.items()}, "support": SUPPORT}, ensure_ascii=False) + ";\n")
 
-# Stamp the version into every page footer so it also shows without JavaScript
-stamp = f'<a class="ver" href="{REPO}/blob/main/CHANGELOG.md">v{VERSION}</a>'
+# Stamp "IGEL Notes vX.Y.Z" (one link to the changelog) into every page footer so it also shows without JavaScript
+stamp = f'<a class="ver" href="{REPO}/blob/main/CHANGELOG.md">IGEL Notes v{VERSION}</a>'
 for p in SITE.glob("*.html"):
     text = p.read_text(encoding="utf-8")
-    new = re.sub(r'<a class="ver"[^>]*>[^<]*</a>', stamp, text)
+    new = re.sub(r'(IGEL Notes )?<a class="ver"[^>]*>[^<]*</a>', stamp, text)
     if new != text:
         p.write_text(new, encoding="utf-8", newline="\n")
+        material.append(p.name)
 
-print(f"IGEL Notes {VERSION}: {len(releases)} releases ({len(featured)} featured), base {BASE}")
+if os.environ.get("GITHUB_OUTPUT"):
+    with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+        out.write(f"material={'true' if material else 'false'}\n")
+        out.write(f"lifecycle_changed={'true' if LC_CHANGED else 'false'}\n")
+        out.write(f"lifecycle_stale={'true' if LC.get('stale') else 'false'}\n")
+        out.write(f"lifecycle_hash={LC['pageHash']}\n")
+
+print(f"IGEL Notes {VERSION}: {len(releases)} releases ({len(featured)} featured), {len(lines)} support lines, base {BASE}")
+print(f"lifecycle: hash {LC['pageHash']}" + (" (changed)" if LC_CHANGED else "") + (" (STALE cache)" if LC.get("stale") else ""))
+print("material changes: " + (", ".join(material) if material else "none"))

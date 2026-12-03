@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03T02:52:56Z",
+  "generated": "2026-12-03T03:00:40Z",
   "version": "0.6.0",
   "base": "https://igel.graa.dev/",
   "os": {
@@ -13,7 +13,11 @@
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": true,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.10",
+      "status": "current"
+    }
   },
   "osLts": {
     "id": "os-12.8.4-pr3",
@@ -26,7 +30,12 @@
     "lts": true,
     "url": "https://app.igel.com/",
     "latest": false,
-    "latestLts": true
+    "latestLts": true,
+    "support": {
+      "line": "12.8",
+      "status": "lts",
+      "eos": "2028-06-11"
+    }
   },
   "ums": {
     "id": "ums-12.15.110",
@@ -39,6 +48,10 @@
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-15-110",
     "latest": true,
-    "latestLts": false
+    "latestLts": false,
+    "support": {
+      "line": "12.15",
+      "status": "current"
+    }
   }
 }

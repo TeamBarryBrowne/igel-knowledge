@@ -15,9 +15,11 @@ check_type() { # path expected-content-type-prefix
 check_type / text/html
 check_type /timeline.html text/html
 check_type /api.html text/html
+check_type /support.html text/html
 check_type /healthz text/plain
 check_type /api/releases.json application/json
 check_type /api/latest.json application/json
+check_type /api/support.json application/json
 check_type /feed.json application/feed+json
 check_type /feed.xml application/rss+xml
 check_type /search.js javascript

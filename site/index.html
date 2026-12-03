@@ -19,7 +19,7 @@
     <p>Feature slideshows, why they matter, and how to switch them on via a UMS profile, the IGEL OS shell, or the UMS API and PowerShell.</p>
   </div>
   <nav class="feeds">
-    <a href="index.html" class="here">✨ Highlights</a><a href="timeline.html">🗓️ Timeline</a><a href="api.html">⚙️ API</a>
+    <a href="index.html" class="here">✨ Highlights</a><a href="timeline.html">🗓️ Timeline</a><a href="support.html">🛟 Support</a><a href="api.html">⚙️ API</a>
     <a href="feed.xml">📡 RSS</a><a href="feed.json">🧾 JSON Feed</a>
     <button class="search-btn" id="searchBtn" aria-label="Search (press /)">🔎 Search <kbd>/</kbd></button><button class="theme-btn" id="themeBtn">☀️ Light</button>
   </nav>
@@ -32,6 +32,7 @@
     <button class="chip" data-f="ums">UMS 12</button>
   </div>
 
+  <div class="eos-alerts" id="eosAlerts"></div>
   <div class="sect">Latest releases</div>
   <div class="latest-row" id="latest"></div>
 
@@ -49,13 +50,14 @@
       </div>
     </section>
     <aside>
+      <div class="panel"><h4>🛟 Support</h4><div id="supportBox" style="font-size:13px"></div></div>
       <div class="panel"><h4>🦔 Tidbits</h4><div id="tidbits"></div></div>
       <div class="panel"><h4>🧱 Under the hood</h4><div class="stack" id="stack"></div></div>
       <div class="panel"><h4>📄 Source</h4><div id="source" style="font-size:13px"></div></div>
     </aside>
   </div>
 </div>
-<footer>Data from the IGEL KB release notes (UMS) and the IGEL App Portal changelogs (OS; dates are build dates). The KB lists UMS 12.06.120 as 2024-01-16, which is corrected here to 2025-01-16. Snippets marked ⚠ need verification. Not affiliated with IGEL Technology. Use ← → to flip slides, / to search.<br>IGEL Notes <a class="ver" href="https://github.com/erikgraa/igel-releases/blob/main/CHANGELOG.md">v0.6.0</a> · data generated <span id="gen"></span> · <a href="https://github.com/erikgraa/igel-releases">source</a></footer>
+<footer>Data from the IGEL KB release notes (UMS) and the IGEL App Portal changelogs (OS; dates are build dates). The KB lists UMS 12.06.120 as 2024-01-16, which is corrected here to 2025-01-16. Snippets marked ⚠ need verification. Not affiliated with IGEL Technology. Use ← → to flip slides, / to search.<br><a class="ver" href="https://github.com/erikgraa/igel-releases/blob/main/CHANGELOG.md">IGEL Notes v0.6.0</a> · data generated <span id="gen"></span> · <a href="https://github.com/erikgraa/igel-releases">source</a></footer>
 
 <script src="data.js"></script>
 <script src="search.js"></script>

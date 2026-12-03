@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IGEL Notes: IGEL OS &amp; UMS support and end of life</title>
+<meta name="description" content="Which IGEL OS and IGEL UMS versions are still supported, which are on their way out, and what IGEL's lifecycle policy promises.">
+<link rel="icon" href="hedgehog.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+<link rel="alternate" type="application/rss+xml" title="IGEL Notes (RSS)" href="feed.xml">
+<link rel="alternate" type="application/feed+json" title="IGEL Notes (JSON Feed)" href="feed.json">
+<style>
+.gens{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.gen{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--lc);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.gen.os{--lc:var(--os)}.gen.ums{--lc:var(--ums)}
+.gen.ended{opacity:.8}
+.gen h3{margin:0;font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.gen p{margin:0;color:var(--muted);font-size:13px}
+.gen .when{font-weight:600;font-size:14px;color:var(--text)}
+.gen .when small{font-weight:400;color:var(--muted)}
+.tbl{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);margin-top:10px}
+.tr{display:grid;grid-template-columns:110px 120px 1fr 150px 120px;gap:12px;align-items:center;padding:8px 14px;border-top:1px solid var(--line);font-size:13.5px}
+.tr.os{--lc:var(--os)}.tr.ums{--lc:var(--ums)}
+.tr.head{border-top:0;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.tr .pill{justify-self:start}
+.tr .ln{font-weight:700;color:var(--lc)}
+.tr .mono{font:12px var(--mono);color:var(--muted)}
+.bar{position:relative;height:12px;border-radius:6px;background:color-mix(in srgb,var(--line) 60%,transparent)}
+.bar i{position:absolute;top:2px;height:8px;border-radius:4px;background:var(--lc)}
+.bar i.est{background:repeating-linear-gradient(90deg,#b67cff 0 5px,transparent 5px 9px);opacity:.9}
+.bar .now{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--accent);border-radius:1px}
+.tr.superseded .bar i{opacity:.45}
+.axis{position:relative;height:16px;font:11px var(--mono);color:var(--muted)}
+.axis span{position:absolute;transform:translateX(-50%)}
+.policy{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-top:8px}
+@media (max-width:860px){.policy{grid-template-columns:1fr}.tr{grid-template-columns:90px 120px 1fr 1fr}.tr .bar,.tr .axis{display:none}}
+.policy ul{margin:0;padding-left:18px;color:var(--muted);font-size:13.5px;line-height:1.7}
+.policy b{color:var(--text)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12.5px;color:var(--muted);align-items:center}
+.warn{color:var(--warn)}
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html" class="logo" title="IGEL Notes home"><img src="hedgehog.svg" alt="IGEL Notes home"></a>
+  <div>
+    <h1><span class="g">IGEL Notes</span>: support &amp; end of life</h1>
+    <p>Which IGEL OS and UMS versions are still supported, which are on their way out, and what IGEL actually promises.</p>
+  </div>
+  <nav class="feeds">
+    <a href="index.html">✨ Highlights</a><a href="timeline.html">🗓️ Timeline</a><a href="support.html" class="here">🛟 Support</a><a href="api.html">⚙️ API</a>
+    <a href="feed.xml">📡 RSS</a><a href="feed.json">🧾 JSON Feed</a>
+    <button class="search-btn" id="searchBtn" aria-label="Search (press /)">🔎 Search <kbd>/</kbd></button><button class="theme-btn" id="themeBtn">☀️ Light</button>
+  </nav>
+</header>
+
+<div class="wrap">
+  <div class="filters" id="filters">
+    <button class="chip active" data-f="all">All products</button>
+    <button class="chip" data-f="os">IGEL OS</button>
+    <button class="chip" data-f="ums">UMS</button>
+  </div>
+
+  <div class="sect">Product generations</div>
+  <div class="gens" id="gens"></div>
+
+  <div class="sect">Release lines</div>
+  <div class="legend" id="legend"></div>
+  <div class="tbl" id="lines"></div>
+
+  <div class="sect">What IGEL promises</div>
+  <div class="policy">
+    <div class="panel"><ul id="rules"></ul></div>
+    <div class="panel" id="src" style="font-size:13px"></div>
+  </div>
+</div>
+<footer>Policy and dates are parsed daily from IGEL's lifecycle page. Statuses for 12.x release lines are derived by IGEL Notes from release activity, not published by IGEL. Not affiliated with IGEL Technology. Press / to search.<br><a class="ver" href="https://github.com/erikgraa/igel-releases/blob/main/CHANGELOG.md">IGEL Notes v0.6.0</a> · data generated <span id="gen"></span> · <a href="https://github.com/erikgraa/igel-releases">source</a></footer>
+
+<script src="data.js"></script>
+<script src="search.js"></script>
+<script src="support.js"></script>
+</body>
+</html>

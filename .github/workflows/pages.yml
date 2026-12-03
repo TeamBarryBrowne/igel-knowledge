@@ -38,8 +38,8 @@ jobs:
       issues: write
 
     outputs:
-      # Scheduled runs only deploy when new data was committed; pushes and manual runs always deploy
-      deploy: ${{ steps.changes.outputs.changed == 'true' || github.event_name == 'push' || inputs.force == true }}
+      # Support statuses depend on today's date, so scheduled runs always deploy; pushes and manual runs too
+      deploy: ${{ steps.changes.outputs.changed == 'true' || github.event_name == 'push' || github.event_name == 'schedule' || inputs.force == true }}
 
     steps:
       - uses: actions/checkout@v7
@@ -50,7 +50,10 @@ jobs:
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: python3 scripts/update_data.py
 
-      - name: Build site data, feeds and API
+      # Also re-reads IGEL's lifecycle page (json/lifecycle.json is the fallback cache) and recomputes
+      # latest and support statuses against today's date
+      - name: Build site data, feeds, API and support status
+        id: build
         env:
           SITE_URL: ${{ vars.SITE_URL }}
         run: python3 scripts/build.py
@@ -69,14 +72,40 @@ jobs:
           assert (s / "data.js").read_text().startswith("window.IGEL="), "data.js broken"
           version = pathlib.Path("VERSION").read_text().strip()
           for page in s.glob("*.html"):
-              assert f">v{version}</a>" in page.read_text(), f"{page} lacks the version stamp"
-          print(f"ok: {rel['count']} releases, version {version}")
+              assert f">IGEL Notes v{version}</a>" in page.read_text(), f"{page} lacks the version stamp"
+          # Latest: os is the newest non-LTS build, osLts the newest LTS build
+          assert not latest["os"]["lts"] and latest["osLts"]["lts"], "latest.os must be non-LTS, latest.osLts LTS"
+          # Support: every release has a status, exactly one current line per product, lifecycle complete
+          from datetime import date
+          sup = json.loads((s / "api/support.json").read_text())
+          statuses = {"current", "lts", "maintained", "superseded"}
+          for r in rel["releases"]:
+              assert r.get("support", {}).get("status") in statuses, f"{r['id']} has no support status"
+          for prod in ("os", "ums"):
+              cur = [L["id"] for L in sup["lines"] if L["product"] == prod and L["status"] == "current"]
+              assert len(cur) == 1, f"{prod}: expected one current line, got {cur}"
+          assert {L["id"] for L in sup["lines"]} >= {f"{r['product']}-{r['support']['line']}" for r in rel["releases"]}, "release without a line"
+          pol = sup["policy"]
+          for k in ("os12MinYears", "ltsYears", "ltsOverlapMonths", "umsMinYears"):
+              assert isinstance(pol[k], int) and 0 < pol[k] < 10, f"policy {k} = {pol.get(k)}"
+          for k in ("os11Eom", "ums6Eom", "os11Eol", "ums6Eol"):
+              date.fromisoformat(pol[k])
+          assert pol["os12Milestone"] and pol["pageHash"], "policy incomplete"
+          for L in sup["lines"]:
+              if "eos" in L: date.fromisoformat(L["eos"])
+          for g in sup["generations"]:
+              assert g["status"] in {"supported", "ending", "ended"}, g
+              if g["end"]: date.fromisoformat(g["end"])
+          print(f"ok: {rel['count']} releases, {len(sup['lines'])} support lines, version {version}, lifecycle {pol['pageHash']}" + (" (stale cache)" if pol.get("stale") else ""))
           EOF
 
+      # Only commit material changes: a rebuild that only moves the support "asOf"/"checked" dates is deployed, not committed
       - name: Detect changes
         id: changes
+        env:
+          MATERIAL: ${{ steps.build.outputs.material }}
         run: |
-          if [ -n "$(git status --porcelain -- json site)" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; else echo "changed=false" >> "$GITHUB_OUTPUT"; fi
+          if [ "$MATERIAL" = "true" ] || [ -n "$(git status --porcelain -- json)" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; else echo "changed=false" >> "$GITHUB_OUTPUT"; fi
           git status --short -- json site
 
       - name: Commit updated data
@@ -119,6 +148,43 @@ jobs:
               ].join('\n');
               const created = await github.rest.issues.create({ owner, repo, title, body, labels: [label] });
               core.info(`Opened #${created.data.number}: ${title}`);
+            }
+
+      # IGEL's lifecycle page changed (new hash) or could not be parsed (cached copy used): ask a human to check
+      - name: Open lifecycle review issue
+        if: (steps.build.outputs.lifecycle_changed == 'true' || steps.build.outputs.lifecycle_stale == 'true') && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/github-script@v9
+        env:
+          CHANGED: ${{ steps.build.outputs.lifecycle_changed }}
+          STALE: ${{ steps.build.outputs.lifecycle_stale }}
+          HASH: ${{ steps.build.outputs.lifecycle_hash }}
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const label = 'lifecycle';
+            const title = 'IGEL lifecycle page changed: review support data';
+            try {
+              await github.rest.issues.createLabel({ owner, repo, name: label, color: 'b67cff', description: 'IGEL lifecycle page changed or failed to parse' });
+            } catch (error) { if (error.status !== 422) throw error; }
+            const run = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+            const reason = process.env.STALE === 'true'
+              ? 'The page could **not be fetched or parsed**, so the build fell back to the cached `json/lifecycle.json`. The parser in `scripts/build.py` (`fetch_lifecycle`) probably needs updating.'
+              : `The page text changed (new hash \`${process.env.HASH}\`). The parsed values were updated in \`json/lifecycle.json\`; check that they are still right and that no new dates (e.g. OS 12 end of maintenance) need to be surfaced.`;
+            const body = [
+              `${reason}`,
+              '',
+              '- Page: https://kb.igel.com/en/igel-product-information/current/igel-product-lifecycle',
+              '- Parsed values: `json/lifecycle.json`, rendered on `support.html` and in `api/support.json`',
+              `- Run: ${run}`,
+            ].join('\n');
+            const open = (await github.paginate(github.rest.issues.listForRepo, { owner, repo, state: 'open', labels: label, per_page: 100 }))
+              .find(i => i.title === title);
+            if (open) {
+              await github.rest.issues.createComment({ owner, repo, issue_number: open.number, body });
+              core.info(`Updated #${open.number}`);
+            } else {
+              const created = await github.rest.issues.create({ owner, repo, title, body, labels: [label] });
+              core.info(`Opened #${created.data.number}`);
             }
 
       - name: Upload Pages artifact

@@ -28,6 +28,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - The timeline adds LATEST / LATEST LTS badges and a ringed dot, and search results show the same badges.
   - The API adds `latest` / `latestLts` fields on every release, and `data.js` gains a `latest` map.
 - New release-notes-reader hedgehog icon.
+- Support and end-of-support data.
+  - A new Support page shows generation cards (OS 12, UMS 12, OS 11, UMS 6), release-line statuses (current, LTS, maintained, superseded), activity bars, the estimated LTS end and the lifecycle policy with its source.
+  - The home page shows end-of-maintenance alerts, status pills on featured releases and a Support panel per deck.
+  - The timeline gains a support-status toggle, and search covers support lines and generations.
+  - New `/api/support.json`, and every release gains a `support` field.
+  - The daily workflow re-reads IGEL's lifecycle page, redeploys daily so date-based statuses stay current, and opens a deduplicated "IGEL lifecycle page changed" issue when the page changes or can't be parsed.
+
+### Changed
+
+- `latest.os` is now the newest non-LTS IGEL OS build. The LTS build stays in `osLts`.
+- The footer version is a single link, "IGEL Notes v0.6.0", that opens the changelog.
 
 [Unreleased]: https://github.com/erikgraa/igel-releases/compare/v0.6.0...HEAD
 [0.6.0]: https://github.com/erikgraa/igel-releases/releases/tag/v0.6.0
