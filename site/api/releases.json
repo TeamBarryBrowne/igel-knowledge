@@ -1,9 +1,26 @@
 {
-  "generated": "2026-12-03T03:09:02Z",
+  "generated": "2026-12-04T05:23:04Z",
   "version": "0.6.0",
   "base": "https://igel.graa.dev/",
-  "count": 93,
+  "count": 94,
   "releases": [
+    {
+      "id": "os-12.11.0",
+      "product": "os",
+      "name": "IGEL OS 12.11.0",
+      "version": "12.11.0",
+      "label": "12.11.0",
+      "date": "2026-12-03",
+      "kind": "major",
+      "lts": false,
+      "url": "https://app.igel.com/",
+      "latest": true,
+      "latestLts": false,
+      "support": {
+        "line": "12.11",
+        "status": "current"
+      }
+    },
     {
       "id": "ums-12.15.110",
       "product": "ums",
@@ -31,11 +48,11 @@
       "kind": "hotfix",
       "lts": false,
       "url": "https://app.igel.com/",
-      "latest": true,
+      "latest": false,
       "latestLts": false,
       "support": {
         "line": "12.10",
-        "status": "current"
+        "status": "maintained"
       }
     },
     {
@@ -128,7 +145,7 @@
       "latestLts": false,
       "support": {
         "line": "12.10",
-        "status": "current"
+        "status": "maintained"
       }
     },
     {
@@ -163,7 +180,7 @@
       "latestLts": false,
       "support": {
         "line": "12.10",
-        "status": "current"
+        "status": "maintained"
       }
     },
     {
@@ -180,7 +197,7 @@
       "latestLts": false,
       "support": {
         "line": "12.10",
-        "status": "current"
+        "status": "maintained"
       }
     },
     {
@@ -197,7 +214,7 @@
       "latestLts": false,
       "support": {
         "line": "12.10",
-        "status": "current"
+        "status": "maintained"
       }
     },
     {
@@ -306,7 +323,7 @@
       "latestLts": false,
       "support": {
         "line": "12.10",
-        "status": "current"
+        "status": "maintained"
       }
     },
     {
@@ -392,7 +409,7 @@
       "latestLts": false,
       "support": {
         "line": "12.10",
-        "status": "current"
+        "status": "maintained"
       }
     },
     {

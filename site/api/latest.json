@@ -1,21 +1,21 @@
 {
-  "generated": "2026-12-03T03:09:02Z",
+  "generated": "2026-12-04T05:23:04Z",
   "version": "0.6.0",
   "base": "https://igel.graa.dev/",
   "os": {
-    "id": "os-12.10.1-pr2",
+    "id": "os-12.11.0",
     "product": "os",
-    "name": "IGEL OS 12.10.1 PR 2",
-    "version": "12.10.1",
-    "label": "12.10.1 PR 2",
-    "date": "2026-11-20",
-    "kind": "hotfix",
+    "name": "IGEL OS 12.11.0",
+    "version": "12.11.0",
+    "label": "12.11.0",
+    "date": "2026-12-03",
+    "kind": "major",
     "lts": false,
     "url": "https://app.igel.com/",
     "latest": true,
     "latestLts": false,
     "support": {
-      "line": "12.10",
+      "line": "12.11",
       "status": "current"
     }
   },

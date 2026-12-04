@@ -6,7 +6,15 @@
   <atom:link href="https://igel.graa.dev/feed.xml" rel="self" type="application/rss+xml"/>
   <description>New IGEL OS 12 and UMS 12 releases with feature highlights.</description>
   <generator>IGEL Releases 0.6.0</generator>
-  <lastBuildDate>Thu, 03 Dec 2026 03:09:02 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 04 Dec 2026 05:23:04 +0000</lastBuildDate>
+  <item>
+    <title>IGEL OS 12.11.0</title>
+    <link>https://igel.graa.dev/timeline.html#os-12.11.0</link>
+    <guid isPermaLink="false">os-12.11.0</guid>
+    <category>IGEL OS</category>
+    <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+    <description>IGEL OS 12.11.0 released 2026-12-03.</description>
+  </item>
   <item>
     <title>IGEL UMS 12.15.110</title>
     <link>https://igel.graa.dev/timeline.html#ums-12.15.110</link>

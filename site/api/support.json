@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-03T03:09:02Z",
+  "generated": "2026-12-04T05:23:04Z",
   "version": "0.6.0",
   "base": "https://igel.graa.dev/",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-04",
   "policy": {
     "source": "https://kb.igel.com/en/igel-product-information/current/igel-product-lifecycle",
     "os12MinYears": 3,
@@ -15,7 +15,7 @@
     "os11Eol": "2023-04-01",
     "ums6Eol": "2023-04-01",
     "pageHash": "ff859eacd2026201",
-    "checked": "2026-12-03",
+    "checked": "2026-12-04",
     "stale": false
   },
   "maintainedDays": 120,
@@ -102,7 +102,7 @@
       "latestBuild": "12.12.110",
       "latestId": "ums-12.12.110",
       "status": "superseded",
-      "note": "No builds for 154 days. IGEL ships fixes in newer lines: upgrade to 12.15.110."
+      "note": "No builds for 155 days. IGEL ships fixes in newer lines: upgrade to 12.15.110."
     },
     {
       "id": "ums-12.11",
@@ -115,7 +115,7 @@
       "latestBuild": "12.11.110",
       "latestId": "ums-12.11.110",
       "status": "superseded",
-      "note": "No builds for 232 days. IGEL ships fixes in newer lines: upgrade to 12.15.110."
+      "note": "No builds for 233 days. IGEL ships fixes in newer lines: upgrade to 12.15.110."
     },
     {
       "id": "ums-12.10",
@@ -128,7 +128,7 @@
       "latestBuild": "12.10.100",
       "latestId": "ums-12.10.100",
       "status": "superseded",
-      "note": "No builds for 322 days. IGEL ships fixes in newer lines: upgrade to 12.15.110."
+      "note": "No builds for 323 days. IGEL ships fixes in newer lines: upgrade to 12.15.110."
     },
     {
       "id": "ums-12.9",
@@ -141,7 +141,7 @@
       "latestBuild": "12.09.110",
       "latestId": "ums-12.09.110",
       "status": "superseded",
-      "note": "No builds for 436 days. IGEL ships fixes in newer lines: upgrade to 12.15.110."
+      "note": "No builds for 437 days. IGEL ships fixes in newer lines: upgrade to 12.15.110."
     },
     {
       "id": "ums-12.8",
@@ -154,7 +154,7 @@
       "latestBuild": "12.08.130",
       "latestId": "ums-12.08.130",
       "status": "superseded",
-      "note": "No builds for 507 days. IGEL ships fixes in newer lines: upgrade to 12.15.110."
+      "note": "No builds for 508 days. IGEL ships fixes in newer lines: upgrade to 12.15.110."
     },
     {
       "id": "ums-12.7",
@@ -167,7 +167,7 @@
       "latestBuild": "12.07.110",
       "latestId": "ums-12.07.110",
       "status": "superseded",
-      "note": "No builds for 588 days. IGEL ships fixes in newer lines: upgrade to 12.15.110."
+      "note": "No builds for 589 days. IGEL ships fixes in newer lines: upgrade to 12.15.110."
     },
     {
       "id": "ums-12.6",
@@ -180,7 +180,7 @@
       "latestBuild": "12.06.120",
       "latestId": "ums-12.06.120",
       "status": "superseded",
-      "note": "No builds for 686 days. IGEL ships fixes in newer lines: upgrade to 12.15.110."
+      "note": "No builds for 687 days. IGEL ships fixes in newer lines: upgrade to 12.15.110."
     },
     {
       "id": "ums-12.5",
@@ -193,7 +193,7 @@
       "latestBuild": "12.05.130",
       "latestId": "ums-12.05.130",
       "status": "superseded",
-      "note": "No builds for 828 days. IGEL ships fixes in newer lines: upgrade to 12.15.110."
+      "note": "No builds for 829 days. IGEL ships fixes in newer lines: upgrade to 12.15.110."
     },
     {
       "id": "ums-12.4",
@@ -206,7 +206,7 @@
       "latestBuild": "12.04.120",
       "latestId": "ums-12.04.120",
       "status": "superseded",
-      "note": "No builds for 926 days. IGEL ships fixes in newer lines: upgrade to 12.15.110."
+      "note": "No builds for 927 days. IGEL ships fixes in newer lines: upgrade to 12.15.110."
     },
     {
       "id": "ums-12.3",
@@ -219,7 +219,7 @@
       "latestBuild": "12.03.110",
       "latestId": "ums-12.03.110",
       "status": "superseded",
-      "note": "No builds for 1032 days. IGEL ships fixes in newer lines: upgrade to 12.15.110."
+      "note": "No builds for 1033 days. IGEL ships fixes in newer lines: upgrade to 12.15.110."
     },
     {
       "id": "ums-12.2",
@@ -232,7 +232,7 @@
       "latestBuild": "12.02.130",
       "latestId": "ums-12.02.130",
       "status": "superseded",
-      "note": "No builds for 1119 days. IGEL ships fixes in newer lines: upgrade to 12.15.110."
+      "note": "No builds for 1120 days. IGEL ships fixes in newer lines: upgrade to 12.15.110."
     },
     {
       "id": "ums-12.1",
@@ -245,7 +245,20 @@
       "latestBuild": "12.01.110",
       "latestId": "ums-12.01.110",
       "status": "superseded",
-      "note": "No builds for 1325 days. IGEL ships fixes in newer lines: upgrade to 12.15.110."
+      "note": "No builds for 1326 days. IGEL ships fixes in newer lines: upgrade to 12.15.110."
+    },
+    {
+      "id": "os-12.11",
+      "product": "os",
+      "line": "12.11",
+      "first": "2026-12-03",
+      "last": "2026-12-03",
+      "builds": 1,
+      "lts": false,
+      "latestBuild": "12.11.0",
+      "latestId": "os-12.11.0",
+      "status": "current",
+      "note": "Newest release line. Gets features and fixes."
     },
     {
       "id": "os-12.10",
@@ -257,8 +270,8 @@
       "lts": false,
       "latestBuild": "12.10.1 PR 2",
       "latestId": "os-12.10.1-pr2",
-      "status": "current",
-      "note": "Newest release line. Gets features and fixes."
+      "status": "maintained",
+      "note": "Still receiving builds (last 2026-11-20). Plan the move to 12.11.0."
     },
     {
       "id": "os-12.9",
@@ -271,7 +284,7 @@
       "latestBuild": "12.9.0 PR 3",
       "latestId": "os-12.9.0-pr3",
       "status": "superseded",
-      "note": "No builds for 162 days. IGEL ships fixes in newer lines: upgrade to 12.10.1 PR 2."
+      "note": "No builds for 163 days. IGEL ships fixes in newer lines: upgrade to 12.11.0."
     },
     {
       "id": "os-12.8",
@@ -300,7 +313,7 @@
       "latestBuild": "12.7.6",
       "latestId": "os-12.7.6",
       "status": "superseded",
-      "note": "No builds for 239 days. IGEL ships fixes in newer lines: upgrade to 12.10.1 PR 2."
+      "note": "No builds for 240 days. IGEL ships fixes in newer lines: upgrade to 12.11.0."
     },
     {
       "id": "os-12.6",
@@ -313,7 +326,7 @@
       "latestBuild": "12.6.1 PR 1",
       "latestId": "os-12.6.1-pr1",
       "status": "superseded",
-      "note": "No builds for 598 days. IGEL ships fixes in newer lines: upgrade to 12.10.1 PR 2."
+      "note": "No builds for 599 days. IGEL ships fixes in newer lines: upgrade to 12.11.0."
     },
     {
       "id": "os-12.5",
@@ -326,7 +339,7 @@
       "latestBuild": "12.5.2",
       "latestId": "os-12.5.2",
       "status": "superseded",
-      "note": "No builds for 717 days. IGEL ships fixes in newer lines: upgrade to 12.10.1 PR 2."
+      "note": "No builds for 718 days. IGEL ships fixes in newer lines: upgrade to 12.11.0."
     },
     {
       "id": "os-12.4",
@@ -339,7 +352,7 @@
       "latestBuild": "12.4.2 PR 1",
       "latestId": "os-12.4.2-pr1",
       "status": "superseded",
-      "note": "No builds for 841 days. IGEL ships fixes in newer lines: upgrade to 12.10.1 PR 2."
+      "note": "No builds for 842 days. IGEL ships fixes in newer lines: upgrade to 12.11.0."
     },
     {
       "id": "os-12.3",
@@ -352,7 +365,7 @@
       "latestBuild": "12.3.2",
       "latestId": "os-12.3.2",
       "status": "superseded",
-      "note": "No builds for 988 days. IGEL ships fixes in newer lines: upgrade to 12.10.1 PR 2."
+      "note": "No builds for 989 days. IGEL ships fixes in newer lines: upgrade to 12.11.0."
     },
     {
       "id": "os-12.2",
@@ -365,7 +378,7 @@
       "latestBuild": "12.2.2 PR 2",
       "latestId": "os-12.2.2-pr2",
       "status": "superseded",
-      "note": "No builds for 1084 days. IGEL ships fixes in newer lines: upgrade to 12.10.1 PR 2."
+      "note": "No builds for 1085 days. IGEL ships fixes in newer lines: upgrade to 12.11.0."
     },
     {
       "id": "os-12.1",
@@ -378,7 +391,7 @@
       "latestBuild": "12.1.140",
       "latestId": "os-12.1.140",
       "status": "superseded",
-      "note": "No builds for 1233 days. IGEL ships fixes in newer lines: upgrade to 12.10.1 PR 2."
+      "note": "No builds for 1234 days. IGEL ships fixes in newer lines: upgrade to 12.11.0."
     },
     {
       "id": "os-12.0",
@@ -391,7 +404,7 @@
       "latestBuild": "12.0.910",
       "latestId": "os-12.0.910",
       "status": "superseded",
-      "note": "No builds for 1408 days. IGEL ships fixes in newer lines: upgrade to 12.10.1 PR 2."
+      "note": "No builds for 1409 days. IGEL ships fixes in newer lines: upgrade to 12.11.0."
     }
   ]
 }

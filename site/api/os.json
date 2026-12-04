@@ -1,5 +1,22 @@
 [
   {
+    "id": "os-12.11.0",
+    "product": "os",
+    "name": "IGEL OS 12.11.0",
+    "version": "12.11.0",
+    "label": "12.11.0",
+    "date": "2026-12-03",
+    "kind": "major",
+    "lts": false,
+    "url": "https://app.igel.com/",
+    "latest": true,
+    "latestLts": false,
+    "support": {
+      "line": "12.11",
+      "status": "current"
+    }
+  },
+  {
     "id": "os-12.10.1-pr2",
     "product": "os",
     "name": "IGEL OS 12.10.1 PR 2",
@@ -9,11 +26,11 @@
     "kind": "hotfix",
     "lts": false,
     "url": "https://app.igel.com/",
-    "latest": true,
+    "latest": false,
     "latestLts": false,
     "support": {
       "line": "12.10",
-      "status": "current"
+      "status": "maintained"
     }
   },
   {
@@ -48,7 +65,7 @@
     "latestLts": false,
     "support": {
       "line": "12.10",
-      "status": "current"
+      "status": "maintained"
     }
   },
   {
@@ -83,7 +100,7 @@
     "latestLts": false,
     "support": {
       "line": "12.10",
-      "status": "current"
+      "status": "maintained"
     }
   },
   {
@@ -100,7 +117,7 @@
     "latestLts": false,
     "support": {
       "line": "12.10",
-      "status": "current"
+      "status": "maintained"
     }
   },
   {
@@ -117,7 +134,7 @@
     "latestLts": false,
     "support": {
       "line": "12.10",
-      "status": "current"
+      "status": "maintained"
     }
   },
   {
@@ -152,7 +169,7 @@
     "latestLts": false,
     "support": {
       "line": "12.10",
-      "status": "current"
+      "status": "maintained"
     }
   },
   {
@@ -195,7 +212,7 @@
     "latestLts": false,
     "support": {
       "line": "12.10",
-      "status": "current"
+      "status": "maintained"
     }
   },
   {
