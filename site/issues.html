@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Issue search · IGEL Knowledge</title>
+<meta name="description" content="Search documented known issues and fixes by symptom, component or release in IGEL OS and UMS.">
+<!-- social -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IGEL Knowledge">
+<meta property="og:title" content="Issue search · IGEL Knowledge">
+<meta property="og:description" content="Search documented known issues and fixes by symptom, component or release in IGEL OS and UMS.">
+<meta property="og:url" content="https://igel.graa.dev/issues.html">
+<meta property="og:image" content="https://igel.graa.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IGEL Releases: what's new in IGEL OS 12 &amp; UMS 12">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Issue search · IGEL Knowledge">
+<meta name="twitter:description" content="Search documented known issues and fixes by symptom, component or release in IGEL OS and UMS.">
+<meta name="twitter:image" content="https://igel.graa.dev/og.png">
+<!-- /social -->
+<link rel="icon" href="hedgehog.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header>
+  <a href="index.html" class="logo"><img src="hedgehog.svg" alt="IGEL Knowledge home"></a>
+  <div><h1><span class="g">IGEL Knowledge</span>: issue search</h1>
+    <p>Find a symptom or fix in IGEL OS and UMS release notes.</p></div>
+  <nav class="feeds">
+    <a href="index.html">✨ Highlights</a><a href="issues.html" class="here" aria-current="page">Issue search</a><a href="timeline.html">🗓️ Timeline</a><a href="support.html">🛟 Support</a><a href="api.html">⚙️ API</a>
+    <button class="theme-btn" id="themeBtn">Theme</button>
+  </nav>
+</header>
+<main class="wrap kb">
+  <div class="panel kb-controls" role="search">
+    <label>Search the notes<input type="search" id="query" placeholder="Symptom, component, error or CVE"></label>
+    <label>Documentation<select id="kind"><option value="">Known and fixed</option><option value="known">Known issues</option><option value="fixed">Documented fixes</option></select></label>
+    <label>Product<select id="product"><option value="">Both products</option><option value="os">IGEL OS</option><option value="ums">IGEL UMS</option></select></label>
+    <label>Release<select id="release"><option value="">All releases</option></select></label>
+  </div>
+  <p>“Known” and “fixed” describe what IGEL documented in the linked release, not the current status. An issue disappearing from later notes is not evidence of a fix.</p>
+  <p id="count" role="status">Loading issue index…</p>
+  <div id="results" class="eps"></div>
+  <button id="more" class="chip" hidden>Show more results</button>
+  <noscript>Enable JavaScript to search or open the <a href="api/issues.json">issue index</a>.</noscript>
+</main>
+<footer>Unofficial community index. Confirm details in the linked IGEL notes.<br><a class="ver" href="https://github.com/erikgraa/igel-releases/blob/main/CHANGELOG.md">IGEL Knowledge v0.6.0</a></footer>
+<script src="data.js"></script>
+<script src="issues.js"></script>
+</body>
+</html>

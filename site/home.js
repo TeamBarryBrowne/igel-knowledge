@@ -82,7 +82,7 @@ function select(f, slide){
   $('dots').innerHTML = Array.from({length:N}, (_,i) => `<button class="dot" data-i="${i}" aria-label="${i?'Slide '+(i+1):'Headlines'}"></button>`).join('');
   $('tidbits').innerHTML = f.tidbits.map(([e,h]) => `<div class="tidbit"><span class="em">${e}</span>${h}</div>`).join('');
   $('stack').innerHTML = f.stack.map(s => `<span>${esc(s)}</span>`).join('');
-  $('source').innerHTML = `<a href="${f.source}" target="_blank" rel="noopener">${esc(f.sourceLabel)} ↗</a>`;
+  $('source').innerHTML = `<a href="${f.source}" target="_blank" rel="noopener">${esc(f.sourceLabel)} ↗</a><br><a href="issues.html?release=${encodeURIComponent(f.id)}">Known issues and fixes for this release</a>`;
   renderGroups(); go(slide || 0);
 }
 function go(i){

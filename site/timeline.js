@@ -47,13 +47,14 @@ const supp = () => $('supp').checked;
 const spill = r => supp() ? `<span class="pill ${r.support.status}" title="${esc(lineById[r.product+'-'+r.support.line].note)}">${STATUS[r.support.status]}</span>` : '';
 const badges = r => `${r.latest?'<span class="badge latest">LATEST</span>':''}${r.latestLts?'<span class="badge latest">LATEST LTS</span>':''}${spill(r)}`;
 const link = r => r.featured ? `index.html#${r.id}` : r.url;
+const issueLink = r => `<a href="issues.html?release=${encodeURIComponent(r.id)}" aria-label="Issues for ${esc(r.name)}">issues</a>`;
 
 function prs(r){
   const k = (kids[ownKey(r)] || []).slice().sort((a,b) => a.date.localeCompare(b.date));
   if (!k.length) return '';
   const open = $('hotfix').checked || k.some(x => x.latest || x.latestLts);
   return `<details class="prs grp"${open?' open':''}><summary>+${k.length} hotfix build${k.length>1?'s':''}</summary>${k.map(x =>
-    `<div class="sub" id="${x.id}"><span class="d">${x.date}</span><span>${esc(x.label)} ${badges(x)}</span><a href="${x.url}" target="_blank" rel="noopener">notes ↗</a></div>`).join('')}</details>`;
+    `<div class="sub" id="${x.id}"><span class="d">${x.date}</span><span>${esc(x.label)} ${badges(x)}</span><span>${issueLink(x)} · <a href="${x.url}" target="_blank" rel="noopener">notes ↗</a></span></div>`).join('')}</details>`;
 }
 
 function render(){
@@ -91,7 +92,7 @@ function render(){
         return `<div class="list ${p}"><h3>${LABEL[p]}</h3>${rows.length ? rows.map(r =>
           `<div class="item ${r.kind}" id="${r.id}"><span class="d">${r.date}</span><span><span class="v">${esc(r.label)}</span>${
             r.kind==='major'?'<span class="badge major">FEATURE</span>':''}${r.lts?'<span class="badge lts">LTS</span>':''}${badges(r)}${r.featured?'<span class="badge feat">SLIDESHOW</span>':''}</span>${
-            `<a href="${link(r)}"${r.featured?'':' target="_blank" rel="noopener"'}>${r.featured?'highlights →':'notes ↗'}</a>`}${prs(r)}</div>`).join('')
+            `<span>${issueLink(r)} · <a href="${link(r)}"${r.featured?'':' target="_blank" rel="noopener"'}>${r.featured?'highlights →':'notes ↗'}</a></span>`}${prs(r)}</div>`).join('')
           : '<div class="empty">No releases</div>'}</div>`;
       }).join('')
     }</div></section>`;

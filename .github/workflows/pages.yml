@@ -17,7 +17,8 @@ on:
     branches:
       - main
   schedule:
-    - cron: "17 5 * * *"
+    - cron: "17 5 * * 0,2-6"
+    - cron: "17 5 * * 1"
   workflow_dispatch:
     inputs:
       force:
@@ -58,8 +59,13 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL }}
         run: python3 scripts/build.py
 
+      - name: Refresh and enrich version-specific IGEL issues
+        if: github.event.schedule == '17 5 * * 1' || github.event_name == 'workflow_dispatch'
+        run: python3 scripts/issues.py
+
       - name: Validate output
         run: |
+          python3 -m unittest discover -s scripts -p 'test_issues.py'
           python3 - <<'EOF'
           import json, pathlib, xml.etree.ElementTree as ET
           s = pathlib.Path("site")
@@ -72,7 +78,7 @@ jobs:
           assert (s / "data.js").read_text().startswith("window.IGEL="), "data.js broken"
           version = pathlib.Path("VERSION").read_text().strip()
           for page in s.glob("*.html"):
-              assert f">IGEL Releases v{version}</a>" in page.read_text(), f"{page} lacks the version stamp"
+              assert f">IGEL Knowledge v{version}</a>" in page.read_text(), f"{page} lacks the version stamp"
               if page.name != "404.html":
                   assert 'property="og:image"' in page.read_text(), f"{page} lacks link-preview tags"
           assert (s / "og.png").stat().st_size > 10000, "og.png missing"
@@ -108,7 +114,7 @@ jobs:
         env:
           MATERIAL: ${{ steps.build.outputs.material }}
         run: |
-          if [ "$MATERIAL" = "true" ] || [ -n "$(git status --porcelain -- json)" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; else echo "changed=false" >> "$GITHUB_OUTPUT"; fi
+          if [ "$MATERIAL" = "true" ] || [ -n "$(git status --porcelain -- json site/api/issues.json)" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; else echo "changed=false" >> "$GITHUB_OUTPUT"; fi
           git status --short -- json site
 
       - name: Commit updated data

@@ -180,6 +180,16 @@ html[data-theme=light] .search{background:rgba(30,40,90,.25)}
 .ep .fields{font:12px var(--mono);color:var(--muted);margin:0 0 10px}
 .ep .code{border-radius:0 10px 10px 10px}
 .ep .code pre{max-height:none}
+.kb{max-width:1180px;margin:auto}
+.kb-controls{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.kb-controls label{display:grid;gap:4px;font-size:13px;color:var(--muted);flex:1 1 140px}
+.kb-controls label:first-child{flex:2 1 260px}
+.kb-controls input,.kb-controls select{width:100%;font:inherit;font-size:15px;color:var(--text);background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:8px}
+.kb .known{color:var(--warn);background:var(--bg2)}
+.kb .ep{overflow-wrap:anywhere}
+.kb .ep h2{font-size:17px;margin:6px 0}
+.kb details{margin-top:6px}.kb summary{cursor:pointer;color:var(--muted)}
+.kb #more{margin-top:15px}
 .toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
 .toc a{font:12px var(--mono);text-decoration:none;border:1px solid var(--line);background:var(--bg2);color:var(--muted);padding:4px 10px;border-radius:8px}
 .toc a:hover{color:var(--text);border-color:var(--accent)}

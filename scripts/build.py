@@ -13,11 +13,11 @@ from email.utils import format_datetime
 from pathlib import Path
 
 from deck import validate as validate_deck
+from release_ids import os_release
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 DEFAULT_BASE = "https://igel.graa.dev/"
-OS_SOURCE = "https://app.igel.com/"
 UMS_NOTES = "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-{}"
 REPO = "https://github.com/erikgraa/igel-releases"
 
@@ -36,20 +36,6 @@ featured = load("featured.json")
 for f in featured:
     if problems := validate_deck(f):
         sys.exit(f"json/featured.json: {f.get('id')}: " + "; ".join(problems))
-
-
-def os_release(row):
-    pub = row["pub"]
-    pub = re.sub(r" BUILD \d+", "", pub)
-    pub = re.sub(r"^12\.00\.", "12.0.", pub)
-    pub = re.sub(r"^12\.0(\d)\.", r"12.\1.", pub)
-    lts = " LTS" in pub
-    base = re.match(r"(12\.\d+\.\d+)", pub).group(1)
-    pr = re.search(r"PR (\d+)", pub)
-    kind = "hotfix" if pr else ("major" if re.search(r"\.(0|900|100)$", base) else "patch")
-    rid = f"os-{base}" + (f"-pr{pr.group(1)}" if pr else "")
-    return {"id": rid, "product": "os", "name": f"IGEL OS {pub}", "version": base,
-            "label": pub, "date": row["d"], "kind": kind, "lts": lts, "url": OS_SOURCE}
 
 
 def ums_release(row):
@@ -294,8 +280,8 @@ write("data.js", "window.IGEL=" + json.dumps(
     {**meta, "releases": releases, "featured": featured,
      "latest": {k: v["id"] if v else None for k, v in LATEST.items()}, "support": SUPPORT}, ensure_ascii=False) + ";\n")
 
-# Stamp "IGEL Releases vX.Y.Z" (one link to the changelog) into every page footer so it also shows without JavaScript
-stamp = f'<a class="ver" href="{REPO}/blob/main/CHANGELOG.md">IGEL Releases v{VERSION}</a>'
+# Stamp the version into every page footer so it also shows without JavaScript
+stamp = f'<a class="ver" href="{REPO}/blob/main/CHANGELOG.md">IGEL Knowledge v{VERSION}</a>'
 for p in SITE.glob("*.html"):
     text = p.read_text(encoding="utf-8")
     new = re.sub(r'(IGEL Releases )?<a class="ver"[^>]*>[^<]*</a>', stamp, text)
@@ -310,7 +296,7 @@ def social(page, text):
     m = re.search(r'<meta name="description" content="([^"]*)"', text)
     desc = m.group(1) if m else "What's new in IGEL OS 12 and IGEL UMS 12: feature slideshows, timeline, support status and a JSON API."
     url = BASE if page == "index.html" else BASE + page
-    tags = [("property", "og:type", "website"), ("property", "og:site_name", "IGEL Releases"),
+    tags = [("property", "og:type", "website"), ("property", "og:site_name", "IGEL Knowledge"),
             ("property", "og:title", title), ("property", "og:description", desc), ("property", "og:url", url),
             ("property", "og:image", BASE + "og.png"), ("property", "og:image:width", "1200"),
             ("property", "og:image:height", "630"), ("property", "og:image:alt", "IGEL Releases: what's new in IGEL OS 12 &amp; UMS 12"),

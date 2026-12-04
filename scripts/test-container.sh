@@ -16,6 +16,8 @@ check_type / text/html
 check_type /timeline.html text/html
 check_type /api.html text/html
 check_type /support.html text/html
+check_type /issues.html text/html
+check_type /api/issues.json application/json
 check_type /healthz text/plain
 check_type /api/releases.json application/json
 check_type /api/latest.json application/json

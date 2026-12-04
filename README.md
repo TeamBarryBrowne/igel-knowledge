@@ -1,16 +1,18 @@
-# 🦔 IGEL Releases
+# 🦔 IGEL Knowledge
 
-What's new in **IGEL OS 12** and **IGEL UMS 12**: feature slideshows, a release timeline, feeds and a JSON API.
+Search **IGEL OS 12** and **IGEL UMS 12** known issues and documented fixes alongside the release timeline, feature slideshows, feeds and JSON API.
 
 🌐 **https://igel.graa.dev**
 
 ## ✨ Features
 
+- **[Issue search](https://igel.graa.dev/issues.html)**: paste a symptom, component, or CVE and narrow the results by product, release, or known/fixed. Each entry links to the official changelog or KB article for the selected release. Identical observations are grouped; absence from a later release is never treated as a fix.
+
 - 🏷️ **Latest**: cards for the newest IGEL OS, IGEL OS LTS and UMS release. These releases are also marked LATEST on the timeline and in search.
 - 🎞️ **Highlights**: a slideshow per feature release that covers what changed, why it matters, and how to enable it (UMS profile paths, IMI REST API, PowerShell, IGEL OS shell). Each slide links to its source.
 - 🗓️ **Timeline**: every OS and UMS 12 release, one year at a time (year tabs, or all years), with hotfix (PR) builds folded under their release, stats and a support-status toggle.
 - 🛟 **Support**: end-of-support status for each generation and release line, with alerts on the home page when a generation is nearing or past its end of maintenance.
-- 🔎 **Search**: press <kbd>/</kbd> or <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd>, then <kbd>↑</kbd>/<kbd>↓</kbd> and <kbd>Enter</kbd>. <kbd>Esc</kbd> closes it. It searches releases, slides and registry keys.
+- 🔎 **Search**: from the release pages press <kbd>/</kbd> or <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd>, then <kbd>↑</kbd>/<kbd>↓</kbd> and <kbd>Enter</kbd>. <kbd>Esc</kbd> closes it. It searches issues, releases, slides and registry keys.
 - 🔌 **API**: static JSON plus RSS and JSON Feed. See [the API page](https://igel.graa.dev/api.html) for curl and PowerShell examples.
 - 🌗 Dark and light themes.
 - 🖼️ **Link previews**: Open Graph / Twitter card tags and a preview image (`site/og.png`, rendered from `scripts/og-card.html`).
@@ -22,6 +24,7 @@ What's new in **IGEL OS 12** and **IGEL UMS 12**: feature slideshows, a release 
 | Endpoint | Contents |
 | --- | --- |
 | `/api/releases.json` | All releases (OS + UMS) |
+| `/api/issues.json` | Known issues and documented fixes, release references, source URLs and search enrichment |
 | `/api/os.json`, `/api/ums.json` | Per product |
 | `/api/latest.json` | 🏷️ Latest IGEL OS, IGEL OS LTS and UMS (`os`, `osLts`, `ums`) |
 | `/api/featured.json` | Curated slides |
@@ -65,6 +68,7 @@ Requires Python 3.10+ and no packages.
 ```sh
 python scripts/update_data.py     # fetch new OS/UMS release dates into json/
 python scripts/build.py           # generate site/data.js, feeds and api/
+python scripts/issues.py          # refresh issue index from official version-specific notes
 python -m http.server -d site     # http://localhost:8000
 ```
 
@@ -75,6 +79,8 @@ The base URL used for feed links defaults to `https://igel.graa.dev/`. Override 
 `.github/workflows/pages.yml` runs daily and on demand. It refreshes `json/os-dates.json` and `json/ums-dates.json`, rebuilds, commits only when something changed, deploys Pages and publishes `:latest`.
 
 New releases appear on the timeline and in the feeds automatically.
+
+**Weekly knowledge refresh.** On Monday at 05:17 UTC (and on manual dispatch), the same pipeline revisits published OS changelogs and version-specific UMS known/resolved articles after release discovery. For Readme-only releases it checks the version and excludes cumulative history. The index keeps distinct known and fixed observations. Every entry gets deterministic search enrichment: release/component context, terminology aliases where applicable, and documented identifiers. Unchanged entries reuse their enrichment; a failed fetch does not publish a partial replacement. The checked-in snapshot is searchable offline when served locally; official source links require internet access.
 
 Every run also re-reads IGEL's lifecycle page, recomputes latest and support statuses, and redeploys even when no data changed, because statuses depend on today's date. If the lifecycle page changes or can't be parsed, the workflow opens or updates an **"IGEL lifecycle page changed"** issue (label `lifecycle`).
 

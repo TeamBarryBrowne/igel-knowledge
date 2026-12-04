@@ -8,6 +8,11 @@ $('gen').textContent = window.IGEL.generated;
 $('base').textContent = B;
 
 const EPS = [
+  {path: 'api/issues.json', title: 'Known issues and documented fixes', mime: 'application/json',
+   desc: 'Source-backed issue entries grouped across releases. Look up sources[releaseId][kind] for the official notes. Omission from later notes is not evidence of resolution.',
+   fields: '{ enrichmentVersion, sources, issues: [ { id, product, kind, area, text, releases, enrichment: { headline, terms, identifiers, hasWorkaround } } ] }',
+   curl: `curl -s ${B}api/issues.json | jq '.issues[] | select(.kind=="fixed")'`,
+   ps: `(Invoke-RestMethod ${B}api/issues.json).issues | Where-Object kind -eq 'known'`},
   {path: 'api/releases.json', title: 'All releases', mime: 'application/json',
    desc: 'Every IGEL OS 12 and UMS 12 release, newest first, with metadata.',
    fields: '{ generated, version, base, count, releases: [ { id, product, name, version, label, date, kind, lts, latest, latestLts, support: { line, status, eos? }, url, featured?, highlights? } ] }',
