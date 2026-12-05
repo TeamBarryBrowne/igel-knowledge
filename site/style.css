@@ -321,7 +321,7 @@ header .tagline{font-size:14px;border-left:2px solid var(--accent);padding-left:
 .issue-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:17px;margin:6px 0}
 .issue-cta{color:var(--accent2);font-size:13px}
 :is(#issueDetail,#featureDetail){width:min(680px,calc(100% - 32px));max-height:85vh;overflow:auto;border:1px solid var(--line);border-radius:20px;background:var(--bg2);color:var(--text);padding:clamp(16px,4vw,28px);box-shadow:0 24px 80px #0006}
-:is(#issueDetail,#featureDetail)::backdrop{background:rgba(9,24,55,.65);backdrop-filter:blur(7px)}
+:is(#issueDetail,#featureDetail,#noticeDialog)::backdrop{background:rgba(9,24,55,.65);backdrop-filter:blur(7px)}
 .detail-top{display:flex;align-items:center;justify-content:space-between}
 #issueDetail h2{font-size:clamp(19px,3vw,25px);margin:10px 0 16px}
 #detailBoxes{display:grid;gap:10px;overflow-wrap:anywhere}
@@ -374,7 +374,7 @@ html[data-theme=light] .pill.ended{color:#b91c1c}
 .deck-head .date .pill{margin-left:6px}
 .rel .n .pill{margin-left:4px;font-size:10px;padding:1px 6px}
 .search-res .pill{font-size:9.5px;padding:1px 6px;margin-left:6px}
-.upgrade-intro{max-width:65ch;margin:1.5rem 0}
+.upgrade-intro{margin:1.5rem 0}
 .build-comparison{margin-block:1.25rem;border-inline-start:4px solid var(--ums)}
 .upgrade-library{margin-top:1.75rem;background:var(--bg2);border-inline-start:4px solid var(--accent)}
 .upgrade-library h3{margin:0 0 1rem;font-size:1.25rem}
@@ -425,7 +425,7 @@ html[data-theme=light] .build-comparison{--critical-ink:#aa163a}
 .build-comparison .urgency-pill{justify-self:start;font-size:1rem;padding:.22rem .75rem;margin-bottom:.3rem}
 .build-comparison .urgency-critical{color:var(--critical-ink);background:color-mix(in srgb,var(--critical-ink) 14%,var(--bg2))}
 :is(#compareDialog,#noticeDialog){width:min(44rem,94vw);max-height:85vh;overflow:auto;padding:1.2rem;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:16px}
-:is(#compareDialog,#noticeDialog)::backdrop{background:rgba(10,15,28,.7)}
+#compareDialog::backdrop{background:rgba(10,15,28,.7)}
 #compareRating{font-size:1.15rem;font-weight:750}
 .compare-note{border-top:1px solid var(--line);padding-top:.75rem;margin:.85rem 0 0}
 #compareResult:not(:empty){margin-top:1rem;padding:1rem;border-radius:12px;background:var(--bg2);overflow-wrap:anywhere}
