@@ -158,14 +158,14 @@ async function loadEnvironments(){
               if (!versions.has(distro)) versions.set(distro, []);
               versions.get(distro).push(esc(v) + (differs(k) ? unique : '') + (recommended ? ' <span class="env-recommend">★ Recommended</span>' : ''));
             }
-            return `<li><details><summary><strong>${esc(family)}</strong> · ${[...versions].map(([d,vs]) =>
+            return `<li><details open><summary><strong>${esc(family)}</strong> · ${[...versions].map(([d,vs]) =>
               `${d ? esc(d)+' ' : ''}${vs.join(', ')}`).join('; ')}</summary><ul>${listed.map(x =>
               `<li>${esc(col.get(x.k))}</li>`).join('')}</ul></details></li>`;
           }).join('');
           return `<div>${compare ? `<h4>UMS ${esc(release(ids[i]).version)}</h4>` : ''}${boxes ? `<ul class="env-boxes">${boxes}</ul>` :
             `<p class="env-absent">${!rows[ids[i]] ? 'Not yet indexed' : only && col.size ? 'No listings unique to this build.' : 'No listings for this category.'}</p>`}</div>`;
         }).join('')}</div>`;
-        return `<details class="env-card"${key==='server' || only ? ' open' : ''}><summary><strong>${label}</strong>${compare ? ` · ${changes} difference${changes===1?'':'s'}` : ''}</summary>${content}</details>`;
+        return `<details class="env-card" open><summary><strong>${label}</strong>${compare ? ` · ${changes} difference${changes===1?'':'s'}` : ''}</summary>${content}</details>`;
       }).join('');
       host.innerHTML = `<p role="status">${compare ? `${differences} listing difference${differences===1?'':'s'} between these builds` : 'Showing one build'}</p>
         <div class="env-categories">${body}</div><p>${ids.map(id => `<a href="${esc(rows[id]?.url || release(id).url)}" target="_blank" rel="noopener">UMS ${esc(release(id).version)} notes ↗</a>`).join(' · ')}</p>`;
