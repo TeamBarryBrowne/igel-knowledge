@@ -4,7 +4,7 @@
   const {releases, featured, support} = window.IGEL;
   const STATUS = {current: 'Current', lts: 'LTS', maintained: 'Maintained', superseded: 'Superseded', supported: 'Supported', ending: 'Ending', ended: 'Ended'};
   const fmt = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'});
-  const NAME = {os: 'IGEL OS', ums: 'IGEL UMS', icg: 'IGEL Cloud Gateway'};
+  const NAME = {os: 'IGEL OS', ums: 'IGEL UMS', icg: 'IGEL Cloud Gateway', imh: 'IGEL Managed Hypervisor', imc: 'IGEL Managed Containers', dualboot: 'IGEL OS Dual Boot'};
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const NOT_KEYS = /\.(com|net|org|dev|io|json|xml|html|txt|sh|exe|msi|ps1|zip|tar|gz|deb|conf|cfg|log|pem|crt)$/i;
   // Dotted registry keys such as userinterface.sound.default_output.rules%.priority

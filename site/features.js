@@ -3,8 +3,8 @@
   const byId = new Map([...releases,...cloudReleases].map(r=>[r.id,r]));
   const newestGateway = cloudReleases.filter(r=>r.date).sort((a,b)=>b.date.localeCompare(a.date))[0];
   const tracks = new Map([[latest.os,'Stable'],[latest.osLts,'LTS'],[latest.ums,'UMS'],[newestGateway?.id,'Cloud Gateway']].filter(([id])=>byId.has(id)));
-  const names = {all: 'All products', os: 'IGEL OS', ums: 'UMS', icg: 'IGEL Cloud Gateway'};
-  const productIcons = {all:'🌐', os:'🖥️', ums:'🗂️', icg:'☁️'};
+  const names = {all: 'All products', os: 'IGEL OS', ums: 'UMS', icg: 'IGEL Cloud Gateway', imh: 'IGEL Managed Hypervisor', imc: 'IGEL Managed Containers', dualboot: 'IGEL OS Dual Boot'};
+  const productIcons = {all:'🌐', os:'🖥️', ums:'🗂️', icg:'☁️', imh:'🧰', imc:'📦', dualboot:'🔁'};
   const themes = [
     ['platform','Platform & compatibility','🧱',/supported environment|platform|installer|postgresql/i],
     ['resilience','Recovery & continuity','🛟',/emergency mode|bc&dr|disaster recovery/i],
@@ -22,7 +22,7 @@
     return span;
   }
   const params = new URLSearchParams(location.search);
-  const product = ['os','ums','icg'].includes(params.get('product')) ? params.get('product') : 'all';
+  const product = ['os','ums','icg','imh','imc','dualboot'].includes(params.get('product')) ? params.get('product') : 'all';
   const deckIds = new Set(featured.map(f=>f.id));
   const withoutDeck = [...byId.values()].filter(r=>!deckIds.has(r.id) && (tracks.has(r.id) || r.documentedFixCount)).map(r=>({...r,slides:[]}));
   const decks = [...featured,...withoutDeck].filter(f => product === 'all' || f.product === product)
@@ -38,7 +38,7 @@
   const name = f => byId.get(f.id).name;
   document.getElementById('rundown').textContent = ids.length === 1 ? `${name(selectedDecks[0])} feature rundown` :
     ids.length > 1 ? 'Selected releases' :
-    product === 'all' ? 'All features' : `${names[product]} 12 feature rundown`;
+    product === 'all' ? 'All features' : `${names[product]}${['os','ums'].includes(product) ? ' 12' : ''} feature rundown`;
   function filterLink(parent, symbol, text, p, releaseIds, topic, selected) {
     const query = new URLSearchParams();
     if (p !== 'all') query.set('product', p);
@@ -58,7 +58,7 @@
     if (p !== 'all') a.classList.add(`product-${p}`);
   }
   const older = [];
-  for (const p of ['os','ums','icg']) {
+  for (const p of ['os','ums','icg','imh','imc','dualboot']) {
     const available = decks.filter(f => f.product === p);
     if (!available.length) continue;
     const group = document.createElement('fieldset'), legend = document.createElement('legend'), row = document.createElement('div');

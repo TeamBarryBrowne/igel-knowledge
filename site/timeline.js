@@ -48,8 +48,9 @@ const spill = r => supp() ? `<span class="pill ${r.support.status}" title="${esc
 const badges = r => `${r.latest?'<span class="badge latest">LATEST</span>':''}${r.latestLts?'<span class="badge latest">LATEST LTS</span>':''}${spill(r)}`;
 const link = r => r.featured ? `index.html#${r.id}/1` : r.url;
 const cveSearch = r => `issues.html?release=${encodeURIComponent(r.id)}&amp;kind=fixed&amp;security=1&amp;query=CVE-`;
+const advisoriesFor = r => `advisories.html?version=${encodeURIComponent(r.id)}`;
 const issueLink = r => `${window.IGELFixBadge(r)?.outerHTML || ''} <a href="issues.html?release=${encodeURIComponent(r.id)}" aria-label="Issues for ${esc(r.name)}">issues</a> · ${
-  r.security.cves.length ? `<a href="${cveSearch(r)}" aria-label="Documented CVE fixes for ${esc(r.name)}">🛡️ ${r.security.cves.length} CVEs</a>` : '<small>No CVE IDs indexed</small>'}`;
+  r.security.cves.length ? `<a href="${cveSearch(r)}" aria-label="Documented CVE fixes for ${esc(r.name)}">🛡️ ${r.security.cves.length} CVEs</a>` : '<small>No CVE IDs indexed</small>'} · <a href="${advisoriesFor(r)}" aria-label="Security notices naming ${esc(r.name)}">notices</a>`;
 
 function renderCveChart(){
   const bands = [0,1,10,50,100];

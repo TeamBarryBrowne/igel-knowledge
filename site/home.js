@@ -3,7 +3,9 @@ const {releases, cloudReleases, latest, support} = window.IGEL;
 const featured = [...window.IGEL.featured].sort((a,b) => b.date.localeCompare(a.date));
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const NAME = {os:'IGEL OS', ums:'UMS', icg:'IGEL Cloud Gateway'};
+const NAME = {os:'IGEL OS', ums:'UMS', icg:'IGEL Cloud Gateway', imh:'IGEL Managed Hypervisor', imc:'IGEL Managed Containers', dualboot:'IGEL OS Dual Boot'};
+// These products have no "latest build" countdown, timeline or upgrade-precautions tooling (yet).
+const NO_TIMELINE = new Set(['icg','imh','imc','dualboot']);
 const areaIcon = area => /security|boot|certific|smartcard|login|sso/i.test(area) ? '🔐'
   : /wifi|bluetooth|network|proxy/i.test(area) ? '📶' : /cloud|icg/i.test(area) ? '☁️'
   : /audio/i.test(area) ? '🔊' : /power/i.test(area) ? '🔋' : /install|app management/i.test(area) ? '📦'
@@ -20,7 +22,7 @@ const stackIcon = item => stackIcons.find(([pattern]) => pattern.test(item))?.[1
 const params = new URLSearchParams(location.search);
 const isFeatured = params.get('view')==='featured';
 const product = params.get('product');
-let filter = Object.hasOwn(NAME,product) && (isFeatured || product!=='icg') ? product : 'all', cur = featured[0], idx = 0;
+let filter = Object.hasOwn(NAME,product) && (isFeatured || !NO_TIMELINE.has(product)) ? product : 'all', cur = featured[0], idx = 0;
 const STATUS = {current:'Current', lts:'LTS', maintained:'Maintained', superseded:'Superseded', supported:'Supported', ending:'Ending', ended:'Ended'};
 const pill = s => `<span class="pill ${s}" title="Support status (derived, see Support page)">${STATUS[s]}</span>`;
 const lineOf = r => support.lines.find(L => L.product===r.product && L.line===r.version.split('.').slice(0,2).map(Number).join('.'));
@@ -62,7 +64,7 @@ function syncFilters(){
   $('filters').querySelectorAll('.chip').forEach(b=>b.classList.toggle('active',b.dataset.f===filter));
   for (const a of document.querySelectorAll('.subpages a')) {
     const url = new URL(a.href);
-    if (filter==='all' || (filter==='icg' && !url.searchParams.has('view'))) url.searchParams.delete('product');
+    if (filter==='all' || (NO_TIMELINE.has(filter) && !url.searchParams.has('view'))) url.searchParams.delete('product');
     else url.searchParams.set('product',filter);
     a.href=url.href;
   }
@@ -102,7 +104,7 @@ function renderGroups(){
     const list = visible.filter(f => f.product===p);
     if (!list.length) return '';
     const total = releases.filter(r => r.product===p && r.kind!=='hotfix').length;
-    return `<div class="grp ${p}"><h3>${NAME[p]} <small>${available.filter(f => f.product===p).length} featured · ${p==='icg' ? `${cloudReleases.length} catalogued releases` : `${total} releases · <a href="timeline.html#${p}">timeline →</a>`}</small></h3><p><a href="features.html?product=${p}">Read the ${NAME[p]} feature rundown →</a></p><div class="row">${
+    return `<div class="grp ${p}"><h3>${NAME[p]} <small>${available.filter(f => f.product===p).length} featured · ${NO_TIMELINE.has(p) ? `${cloudReleases.filter(r=>r.product===p).length} catalogued releases` : `${total} releases · <a href="timeline.html#${p}">timeline →</a>`}</small></h3><p><a href="features.html?product=${p}">Read the ${NAME[p]} feature rundown →</a></p><div class="row">${
       list.map(f => `<button class="rel${f.id===cur.id?' active':''}" data-id="${f.id}"><b>${esc(byId[f.id].name || `${NAME[p]} ${f.version}`)}</b><small>${fmt(f.date)}</small><div class="n">${f.slides.length} headlines ${lineOf(f) ? pill(lineOf(f).status) : ''}</div></button>`).join('')
     }</div></div>`;
   }).join('');
@@ -144,8 +146,8 @@ function select(f, slide){
   lesser.querySelector('div').innerHTML = list;
   lesser.hidden = !list;
   renderSecurity();
-  $('source').innerHTML = `<a href="${esc(byId[f.id].url)}" target="_blank" rel="noopener">${esc(f.sourceLabel)} ↗</a><br><a href="issues.html?release=${encodeURIComponent(f.id)}">Known issues and fixes for this release</a><br><a href="trivia.html#${esc(f.id)}">Trivia for this release</a>`;
-  if (f.upgradeNotes && f.product!=='icg') $('source').insertAdjacentHTML('beforeend', `<br><a href="upgrades.html#${esc(f.id)}">Upgrade precautions for this release</a>`);
+  $('source').innerHTML = `<a href="${esc(byId[f.id].url)}" target="_blank" rel="noopener">${esc(f.sourceLabel)} ↗</a><br><a href="issues.html?release=${encodeURIComponent(f.id)}">Known issues and fixes for this release</a><br><a href="advisories.html?version=${encodeURIComponent(f.id)}">Security notices naming this release</a><br><a href="trivia.html#${esc(f.id)}">Trivia for this release</a>`;
+  if (f.upgradeNotes && !NO_TIMELINE.has(f.product)) $('source').insertAdjacentHTML('beforeend', `<br><a href="upgrades.html#${esc(f.id)}">Upgrade precautions for this release</a>`);
   renderGroups(); go(slide || 0);
 }
 function go(i){

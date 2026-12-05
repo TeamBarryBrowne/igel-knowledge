@@ -303,9 +303,17 @@ a.build-badge:is(:hover,:focus-visible){outline:2px solid currentColor;outline-o
 .product-os{--product-ink:#9aefae;--product-fill:#153728}
 .product-ums{--product-ink:#8ddfff;--product-fill:#173546}
 .product-icg{--product-ink:#e4beff;--product-fill:#352344}
+.product-imh{--product-ink:#ffc38d;--product-fill:#3a2714}
+.product-imc{--product-ink:#ffe08d;--product-fill:#3a3014}
+.product-dualboot{--product-ink:#a8f0d1;--product-fill:#143a2d}
+.product-bcdr{--product-ink:#ff9ea6;--product-fill:#3a161c}
 html[data-theme=light] .product-os{--product-ink:#146336;--product-fill:#e2f7e9}
 html[data-theme=light] .product-ums{--product-ink:#075e80;--product-fill:#def4ff}
 html[data-theme=light] .product-icg{--product-ink:#713596;--product-fill:#f6eaff}
+html[data-theme=light] .product-imh{--product-ink:#8a4c0e;--product-fill:#fff1e2}
+html[data-theme=light] .product-imc{--product-ink:#8a6f0e;--product-fill:#fff8e2}
+html[data-theme=light] .product-dualboot{--product-ink:#0e6b45;--product-fill:#e2fff3}
+html[data-theme=light] .product-bcdr{--product-ink:#9c1d29;--product-fill:#ffe9eb}
 .build-badge{color:var(--product-ink);background:var(--product-fill);border-color:var(--product-ink)}
 header:has(.header-tools){display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px 16px}
 .header-tools{display:flex;align-items:center;gap:8px;white-space:nowrap}

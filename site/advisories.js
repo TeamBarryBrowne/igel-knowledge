@@ -1,11 +1,12 @@
 (async () => {
   const $ = id => document.getElementById(id);
-  const builds = new Map(window.IGEL.releases.map(r => [r.id,r]));
+  const builds = new Map([...window.IGEL.releases, ...(window.IGEL.cloudReleases || [])].map(r => [r.id,r]));
   const params = new URLSearchParams(location.search);
   const track = $('noticeTrack'), query = $('noticeQuery'), list = $('noticeList'), more = $('moreNotices');
-  const labels = {os:'Stable OS',lts:'OS LTS',ums:'UMS'};
+  const labels = {os:'Stable OS',lts:'OS LTS',ums:'UMS',icg:'ICG',imh:'Managed Hypervisor',imc:'Managed Containers',dualboot:'Dual Boot'};
+  const PRODUCTS = ['os','ums','icg','imh','imc','dualboot','bcdr'];
   let selected = Object.hasOwn(labels,params.get('track')) ? params.get('track') : '';
-  let product = selected ? (selected==='ums'?'ums':'os') : (['os','ums'].includes(params.get('product')) ? params.get('product') : '');
+  let product = selected ? (selected==='ums'?'ums':'os') : (PRODUCTS.includes(params.get('product')) ? params.get('product') : '');
   let version = params.get('version') || '', expanded = false;
   query.value = params.get('q') || '';
   const sort=$('noticeSort');
@@ -39,12 +40,14 @@
     line.append(el('strong',entry.status==='noFix'?'No fix available':'Not applicable'),' · ',entry.statement);
     return line;
   }
+  const PRODUCT_ICON = {os:'🖥️',ums:'🗄️',icg:'☁️',imh:'🧰',imc:'📦',dualboot:'🔁',bcdr:'🛟'};
+  const PRODUCT_NAME = {os:'IGEL OS',ums:'UMS',icg:'ICG',imh:'Managed Hypervisor',imc:'Managed Containers',dualboot:'Dual Boot',bcdr:'BC&DR'};
   function productBadges(row) {
     const scope=el('span','','notice-meta');
     for (const key of row.products || row.tracks) {
       const badge=el('span','',`build-badge product-${key}`);
-      const icon=el('span',key==='os'?'🖥️':'🗄️'); icon.setAttribute('aria-hidden','true');
-      badge.append(icon,key==='os'?'IGEL OS':'UMS'); scope.append(badge);
+      const icon=el('span',PRODUCT_ICON[key] || '🏷️'); icon.setAttribute('aria-hidden','true');
+      badge.append(icon,PRODUCT_NAME[key] || key); scope.append(badge);
     }
     if (!scope.childElementCount) scope.textContent='Product not specified';
     return scope;
@@ -89,16 +92,19 @@
             targets.append(li); groups.set(status,li);
           }
           const li=groups.get(status);
+          const onTimeline = key==='os' || key==='ums';
           if (builds.has(t.build)) {
-            const a=el('a',t.label,'build-badge product-'+(key==='ums'?'ums':'os')); a.href=`timeline.html#${encodeURIComponent(t.build)}`; li.append(a);
+            const a=el('a',t.label,'build-badge product-'+key);
+            a.href = onTimeline ? `timeline.html#${encodeURIComponent(t.build)}` : `issues.html?release=${encodeURIComponent(t.build)}`;
+            li.append(a);
           } else if (t.announced) {
-            li.append(el('em',t.label,`build-badge announced-build product-${key==='ums'?'ums':'os'}`));
+            li.append(el('em',t.label,`build-badge announced-build product-${key}`));
           } else li.append(el('span',t.label));
         }
       } else targets.append(el('li',`${labels[key]}: ${key==='lts'?'LTS base-system fix not specified':'Base build not specified'}`));
     }
     if (row.components.length) targets.append(el('li',`App update: ${row.components.join(', ')}. See IGEL’s instructions for the app version.`));
-    if (!targets.children.length) targets.append(el('li','No OS 12 or UMS 12 target indexed.'));
+    if (!targets.children.length) targets.append(el('li','No fix version indexed for OS 12, UMS 12 or ICG 12.'));
     article.append(targets);
     if (row.fixStatements?.length) {
       article.append(el('h4','Exceptions and fix availability'));
@@ -137,7 +143,7 @@
       }
       button('Any version','',product);
       ordered.forEach(([id,t],i)=>{
-        const family=t.track==='ums'?'ums':'os';
+        const family=t.track==='lts'?'os':t.track;
         if (expanded || i<5 || id===version) button(product?t.label:`${family.toUpperCase()} ${t.label}`,id,family);
       });
       if (ordered.length>5) {

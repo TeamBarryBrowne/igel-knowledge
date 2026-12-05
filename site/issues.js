@@ -3,7 +3,7 @@
   const byId = new Map(window.IGEL.releases.map(r => [r.id, r]));
   const params = new URLSearchParams(location.search);
   const label = {known: 'Known issue', limitation: 'Known limitation', fixed: 'Documented fix'};
-  const productName = {os: 'IGEL OS', ums: 'IGEL UMS', icg: 'IGEL Cloud Gateway'};
+  const productName = {os: 'IGEL OS', ums: 'IGEL UMS', icg: 'IGEL Cloud Gateway', imh: 'IGEL Managed Hypervisor', imc: 'IGEL Managed Containers', dualboot: 'IGEL OS Dual Boot'};
   const node = (tag, text, cls) => {
     const el = document.createElement(tag);
     if (text) el.textContent = text;
@@ -29,7 +29,7 @@
       $('noReleases').hidden = choices.length !== 0;
       $('release').replaceChildren(...[null, ...choices].map(r => {
         const b = node('button', '', 'chip');
-        const icon = node('span', !r ? '🏷️' : {os: '🖥️', ums: '🗄️', icg: '☁️'}[r.product]);
+        const icon = node('span', !r ? '🏷️' : {os: '🖥️', ums: '🗄️', icg: '☁️', imh: '🧰', imc: '📦', dualboot: '🔁'}[r.product]);
         icon.setAttribute('aria-hidden', 'true');
         b.append(icon, ` ${r ? r.name : 'All releases'}`);
         b.value = r ? r.id : '';
@@ -182,11 +182,16 @@
         all.href = 'issues.html';
         $('count').append(' · ', all);
       }
-      if (single?.product === 'icg') {
-        const notes = node('a', 'Official Gateway release notes');
+      if (single && ['icg','imh','imc','dualboot'].includes(single.product)) {
+        const notes = node('a', `Official ${productName[single.product]} release notes`);
         notes.href = single.url;
         notes.target = '_blank'; notes.rel = 'noopener';
         $('count').append(' · ', notes);
+      }
+      if (single) {
+        const advisories = node('a', 'Security notices naming this release');
+        advisories.href = `advisories.html?version=${encodeURIComponent(single.id)}`;
+        $('count').append(' · ', advisories);
       }
       $('more').hidden = hits.length <= limit;
       $('results').replaceChildren(...hits.slice(0, limit).map(({i,ids,rid}) => {
