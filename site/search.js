@@ -4,7 +4,7 @@
   const {releases, featured, support} = window.IGEL;
   const STATUS = {current: 'Current', lts: 'LTS', maintained: 'Maintained', superseded: 'Superseded', supported: 'Supported', ending: 'Ending', ended: 'Ended'};
   const fmt = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'});
-  const NAME = {os: 'IGEL OS', ums: 'IGEL UMS'};
+  const NAME = {os: 'IGEL OS', ums: 'IGEL UMS', icg: 'IGEL Cloud Gateway'};
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const NOT_KEYS = /\.(com|net|org|dev|io|json|xml|html|txt|sh|exe|msi|ps1|zip|tar|gz|deb|conf|cfg|log|pem|crt)$/i;
   // Dotted registry keys such as userinterface.sound.default_output.rules%.priority
@@ -67,8 +67,8 @@
       const names = new Map([...releases, ...cloudReleases].map(r => [r.id, r.name]));
       for (const i of issues) {
         const title = i.enrichment?.headline || i.text;
-        items.push({type: i.securityFix ? 'security' : i.kind, title, sub: `${names.get(i.releases[0])} · ${i.area || 'Release notes'}`,
-          hay: [i.kind, i.area, i.text, ...(i.enrichment?.terms || []), ...i.releases.map(id => names.get(id))].join(' ').toLowerCase(),
+        items.push({type: i.securityFix ? 'security' : i.limitation ? 'limitation' : i.kind, title, sub: `${names.get(i.releases[0])} · ${i.area || 'Release notes'}`,
+          hay: [i.kind, i.limitation ? 'known limitation' : '', i.area, i.text, ...(i.enrichment?.terms || []), ...i.releases.map(id => names.get(id))].join(' ').toLowerCase(),
           href: `issues.html?entry=${encodeURIComponent(i.id)}`, w: 0});
       }
       if (!box.hidden) render();
@@ -93,7 +93,7 @@
       sub: 'Documented known issues and fixes', href: `issues.html?query=${encodeURIComponent(text.trim())}${security ? '&security=1' : ''}`});
     return matches;
   }
-  const LABEL = {os: 'OS', ums: 'UMS', slide: 'FEATURE', key: 'KEY', support: 'SUPPORT', issues: 'ISSUES', known: 'KNOWN', fixed: 'FIX', security: 'SECURITY'};
+  const LABEL = {os: 'OS', ums: 'UMS', slide: 'FEATURE', key: 'KEY', support: 'SUPPORT', issues: 'ISSUES', known: 'KNOWN', limitation: 'LIMITATION', fixed: 'FIX', security: 'SECURITY'};
   function render() {
     hits = search(q.value); sel = Math.min(sel, Math.max(hits.length - 1, 0));
     res.innerHTML = hits.length ? hits.map((h, i) => `<li role="option" id="qr${i}" aria-selected="${i === sel}" data-i="${i}" class="${i === sel ? 'on' : ''}">
@@ -128,6 +128,7 @@
   res.addEventListener('mousemove', e => { const li = e.target.closest('li[data-i]'); if (li && +li.dataset.i !== sel) move(+li.dataset.i - sel); });
   box.addEventListener('mousedown', e => { if (e.target === box) close(); });
   document.addEventListener('keydown', e => {
+    if (document.querySelector('dialog[open]')) return;
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); box.hidden ? open() : close(); }
     else if (e.key === '/' && !typing && box.hidden) { e.preventDefault(); open(); }

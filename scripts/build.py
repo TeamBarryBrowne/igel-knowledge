@@ -14,6 +14,7 @@ from pathlib import Path
 
 from deck import validate as validate_deck
 from release_ids import os_release
+from security_highlights import fixed_by_release
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -49,9 +50,19 @@ def ums_release(row):
 
 
 releases = [os_release(r) for r in load("os-dates.json")] + [ums_release(r) for r in load("ums-dates.json")]
-by_id = {r["id"]: r for r in releases}
+issue_snapshot = json.loads((SITE / "api" / "issues.json").read_text(encoding="utf-8"))
+cloud_releases = issue_snapshot["cloudReleases"]
+fixed_cves = fixed_by_release(issue_snapshot["issues"])
+for r in releases:
+    r["security"] = {"cves": sorted(fixed_cves.get(r["id"], ()))}
+by_id = {r["id"]: r for r in releases + cloud_releases}
 for f in featured:
     r = by_id[f["id"]]
+    for slide in f["slides"]:
+        for h in slide.get("history", []):
+            later = by_id.get(h["release"])
+            if not later or later["product"] != r["product"] or later["date"] <= r["date"]:
+                sys.exit(f"{f['id']}: expected a later {r['product']} release for {h['release']}")
     r["featured"] = True
     r["highlights"] = [s["title"] for s in f["slides"]]
     if f["product"] == "ums":
@@ -277,14 +288,18 @@ dump("feed.json", {
                "tags": [r["product"], r["kind"]] + (["lts"] if r["lts"] else [])} for r in releases]})
 
 write("data.js", "window.IGEL=" + json.dumps(
-    {**meta, "releases": releases, "featured": featured,
+    {**meta, "releases": releases, "cloudReleases": cloud_releases, "featured": featured,
      "latest": {k: v["id"] if v else None for k, v in LATEST.items()}, "support": SUPPORT}, ensure_ascii=False) + ";\n")
 
 # Stamp the version into every page footer so it also shows without JavaScript
 stamp = f'<a class="ver" href="{REPO}/blob/main/CHANGELOG.md">IGEL Knowledge v{VERSION}</a>'
+repo_link = f'<a class="repo-source" href="{REPO}">Source: {REPO}</a>'
 for p in SITE.glob("*.html"):
     text = p.read_text(encoding="utf-8")
     new = re.sub(r'(IGEL Knowledge )?<a class="ver"[^>]*>[^<]*</a>', stamp, text)
+    new = new.replace(f'<a href="{REPO}">source</a>', repo_link)
+    if repo_link not in new:
+        new = new.replace(stamp, stamp + " · " + repo_link)
     if new != text:
         p.write_text(new, encoding="utf-8", newline="\n")
         material.append(p.name)

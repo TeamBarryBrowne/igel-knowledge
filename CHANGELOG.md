@@ -5,8 +5,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-05
+
+### Changed
+
 - Renamed the repository and site to **IGEL Knowledge**. Existing release and feed URLs on `igel.graa.dev` are unchanged.
-- Added source-linked issue search for OS, UMS and Cloud Gateway, weekly known-issue enrichment, opt-in security fixes, and a release-note detail view.
+
+### Added
+
+- Search known issues, documented fixes and limitations across OS, UMS and Cloud Gateway, with multi-build filters, documented workarounds and weekly enrichment.
+- Browse release-specific security fixes and High/Critical CVE highlights with published CVSS ratings.
+- Compare features across versions, browse release highlights and upgrade precautions, or draw a sourced trivia question.
+- Compare exact UMS supported environments, explore platform compatibility changes and distinguish current, maintained and LTS lines from older releases.
 
 ## [0.6.0] - 2026-12-03
 
@@ -48,5 +58,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `latest.os` is now the newest non-LTS IGEL OS build. The LTS build stays in `osLts`.
 - The footer version is a single link that opens the changelog.
 
-[Unreleased]: https://github.com/erikgraa/igel-knowledge/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/erikgraa/igel-knowledge/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/erikgraa/igel-knowledge/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/erikgraa/igel-knowledge/releases/tag/v0.6.0

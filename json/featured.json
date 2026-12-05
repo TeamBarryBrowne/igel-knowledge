@@ -1,5 +1,93 @@
 [
   {
+    "id": "os-12.8.4",
+    "upgradeNotes": [
+      "Check boot compatibility before downgrading with Secure Boot enabled. If the shim signature in 12.6.1 PR1 or earlier has been revoked, the device may not boot."
+    ],
+    "product": "os",
+    "version": "12.8.4",
+    "date": "2026-09-29",
+    "source": "https://app.igel.com/api/application/base_system/12.8.4/app.json",
+    "sourceLabel": "IGEL OS 12.8.4 LTS release notes",
+    "stack": ["Base System 12.8.4 LTS"],
+    "tidbits": [["🖥️", "This LTS build added device detection for the ClearCube CD7042/44."]],
+    "slides": [
+      {
+        "area": "Display",
+        "title": "Wake daisy-chained DisplayPort monitors",
+        "what": "A new setting can reinitialize a DisplayPort MST chain after resume.",
+        "why": "On affected LG monitors, the display can otherwise stay black after the device wakes.",
+        "enable": [{"label": "Profile (UMS)", "code": "x.drivers.intel.dp_mst_teardown_quirk = True (default: Auto)"}]
+      },
+      {
+        "area": "Smartcard",
+        "title": "Choose what happens when a smartcard is removed",
+        "what": "The smartcard removal setting now offers No action alongside log out and lock device.",
+        "why": "Administrators can keep an existing session open on card removal. Logging out remains the default.",
+        "enable": [{"label": "Info", "code": "Security > Logon > Active Directory/Kerberos > Smartcard removal action"}]
+      }
+    ]
+  },
+  {
+    "id": "os-12.11.0",
+    "upgradeNotes": [
+      "When moving to the Debian 13 base, an app for compatibility with existing app releases is installed automatically.",
+      "For TPM encryption on HP EliteBook 6 G2a 14-inch and 16-inch notebooks, Secure Boot must be enabled. Downgrades below 12.10.0 PR1 are not supported."
+    ],
+    "product": "os",
+    "version": "12.11.0",
+    "date": "2026-12-03",
+    "source": "https://app.igel.com/api/application/base_system/12.11.0/app.json",
+    "sourceLabel": "IGEL OS 12.11.0 release notes",
+    "stack": [
+      "Base System 12.11.0"
+    ],
+    "tidbits": [
+      [
+        "💡",
+        "Custom boot animations can use animated GIF files."
+      ]
+    ],
+    "slides": [
+      {
+        "area": "Platform",
+        "title": "Debian 13 base with an app compatibility layer",
+        "what": "IGEL OS moved to Debian 13 (Trixie) LTS. A compatibility app is installed automatically for existing app releases.",
+        "why": "The platform upgrade includes a way to continue using earlier app releases.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "The kernel was updated to 6.18.56."
+          }
+        ]
+      },
+      {
+        "area": "Accessibility",
+        "title": "Onboard replaces the Florence on-screen keyboard",
+        "what": "The base system now uses Onboard. New settings can hide it when a physical key is pressed.",
+        "why": "Shared touch and physical-keyboard setups can control when the on-screen keyboard gets out of the way.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "userinterface.softkeyboard.hide_on_physical_key_press (false by default)."
+          }
+        ]
+      },
+      {
+        "area": "Login",
+        "title": "USB FIDO2 keys for Entra ID sign-in",
+        "what": "IGEL Single Sign-On can use a USB FIDO2 security key with Microsoft Entra ID for sign-in and screen unlock.",
+        "why": "Users can authenticate with a hardware key according to their organization’s policy.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "Applies to IGEL SSO with Microsoft Entra ID as the identity provider."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "os-12.10.0",
     "product": "os",
     "version": "12.10.0",
@@ -111,6 +199,9 @@
   },
   {
     "id": "os-12.9.0",
+    "upgradeNotes": [
+      "Check boot compatibility before rolling back. With Secure Boot enabled, a device may not boot if the older shim signature in 12.6.1 PR1 or earlier has been revoked."
+    ],
     "product": "os",
     "version": "12.9.0",
     "date": "2026-06-08",
@@ -154,6 +245,13 @@
       {
         "area": "Bluetooth",
         "title": "Bluetooth Access Control",
+        "history": [
+          {
+            "release": "os-12.10.0",
+            "change": "Enhanced",
+            "detail": "Rules gained Manufacturer ID and Service UUID filters in addition to device class."
+          }
+        ],
         "what": "Allow-list rules by Major/Minor Class of Device. Only matching devices can pair and connect, and previously paired devices that no longer match are unpaired automatically.",
         "why": "Stops data-exfiltration and keystroke-injection risks from random Bluetooth peripherals.",
         "enable": [
@@ -350,7 +448,392 @@
     ]
   },
   {
+    "id": "os-12.7.0",
+    "product": "os",
+    "version": "12.7.0",
+    "date": "2025-06-04",
+    "source": "https://app.igel.com/api/application/base_system/12.7.0/app.json",
+    "sourceLabel": "IGEL OS 12.7.0 release notes",
+    "stack": [
+      "Base System 12.7.0"
+    ],
+    "tidbits": [
+      [
+        "💡",
+        "The boot chain includes GRUB 2.12 and a Microsoft-signed shim 15.8."
+      ]
+    ],
+    "slides": [
+      {
+        "area": "App Management",
+        "title": "Evince moves out of the base system",
+        "what": "The Evince PDF and document viewer became a standalone app instead of a bundled component.",
+        "why": "Endpoints that need the viewer can obtain the app separately.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "Use the standalone Evince app."
+          }
+        ]
+      },
+      {
+        "area": "Secure Boot",
+        "title": "Kernel modules must be signed",
+        "what": "The updated secure boot chain includes kernel lockdown patches and requires signed modules.",
+        "why": "Check module signing when planning a rollout with additional drivers.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "The new chain uses shim 15.8 and GRUB 2.12."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "os-12.6.0",
+    "product": "os",
+    "version": "12.6.0",
+    "date": "2025-02-10",
+    "source": "https://app.igel.com/api/application/base_system/12.6.0/app.json",
+    "sourceLabel": "IGEL OS 12.6.0 release notes",
+    "stack": [
+      "Base System 12.6.0"
+    ],
+    "tidbits": [
+      [
+        "📦",
+        "IGEL added fwupd as the foundation for BIOS-related apps."
+      ],
+      [
+        "🖼️",
+        "A custom data partition can hold the images for a screensaver slideshow. Its size is configured with <code>custom_data_partition.size</code>."
+      ],
+      [
+        "📦",
+        "Removing an app also removes dependency apps when the apps that need them are gone."
+      ]
+    ],
+    "slides": [
+      {
+        "area": "App management",
+        "title": "VNC Viewer moved out of the base system",
+        "what": "IGEL removed the bundled VNC Viewer accessory and offered Tiger VNC Viewer as a replacement app.",
+        "why": "An upgraded endpoint no longer gets the viewer from the base image. This was a packaging change, not the removal of VNC viewing altogether.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "Replacement app: Tiger VNC Viewer"
+          }
+        ]
+      },
+      {
+        "area": "Login",
+        "title": "Zoom SSO without a full browser",
+        "what": "A secure mini browser handles URLs by default when no full browser is installed.",
+        "why": "The local Zoom app can complete its single sign-on flow on those endpoints.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "Applies to the local Zoom app's SSO flow."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "os-12.5.0",
+    "product": "os",
+    "version": "12.5.0",
+    "date": "2024-09-20",
+    "source": "https://app.igel.com/api/application/base_system/12.5.0/app.json",
+    "sourceLabel": "IGEL OS 12.5.0 release notes",
+    "stack": [
+      "Base System 12.5.0"
+    ],
+    "tidbits": [
+      [
+        "📶",
+        "The Bluetooth tray app shows device-type icons for discovered and paired devices."
+      ],
+      [
+        "🖨️",
+        "The print-center tray icon can be shown on the lock screen, but it is off by default."
+      ]
+    ],
+    "slides": [
+      {
+        "area": "Bluetooth",
+        "title": "Pair input devices when no keyboard or mouse is detected",
+        "what": "After boot, the endpoint can automatically pair available Bluetooth input devices if it detects no keyboard or mouse.",
+        "why": "An endpoint without wired input can acquire a keyboard or mouse without manual pairing.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "devices.bluetooth.auto_pair_if_no_input (default: true)"
+          }
+        ],
+        "history": [
+          {
+            "release": "os-12.9.0",
+            "change": "Enhanced",
+            "detail": "Optional Bluetooth Access Control restricts which devices may pair or connect, using device-class rules."
+          },
+          {
+            "release": "os-12.10.0",
+            "change": "Enhanced",
+            "detail": "The allow list also accepts Manufacturer ID or Service UUID criteria."
+          }
+        ]
+      },
+      {
+        "area": "Bluetooth",
+        "title": "Enter a custom pairing PIN from the tray",
+        "what": "The Bluetooth tray app accepts a custom PIN for older devices when default-PIN pairing fails.",
+        "why": "Users can retry with the PIN required by their peripheral.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "Enter the device's pairing PIN in the Bluetooth tray app."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "os-12.4.0",
+    "product": "os",
+    "version": "12.4.0",
+    "date": "2024-04-24",
+    "source": "https://app.igel.com/api/application/base_system/12.4.0/app.json",
+    "sourceLabel": "IGEL OS 12.4.0 release notes",
+    "stack": [
+      "Base System 12.4.0"
+    ],
+    "tidbits": [
+      [
+        "💡",
+        "The screensaver logo and boot animation were updated."
+      ]
+    ],
+    "slides": [
+      {
+        "area": "Desktop",
+        "title": "Automatic monitor detection in Xorg",
+        "what": "The generated Xorg configuration no longer contains Monitor sections; Xorg detects monitors automatically.",
+        "why": "Display troubleshooting should account for automatic detection rather than assuming an explicit monitor section.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "The change applies to Xorg.conf."
+          }
+        ]
+      },
+      {
+        "area": "Platform",
+        "title": "Kernel boot parameters for input troubleshooting",
+        "what": "New settings control i8042 driver diagnostics and options such as controller reset and multiplexing.",
+        "why": "Administrators can diagnose controller-specific input problems.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "system.kernel.bootparams.i8042.debug enables driver debug output."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "os-12.3.0",
+    "product": "os",
+    "version": "12.3.0",
+    "date": "2023-12-19",
+    "source": "https://app.igel.com/api/application/base_system/12.3.0/app.json",
+    "sourceLabel": "IGEL OS 12.3.0 release notes",
+    "stack": [
+      "Base System 12.3.0"
+    ],
+    "tidbits": [
+      [
+        "💡",
+        "The default input driver changed to libinput."
+      ]
+    ],
+    "slides": [
+      {
+        "area": "Login",
+        "title": "OpenID Connect identity providers",
+        "what": "Single sign-on can use an OpenID Connect provider configured with an issuer URL, client ID and client secret.",
+        "why": "Organizations can configure an OIDC provider rather than relying only on a named provider integration.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "IGEL Setup > Security > Logon > Single Sign-On > Identity Providers > OpenID Connect"
+          }
+        ]
+      },
+      {
+        "area": "Desktop",
+        "title": "Mouse and touchpad controls in the tray",
+        "what": "A tray app exposes pointer speed, handedness, scrolling, tap-to-click and palm detection.",
+        "why": "Users can adjust input devices directly on the desktop.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "userinterface.system_tray.input.desktop controls the tray icon and defaults to enabled."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "os-12.2.0",
+    "product": "os",
+    "version": "12.2.0",
+    "date": "2023-09-11",
+    "source": "https://app.igel.com/api/application/base_system/12.2.0/app.json",
+    "sourceLabel": "IGEL OS 12.2.0 release notes",
+    "stack": [
+      "Base System 12.2.0"
+    ],
+    "tidbits": [
+      [
+        "💡",
+        "Setup Assistant can set the Wi-Fi regulatory domain."
+      ]
+    ],
+    "slides": [
+      {
+        "area": "Accessibility",
+        "title": "Left-handed touchpad configuration",
+        "what": "A new registry setting enables left-handed touchpad operation.",
+        "why": "Touchpad users can adapt input to their preferred hand.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "userinterface.touchpad.general.LeftHand (disabled by default)."
+          }
+        ],
+        "history": [
+          {
+            "release": "os-12.3.0",
+            "change": "Enhanced",
+            "detail": "Handedness and other input settings became available from the mouse and touchpad tray app."
+          }
+        ]
+      },
+      {
+        "area": "Login",
+        "title": "Debug logging for single sign-on",
+        "what": "IGEL added a switch for debugging SSO services and programs.",
+        "why": "Administrators can turn on diagnostic output when investigating login problems.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "debug.auth.cloudidp_debug (disabled by default)."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "os-12.1.100",
+    "product": "os",
+    "version": "12.1.100",
+    "date": "2023-02-28",
+    "source": "https://app.igel.com/api/application/base_system/12.1.100%2B1/app.json",
+    "sourceLabel": "IGEL OS 12.1.100 release notes",
+    "stack": [
+      "Base System 12.1.100"
+    ],
+    "tidbits": [
+      [
+        "💡",
+        "Setup Assistant gained mobile broadband support."
+      ]
+    ],
+    "slides": [
+      {
+        "area": "Remote Management",
+        "title": "See UMS connection status in the tray",
+        "what": "A tray app shows the endpoint’s UMS connection status.",
+        "why": "Users can check the management connection locally.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "Look for the UMS connection status tray app."
+          }
+        ]
+      },
+      {
+        "area": "Power",
+        "title": "Battery status and CPU power plan controls",
+        "what": "A battery tray app combines status reporting and CPU power plan adjustment.",
+        "why": "Power settings are accessible without leaving the desktop.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "Use the battery tray app."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "os-12.0.900",
+    "product": "os",
+    "version": "12.0.900",
+    "date": "2022-11-23",
+    "source": "https://app.igel.com/api/application/base_system/12.0.900%2B3/app.json",
+    "sourceLabel": "IGEL OS 12.0.900 release notes",
+    "stack": [
+      "Base System 12.0.900"
+    ],
+    "tidbits": [
+      [
+        "💡",
+        "Bluetooth was enabled by default; the utility was hidden when there was no device."
+      ]
+    ],
+    "slides": [
+      {
+        "area": "Login",
+        "title": "Cloud identity provider sign-in",
+        "what": "The base system gained cloud sign-in with Okta or Azure AD.",
+        "why": "Endpoints could use an organization’s existing identity provider.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "Cloud login: auth.login.cloudidp (disabled by default)."
+          }
+        ],
+        "history": [
+          {
+            "release": "os-12.3.0",
+            "change": "Enhanced",
+            "detail": "IGEL added configurable OpenID Connect identity providers."
+          }
+        ]
+      },
+      {
+        "area": "Network",
+        "title": "Fallback configuration for extra Ethernet interfaces",
+        "what": "Ethernet interfaces without a configured device instance could receive a default configuration.",
+        "why": "Additional adapters no longer needed a separate instance just to get a default configuration.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "network.global.eth_enable_supernumerary defaults to 8."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "ums-12.15.100",
+    "upgradeNotes": [
+      "Check Windows Server 2019 support with IGEL before updating: the removal note and the supported-environment list for 12.15.100 disagree."
+    ],
     "product": "ums",
     "version": "12.15.100",
     "date": "2026-11-16",
@@ -363,10 +846,6 @@
       "Edge 154+ / Chrome 155+"
     ],
     "tidbits": [
-      [
-        "🧹",
-        "Windows Server 2019 is <b>removed</b> from the supported UMS environments, so plan for 2022/2025."
-      ],
       [
         "⏱️",
         "Fixed: admin tasks repeating every <i>n</i> minutes skipped runs between the top of the hour and their start minute."
@@ -434,6 +913,19 @@
           }
         ],
         "note": "⚠ The IMI v3 endpoints still need checking against the IMI API reference."
+      },
+      {
+        "area": "Supported environment",
+        "title": "Conflicting Windows Server 2019 support notes",
+        "compatibilityChange": "conflicting",
+        "what": "IGEL's removal note names Windows Server 2019 (64-bit), but its supported-environment table for the same build still lists it for UMS Server and Client.",
+        "why": "If your UMS host runs Windows Server 2019, confirm support with IGEL before upgrading rather than relying on either statement alone.",
+        "enable": [
+          {
+            "label": "Warning",
+            "code": "Before upgrading: compare your UMS host OS with the supported environments in the 12.15.100 release notes."
+          }
+        ]
       }
     ]
   },
@@ -598,11 +1090,12 @@
       {
         "area": "Supported environment",
         "title": "Older platforms dropped",
+        "compatibilityChange": "mixed",
         "what": "Support for Windows Server 2016, Ubuntu 20.04 and Microsoft SQL Server 2016 is removed. PostgreSQL and Aurora PostgreSQL are now supported up to version 18.",
         "why": "Check your UMS servers, consoles and database before upgrading. Apache Derby is also past regular support and will be dropped in a later release.",
         "enable": [
           {
-            "label": "Info",
+            "label": "Warning",
             "code": "# Check before upgrading to 12.13.100:\n#   UMS server/client OS: not Windows Server 2016 / Ubuntu 20.04\n#   Database: not SQL Server 2016"
           }
         ]
@@ -611,6 +1104,9 @@
   },
   {
     "id": "ums-12.12.100",
+    "upgradeNotes": [
+      "Back up the UMS database before updating to 12.12.100."
+    ],
     "product": "ums",
     "version": "12.12.100",
     "date": "2026-06-10",
@@ -660,7 +1156,7 @@
         "why": "Stored credentials are harder to crack. IGEL says to back up the database before updating.",
         "enable": [
           {
-            "label": "Info",
+            "label": "Warning",
             "code": "# Back up the UMS database before updating to 12.12.100\n# Local user passwords are re-hashed on next login"
           }
         ],
@@ -930,6 +1426,511 @@
           }
         ],
         "note": "⚠ The notes do not give the task's exact name or menu path."
+      }
+    ]
+  },
+  {
+    "id": "ums-12.09.100",
+    "product": "ums",
+    "version": "12.09.100",
+    "date": "2025-08-26",
+    "source": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-09-100",
+    "sourceLabel": "IGEL UMS 12.09.100 release notes",
+    "stack": [
+      "Apache Tomcat 10.1.43"
+    ],
+    "tidbits": [
+      [
+        "📂",
+        "Default Directory Rules gained a <b>Connected via Reverse Proxy</b> condition."
+      ],
+      [
+        "🌐",
+        "The UMS Console gained translations for the Cloud IdP “Authorization failed” message."
+      ],
+      [
+        "🧰",
+        "The license CLI takes a <code>.lic</code> file for registration; a separate <code>ums-license state</code> command reports license status."
+      ]
+    ],
+    "slides": [
+      {
+        "area": "Certificates",
+        "title": "UMS proxies client certificate requests over EST",
+        "what": "Devices can request client certificates through UMS. An external certificate authority signs them using EST.",
+        "why": "Devices can enroll through their management server rather than contacting the external authority directly.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "Certificate request path: device → UMS CA proxy → external CA (EST)"
+          }
+        ],
+        "history": [
+          {
+            "release": "ums-12.12.100",
+            "change": "Enhanced",
+            "detail": "UMS also supports SCEP certificate authorities. For SCEP, devices require IGEL OS base system 12.9.0 or later."
+          }
+        ]
+      },
+      {
+        "area": "Admin CLI",
+        "title": "Inspect and register licenses from the CLI",
+        "what": "UMS Admin CLI gained commands for license state and registration.",
+        "why": "Administrators can check licensing or register a license file without using the graphical interface.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "ums-license state\nums-license register -f=<path to .lic file>"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ums-12.08.100",
+    "product": "ums",
+    "version": "12.08.100",
+    "date": "2025-05-27",
+    "source": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-08-100",
+    "sourceLabel": "IGEL UMS 12.08.100 release notes",
+    "stack": [
+      "UMS 12.08.100"
+    ],
+    "tidbits": [
+      [
+        "💡",
+        "Linux administrators can use a UMS Admin CLI shell script without a Qt dependency."
+      ]
+    ],
+    "slides": [
+      {
+        "area": "Login",
+        "title": "Cloud identity sign-in for UMS Console and Web App",
+        "what": "UMS centralized sign-in and added cloud identity provider support, including MFA, for Entra ID, Ping Identity and Okta.",
+        "why": "Administrators can use a common sign-in flow across UMS applications.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "Applies to the UMS Console and Web App."
+          }
+        ]
+      },
+      {
+        "area": "Remote Management",
+        "title": "Asset Inventory Tracker for OS 12",
+        "what": "UMS added support for Asset Inventory Tracker on OS 12 endpoints.",
+        "why": "Administrators can include supported OS 12 devices in asset inventory.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "Requires base system 12.6.1 or later."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ums-12.07.100",
+    "product": "ums",
+    "version": "12.07.100",
+    "date": "2025-03-06",
+    "source": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-07-100",
+    "sourceLabel": "IGEL UMS 12.07.100 release notes",
+    "stack": [
+      "UMS 12.07.100"
+    ],
+    "tidbits": [
+      [
+        "💡",
+        "The UMS installer added a choice of service user for new installations."
+      ]
+    ],
+    "slides": [
+      {
+        "area": "Login",
+        "title": "Use UMS as an identity broker for OS 12",
+        "what": "Devices can log in to the company Active Directory via UMS even outside the corporate network.",
+        "why": "Remote endpoints can use the company directory without being on the internal network.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "Requires IGEL OS 12.6.1 or later."
+          }
+        ]
+      },
+      {
+        "area": "Remote Management",
+        "title": "Manage virtual machines on IGEL devices",
+        "what": "UMS gained IGEL Managed Hypervisor support, including VM status and actions such as start, stop and reimage.",
+        "why": "Operators can manage VMs from the device management environment.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "The notes also list a wipe action; distinguish it from start and stop."
+          }
+        ],
+        "history": [
+          {
+            "release": "ums-12.15.100",
+            "change": "Enhanced",
+            "detail": "The Web App gained a dedicated IMH area and bulk VM operations."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ums-12.06.100",
+    "product": "ums",
+    "version": "12.06.100",
+    "date": "2024-10-24",
+    "source": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-06-100",
+    "sourceLabel": "IGEL UMS 12.06.100 release notes",
+    "stack": [
+      "UMS 12.06.100"
+    ],
+    "tidbits": [
+      [
+        "💡",
+        "The release added support for Oracle Database 21."
+      ]
+    ],
+    "slides": [
+      {
+        "area": "Automation",
+        "title": "Clean up expired or duplicate licenses",
+        "what": "A new administrative task cleans up expired licenses, duplicates, or both.",
+        "why": "Administrators can target stale registrations without manually reviewing every license.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "UMS Administration > Global Configuration > Administrative Tasks"
+          }
+        ]
+      },
+      {
+        "area": "Security",
+        "title": "SSH key authentication for Cloud Gateway maintenance",
+        "what": "UMS can authenticate with an SSH key for ICG installation, updates, restarts and other maintenance.",
+        "why": "Administrators can use key-based authentication for these remote operations.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "Also supported for uninstall and keystore updates."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ums-12.05.100",
+    "upgradeNotes": [
+      "Restart existing Cloud Gateways after updating UMS from 12.4 or earlier to 12.5 or later. IGEL calls this out for both the Windows and Linux installers."
+    ],
+    "product": "ums",
+    "version": "12.05.100",
+    "date": "2024-07-15",
+    "source": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-05-100",
+    "sourceLabel": "IGEL UMS 12.05.100 release notes",
+    "stack": [
+      "UMS 12.05.100"
+    ],
+    "tidbits": [
+      [
+        "💡",
+        "SERIALNUMBER became a static template key for the device serial number."
+      ]
+    ],
+    "slides": [
+      {
+        "area": "Remote Management",
+        "title": "Restart a Cloud Gateway service from UMS",
+        "what": "A restart action was added to the ICG overview toolbar.",
+        "why": "The installer also flags a required ICG restart when moving from UMS 12.4 or lower to 12.5 or higher.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "Use Restart ICG Service on the ICG overview toolbar."
+          }
+        ]
+      },
+      {
+        "area": "Automation",
+        "title": "Manage template keys through IMI",
+        "what": "The management interface added REST calls to read template keys and values, create keys and assign values.",
+        "why": "Template-key maintenance can be automated for devices and directories.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "See the IMI reference for endpoint syntax."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ums-12.04.100",
+    "product": "ums",
+    "version": "12.04.100",
+    "date": "2024-04-09",
+    "source": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-04-100",
+    "sourceLabel": "IGEL UMS 12.04.100 release notes",
+    "stack": [
+      "UMS 12.04.100"
+    ],
+    "tidbits": [
+      [
+        "💡",
+        "UMS gained support for Azure SQL Managed Instance with SQL login."
+      ]
+    ],
+    "slides": [
+      {
+        "area": "Certificates",
+        "title": "Manage web certificates from the CLI",
+        "what": "UMS Administrator CLI can import, renew, assign and export web certificates and certificate chains.",
+        "why": "Routine certificate maintenance does not require the graphical administrator application.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "The CLI can assign a certificate to one server or to all UMS servers."
+          }
+        ]
+      },
+      {
+        "area": "Automation",
+        "title": "Use Advanced Searches as job targets",
+        "what": "Advanced Searches created in the Web App can be assigned to jobs and administrative tasks.",
+        "why": "An administrator can reuse an existing search when choosing targets.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "Create the Advanced Search in the UMS Web App."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ums-12.03.100",
+    "product": "ums",
+    "version": "12.03.100",
+    "date": "2023-12-13",
+    "source": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-03-100",
+    "sourceLabel": "IGEL UMS 12.03.100 release notes",
+    "stack": [
+      "UMS 12.03.100"
+    ],
+    "tidbits": [
+      [
+        "💡",
+        "Administrators can change a UMS administrator’s username."
+      ]
+    ],
+    "slides": [
+      {
+        "area": "Security",
+        "title": "Separate logs for security events",
+        "what": "UMS Console and Cloud Gateway record security-relevant events in a separate log file.",
+        "why": "Security events can be reviewed separately from ordinary activity.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "Applies to the UMS Console and ICG."
+          }
+        ]
+      },
+      {
+        "area": "Automation",
+        "title": "Schedule OS 12 device commands as jobs",
+        "what": "OS 12-specific device commands can run through UMS Console jobs.",
+        "why": "Administrators can schedule supported commands instead of issuing them one device at a time.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "Specific device commands require base system 12.3.0 or later."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ums-12.02.100",
+    "product": "ums",
+    "version": "12.02.100",
+    "date": "2023-07-31",
+    "source": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-02-100",
+    "sourceLabel": "IGEL UMS 12.02.100 release notes",
+    "stack": [
+      "UMS 12.02.100"
+    ],
+    "tidbits": [
+      [
+        "💡",
+        "The Linux installer gained a Distributed UMS installation option."
+      ]
+    ],
+    "slides": [
+      {
+        "area": "Configuration",
+        "title": "Move OS 12 profiles between UMS installations",
+        "what": "The Web App can export and import OS 12 profiles, including priority profiles, using .ipm files.",
+        "why": "Administrators can transfer profiles without recreating them individually.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "Use .ipm for the profile; exported app metadata is not an endpoint installation package."
+          }
+        ]
+      },
+      {
+        "area": "Supported environment",
+        "title": "Older UMS hosts and databases dropped",
+        "compatibilityChange": "removed",
+        "what": "UMS dropped Windows Server 2012 and 2012 R2 and Ubuntu 16.04 and 18.04 for server and client. PostgreSQL 9.6 and 10.12 and Oracle 12c were removed from the database list.",
+        "why": "Check both the UMS host and the backing database before upgrading.",
+        "enable": [
+          {
+            "label": "Warning",
+            "code": "The separate client list also drops Windows 8.1."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ums-12.01.110",
+    "product": "ums",
+    "version": "12.01.110",
+    "date": "2023-04-18",
+    "source": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-01-110",
+    "sourceLabel": "IGEL UMS 12.01.110 release notes",
+    "stack": [
+      "UMS 12.01.110"
+    ],
+    "tidbits": [
+      [
+        "💡",
+        "In Windows HA server installations, installing the UMS Console became optional."
+      ],
+      [
+        "📜",
+        "The same IGEL article separately documents 12.01.100: OS 12 profiles were created and edited in the Web App, while assignment remained possible in the Console."
+      ]
+    ],
+    "slides": [
+      {
+        "area": "Remote Management",
+        "title": "Identify the connector serving an OS 12 device",
+        "what": "Advanced System Information and the Web App’s Connected to property identify the device connector. OS 12 devices also appear in the ICG connected devices list.",
+        "why": "Operators can tell how an endpoint reaches UMS.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "Check the Connected to property on the OS 12 device."
+          }
+        ]
+      },
+      {
+        "area": "App Management",
+        "title": "Assign third-party apps through profiles",
+        "what": "Apps from external developers can be added to profiles and appear as implicit assignments.",
+        "why": "Administrators can see which apps a device receives through its profile.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "Add the external app to a profile in the UMS Web App."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "icg-12.15.100",
+    "product": "icg",
+    "version": "12.15.100",
+    "date": "2026-11-16",
+    "source": "https://kb.igel.com/en/igel-cloud-gateway/current/notes-for-release-icg-12-15-100",
+    "sourceLabel": "IGEL Cloud Gateway 12.15.100 release notes",
+    "stack": [
+      "Azul Zulu JRE 21.0.12.1+1"
+    ],
+    "tidbits": [
+      [
+        "☁️",
+        "The reason is conveyed in the WWW-Authenticate header."
+      ]
+    ],
+    "slides": [
+      {
+        "area": "Security",
+        "title": "Devices can distinguish two authentication failures",
+        "what": "ICG now includes a reason with HTTP 401 responses to device connection attempts.",
+        "why": "A device can distinguish lost registration from a temporary inability to authenticate, without unnecessarily releasing UMS information.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "The reason is conveyed in the WWW-Authenticate header."
+          }
+        ]
+      },
+      {
+        "area": "Platform",
+        "title": "Updated Gateway Java runtime",
+        "what": "IGEL updated the bundled Azul Zulu runtime from 21.0.12+8 to 21.0.12.1+1.",
+        "why": "The release notes identify the exact runtime for operators maintaining a Gateway software inventory.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "Bundled runtime: Azul Zulu JRE 21.0.12.1+1."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "icg-12.12.100",
+    "product": "icg",
+    "version": "12.12.100",
+    "date": "2026-06-10",
+    "source": "https://kb.igel.com/en/igel-cloud-gateway/current/notes-for-release-icg-12-12-100",
+    "sourceLabel": "IGEL Cloud Gateway 12.12.100 release notes",
+    "stack": [
+      "Spring Boot 4.0.5",
+      "Tomcat 11.0.20"
+    ],
+    "tidbits": [
+      [
+        "☁️",
+        "Applies to the ICG host, not the managed endpoint."
+      ]
+    ],
+    "slides": [
+      {
+        "area": "Supported environment",
+        "title": "Debian 13 added as a Gateway host",
+        "compatibilityChange": "added",
+        "what": "IGEL added Debian 13 to the operating systems supported for the ICG server.",
+        "why": "Gateway administrators can consider Debian 13 when planning a host deployment.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "Applies to the ICG host, not the managed endpoint."
+          }
+        ]
+      },
+      {
+        "area": "Platform",
+        "title": "Spring Boot 4 and embedded Tomcat 11",
+        "what": "The Gateway server updated to Spring Boot 4.0.5 with embedded Tomcat 11.0.20.",
+        "why": "These are the server components to check when auditing this Gateway version.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "The release also updates Azul Zulu JRE to 21.0.10+7."
+          }
+        ]
       }
     ]
   }

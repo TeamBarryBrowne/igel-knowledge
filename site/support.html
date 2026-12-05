@@ -63,10 +63,12 @@
     <h1><span class="g">IGEL Knowledge</span>: support &amp; end of life</h1>
     <p>Which IGEL OS and UMS versions are still supported, which are on their way out, and what IGEL actually promises.</p>
   </div>
+  <div class="header-tools"><button class="search-btn" id="searchBtn" aria-label="Search (press /)">🔎 Search <kbd>/</kbd></button><button class="theme-btn" id="themeBtn">☀️ Light</button><nav class="header-resources" aria-label="Developer resources"><a href="feed.xml" title="RSS feed">RSS</a><a href="feed.json" title="JSON Feed">JSON</a><a href="api.html" title="API documentation">API</a></nav></div>
   <nav class="feeds">
     <a href="issues.html"><span aria-hidden="true">🔎</span> Issue search</a>
-    <a href="index.html">✨ Highlights</a><a href="timeline.html">🗓️ Timeline</a><a href="support.html" class="here">🛟 Support</a>
-    <button class="search-btn" id="searchBtn" aria-label="Search (press /)">🔎 Search <kbd>/</kbd></button><button class="theme-btn" id="themeBtn">☀️ Light</button>
+    <a href="index.html">✨ Highlights</a><a href="features.html"><span aria-hidden="true">🧩</span> All features</a><a href="timeline.html">🗓️ Timeline</a><a href="support.html" class="here">🛟 Support</a>
+    <a href="upgrades.html">⬆️ Upgrades</a>
+    <a href="trivia.html">🦔 Trivia &amp; quiz</a>
   </nav>
 </header>
 
@@ -79,21 +81,36 @@
 
   <div class="sect">Product generations</div>
   <div class="gens" id="gens"></div>
+  <section id="environments">
+    <h2 class="sect">UMS supported environments</h2>
+    <p>Start with the latest UMS build, or choose a second build to compare. A difference in the notes is not proof that support was added or removed. <strong>Recommended</strong> is this guide’s pick for a new Windows host: the newest Windows Server listed for that build, not an IGEL endorsement.</p>
+    <div id="envPickers" class="product-ums" hidden>
+      <label class="env-picker"><span><span aria-hidden="true">▣</span> UMS build</span><select id="envFirst"></select></label>
+      <label class="env-picker"><span><span aria-hidden="true">⇄</span> Compare with <small>(optional)</small></span><select id="envSecond"><option value="">No comparison</option></select></label>
+      <button class="chip" id="envDiff" type="button" aria-pressed="false" hidden>Differences only</button></div>
+    <div id="envMatrix" class="env-matrix">Loading environment data…</div>
+  </section>
 
-  <div class="sect">Release lines</div>
+  <div class="sect" id="release-lines">Release lines</div>
   <div class="legend" id="legend"></div>
   <div class="tbl" id="lines"></div>
+  <button class="chip" type="button" id="olderLines" aria-expanded="false" aria-controls="lines" hidden>Show older release lines</button>
 
   <div class="sect">What IGEL promises</div>
   <div class="policy">
     <div class="panel"><ul id="rules"></ul></div>
     <div class="panel" id="src" style="font-size:13px"></div>
   </div>
+  <section id="compatibility" hidden><h2 class="sect">Platform compatibility changes</h2>
+    <p>Selected changes from release notes, newest first.</p>
+    <ol id="platformChanges" class="compat-track"></ol>
+  </section>
 </div>
-<footer>Policy and dates are parsed daily from IGEL's lifecycle page. Statuses for 12.x release lines are derived by IGEL Knowledge from release activity, not published by IGEL. Not affiliated with IGEL Technology. Press / to search.<br><a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md">IGEL Knowledge v0.6.0</a> · data generated <span id="gen"></span> · <a href="https://github.com/erikgraa/igel-knowledge">source</a>
-<nav class="footer-tools" aria-label="API and feeds"><a href="api.html" aria-label="API documentation" title="API documentation"><span aria-hidden="true">&#9881;</span></a><a href="feed.xml" aria-label="RSS feed" title="RSS feed"><span aria-hidden="true">&#128225;</span></a><a href="feed.json" aria-label="JSON Feed" title="JSON Feed"><span aria-hidden="true">&#129534;</span></a></nav></footer>
+<footer>Policy and dates are parsed daily from IGEL's lifecycle page. Statuses for 12.x release lines are derived by IGEL Knowledge from release activity, not published by IGEL. Not affiliated with IGEL Technology. Press / to search.<br><a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md">IGEL Knowledge v0.7.0</a> · <span id="gen"></span> · <a class="repo-source" href="https://github.com/erikgraa/igel-knowledge">Source: https://github.com/erikgraa/igel-knowledge</a>
+<nav class="footer-tools" aria-label="Resources"><a href="https://blog.graa.dev" aria-label="Erik's blog" title="Erik's blog"><span aria-hidden="true">&#9997;</span></a></nav></footer>
 
 <script src="data.js"></script>
+<script src="freshness.js"></script>
 <script src="search.js"></script>
 <script src="support.js"></script>
 </body>

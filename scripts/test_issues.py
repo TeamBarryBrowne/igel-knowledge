@@ -1,11 +1,23 @@
 import unittest
 from unittest.mock import patch
 
-from issues import INDEX, RELEASES, article_entries, assemble, load_json, os_entries, readme_entries
+from issues import INDEX, RELEASES, article_entries, assemble, enrich, load_json, os_entries, readme_entries
 from release_ids import os_release
+from security_highlights import fixed_by_release
 
 
 class IssuesTest(unittest.TestCase):
+    def test_limitations_keep_their_source_kind_without_duplicate_known_records(self):
+        notes = """## Limitations
+- Missing feature.
+## Known Issues
+- Device does not support HTTPS.
+## Resolved Issues
+- Fixed an unsupported mode."""
+        rows = assemble([{"id": "os-1", "product": "os"}], [[("notes", os_entries(notes))]], {})["issues"]
+        self.assertEqual([r["kind"] for r in rows], ["limitation", "known", "fixed"])
+        self.assertTrue(rows[1]["limitation"])
+        self.assertNotIn("limitation", rows[2])
     def test_os_release_link_preserves_exact_hotfix_build(self):
         r = os_release({"v": "12.10.1+2", "pub": "12.10.1 PR 2", "d": "2026-11-20"})
         self.assertEqual(r["url"], "https://app.igel.com/app/base_system/12.10.1%2B2/history")
@@ -80,18 +92,59 @@ Resolved issues:
         self.assertTrue(rows[2]["securityFix"])
         self.assertTrue(all("enrichment" not in r for r in rows if r["kind"] == "fixed"))
 
+    def test_remedies_require_documented_guidance(self):
+        data = enrich("Audio", "Sound stops. Possible solution: Reconnect the device.")
+        self.assertEqual(data["symptoms"], "Sound stops.")
+        self.assertEqual(data["remedy"], {"label": "Possible solution", "text": "Reconnect the device."})
+        self.assertNotIn("remedy", enrich("Audio", "Sound stops. No workaround: still under investigation."))
+        self.assertIsNone(enrich("", "Workaround: Reconnect."))
+
+    def test_disappearing_observation_keeps_exact_source_until_it_reappears(self):
+        releases = [{"id": "os-1", "product": "os"}]
+        known, fixed = ("known", "", "Sound stops."), ("fixed", "", "Fixed scrolling.")
+        old = assemble(releases, [[("original", [known, fixed])]], {})
+        current = [[("replacement", [fixed])]]
+        saved = assemble(releases, current, old)
+        row = next(i for i in saved["issues"] if i["kind"] == "known")
+        self.assertEqual(row["archivedSources"], {"os-1": "original"})
+        self.assertEqual(row["enrichment"]["symptoms"], known[2])
+        self.assertEqual(assemble(releases, current, saved), saved)
+        restored = assemble(releases, [[("replacement", [known, fixed])]], saved)
+        self.assertNotIn("archivedSources", restored["issues"][0])
+
+    def test_timestamps_track_observations_not_release_dates(self):
+        release = {"id": "os-1", "product": "os", "date": "2024-01-01"}
+        known = ("known", "", "Sound stops.")
+        fixed = ("fixed", "", "Fixed scrolling.")
+        def run(day, rows, old):
+            return assemble([release], [[("url", rows)]], old, observed=day)
+        first = run("2026-01-10", [known, fixed], {})
+        self.assertEqual(run("2026-01-17", [fixed, known], first)["noteHistory"], first["noteHistory"])
+        edited = run("2026-01-24", [known, ("known", "", "Mouse freezes."), fixed], first)
+        self.assertEqual(edited["issues"][0]["firstSeen"], "2026-01-10")
+        self.assertEqual(edited["issues"][1]["firstSeen"], "2026-01-24")
+        self.assertEqual(edited["noteHistory"]["os-1"]["known"]["updated"], "2026-01-24")
+        self.assertNotIn("updated", edited["noteHistory"]["os-1"]["fixed"])
+        restored = run("2026-02-07", [known, fixed], run("2026-01-31", [fixed], first))
+        self.assertNotIn("updated", restored["noteHistory"]["os-1"]["known"])
+
     def test_shipped_index_resolves_to_real_releases_and_sources(self):
         data = load_json(INDEX)
         releases = {r["id"]: r for r in load_json(RELEASES)["releases"]}
         releases.update({r["id"]: r for r in data["cloudReleases"]})
         rows = data["issues"]
+        fixed = fixed_by_release(rows)
+        for rid, release in releases.items():
+            if release["product"] != "icg":
+                self.assertEqual(release["security"]["cves"], sorted(fixed.get(rid, ())))
         self.assertEqual(len({r["id"] for r in rows}), len(rows))
-        self.assertEqual({(r["product"], r["kind"]) for r in rows},
+        self.assertEqual({(r["product"], r["kind"]) for r in rows if r["kind"] != "limitation"},
                          {(p, k) for p in ["ums", "os", "icg"] for k in ["known", "fixed"]})
         for r in rows:
-            if r["kind"] == "known":
-                self.assertTrue(r["enrichment"]["headline"])
-            else:
+            if "enrichment" in r:
+                self.assertIn(r["kind"], ("known", "limitation"))
+                self.assertTrue(r["enrichment"]["symptoms"])
+            elif r["kind"] == "fixed":
                 self.assertNotIn("enrichment", r)
             for rid in r["releases"]:
                 self.assertEqual(releases[rid]["product"], r["product"])

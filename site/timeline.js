@@ -1,5 +1,5 @@
 (function () {
-const {releases, generated, support} = window.IGEL;
+const {releases, support} = window.IGEL;
 const STATUS = {current:'Current', lts:'LTS', maintained:'Maintained', superseded:'Superseded'};
 const lineById = Object.fromEntries(support.lines.map(L => [L.id, L]));
 const $ = id => document.getElementById(id);
@@ -8,7 +8,6 @@ const fmt = d => new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numer
 const LABEL = {os:'IGEL OS 12', ums:'UMS 12'};
 const byId = Object.fromEntries(releases.map(r => [r.id, r]));
 const YEARS = [...new Set(releases.map(r => r.date.slice(0,4)))].sort().reverse();
-$('gen').textContent = generated;
 
 // Hash state: #os, #2025, #os/2025, #all (all years) or #<release-id> (jump to a release)
 let filter = 'all', year = YEARS[0];
@@ -46,8 +45,9 @@ const dots = p => visible(p).filter(r => r.kind!=='hotfix' || year!=='all' || $(
 const supp = () => $('supp').checked;
 const spill = r => supp() ? `<span class="pill ${r.support.status}" title="${esc(lineById[r.product+'-'+r.support.line].note)}">${STATUS[r.support.status]}</span>` : '';
 const badges = r => `${r.latest?'<span class="badge latest">LATEST</span>':''}${r.latestLts?'<span class="badge latest">LATEST LTS</span>':''}${spill(r)}`;
-const link = r => r.featured ? `index.html#${r.id}` : r.url;
-const issueLink = r => `<a href="issues.html?release=${encodeURIComponent(r.id)}" aria-label="Issues for ${esc(r.name)}">issues</a>`;
+const link = r => r.featured ? `index.html#${r.id}/1` : r.url;
+const issueLink = r => `<a href="issues.html?release=${encodeURIComponent(r.id)}" aria-label="Issues for ${esc(r.name)}">issues</a> · ${
+  r.security.cves.length ? `<a href="issues.html?release=${encodeURIComponent(r.id)}&amp;kind=fixed&amp;security=1&amp;query=CVE-" aria-label="Documented CVE fixes for ${esc(r.name)}">🛡️ ${r.security.cves.length} CVEs</a>` : '<small>No CVE IDs indexed</small>'}`;
 
 function prs(r){
   const k = (kids[ownKey(r)] || []).slice().sort((a,b) => a.date.localeCompare(b.date));
@@ -91,7 +91,7 @@ function render(){
         const rows = visible(p).filter(r => r.date.startsWith(y) && !folded(r));
         return `<div class="list ${p}"><h3>${LABEL[p]}</h3>${rows.length ? rows.map(r =>
           `<div class="item ${r.kind}" id="${r.id}"><span class="d">${r.date}</span><span><span class="v">${esc(r.label)}</span>${
-            r.kind==='major'?'<span class="badge major">FEATURE</span>':''}${r.lts?'<span class="badge lts">LTS</span>':''}${badges(r)}${r.featured?'<span class="badge feat">SLIDESHOW</span>':''}</span>${
+            r.kind==='major'?'<span class="badge major">FEATURE</span>':''}${r.lts?'<span class="badge lts">LTS</span>':''}${badges(r)}${r.featured?`<a class="badge feat" href="${link(r)}" aria-label="Open slideshow for ${esc(r.name)}">SLIDESHOW</a>`:''}</span>${
             `<span>${issueLink(r)} · <a href="${link(r)}"${r.featured?'':' target="_blank" rel="noopener"'}>${r.featured?'highlights →':'notes ↗'}</a></span>`}${prs(r)}</div>`).join('')
           : '<div class="empty">No releases</div>'}</div>`;
       }).join('')

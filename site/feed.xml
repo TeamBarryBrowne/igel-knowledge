@@ -5,15 +5,15 @@
   <link>https://igel.graa.dev/</link>
   <atom:link href="https://igel.graa.dev/feed.xml" rel="self" type="application/rss+xml"/>
   <description>New IGEL OS 12 and UMS 12 releases with feature highlights.</description>
-  <generator>IGEL Knowledge 0.6.0</generator>
-  <lastBuildDate>Sat, 05 Dec 2026 00:05:14 +0000</lastBuildDate>
+  <generator>IGEL Knowledge 0.7.0</generator>
+  <lastBuildDate>Sat, 05 Dec 2026 01:19:26 +0000</lastBuildDate>
   <item>
     <title>IGEL OS 12.11.0</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.11.0</link>
+    <link>https://igel.graa.dev/#os-12.11.0</link>
     <guid isPermaLink="false">os-12.11.0</guid>
     <category>IGEL OS</category>
     <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-    <description>IGEL OS 12.11.0 released 2026-12-03.</description>
+    <description>Highlights: Debian 13 base with an app compatibility layer; Onboard replaces the Florence on-screen keyboard; USB FIDO2 keys for Entra ID sign-in</description>
   </item>
   <item>
     <title>IGEL UMS 12.15.110</title>
@@ -37,7 +37,7 @@
     <guid isPermaLink="false">ums-12.15.100</guid>
     <category>IGEL UMS</category>
     <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
-    <description>Highlights: Secure Terminal in the browser; IGEL Managed Hypervisor VM operations; Admin settings as configuration; Quick Search, FIPS badges &amp; new navigation</description>
+    <description>Highlights: Secure Terminal in the browser; IGEL Managed Hypervisor VM operations; Admin settings as configuration; Quick Search, FIPS badges &amp; new navigation; Conflicting Windows Server 2019 support notes</description>
   </item>
   <item>
     <title>IGEL OS 12.8.4 LTS PR 3</title>
@@ -121,11 +121,11 @@
   </item>
   <item>
     <title>IGEL OS 12.8.4 LTS</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.8.4</link>
+    <link>https://igel.graa.dev/#os-12.8.4</link>
     <guid isPermaLink="false">os-12.8.4</guid>
     <category>IGEL OS</category>
     <pubDate>Tue, 29 Sep 2026 00:00:00 +0000</pubDate>
-    <description>IGEL OS 12.8.4 LTS released 2026-09-29.</description>
+    <description>Highlights: Wake daisy-chained DisplayPort monitors; Choose what happens when a smartcard is removed</description>
   </item>
   <item>
     <title>IGEL UMS 12.14.100</title>
@@ -345,11 +345,11 @@
   </item>
   <item>
     <title>IGEL UMS 12.09.100</title>
-    <link>https://igel.graa.dev/timeline.html#ums-12.09.100</link>
+    <link>https://igel.graa.dev/#ums-12.09.100</link>
     <guid isPermaLink="false">ums-12.09.100</guid>
     <category>IGEL UMS</category>
     <pubDate>Tue, 26 Aug 2025 00:00:00 +0000</pubDate>
-    <description>IGEL UMS 12.09.100 released 2025-08-26.</description>
+    <description>Highlights: UMS proxies client certificate requests over EST; Inspect and register licenses from the CLI</description>
   </item>
   <item>
     <title>IGEL OS 12.7.1 PR 1</title>
@@ -393,19 +393,19 @@
   </item>
   <item>
     <title>IGEL OS 12.7.0</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.7.0</link>
+    <link>https://igel.graa.dev/#os-12.7.0</link>
     <guid isPermaLink="false">os-12.7.0</guid>
     <category>IGEL OS</category>
     <pubDate>Wed, 04 Jun 2025 00:00:00 +0000</pubDate>
-    <description>IGEL OS 12.7.0 released 2025-06-04.</description>
+    <description>Highlights: Evince moves out of the base system; Kernel modules must be signed</description>
   </item>
   <item>
     <title>IGEL UMS 12.08.100</title>
-    <link>https://igel.graa.dev/timeline.html#ums-12.08.100</link>
+    <link>https://igel.graa.dev/#ums-12.08.100</link>
     <guid isPermaLink="false">ums-12.08.100</guid>
     <category>IGEL UMS</category>
     <pubDate>Tue, 27 May 2025 00:00:00 +0000</pubDate>
-    <description>IGEL UMS 12.08.100 released 2025-05-27.</description>
+    <description>Highlights: Cloud identity sign-in for UMS Console and Web App; Asset Inventory Tracker for OS 12</description>
   </item>
   <item>
     <title>IGEL UMS 12.07.110</title>
@@ -433,11 +433,11 @@
   </item>
   <item>
     <title>IGEL UMS 12.07.100</title>
-    <link>https://igel.graa.dev/timeline.html#ums-12.07.100</link>
+    <link>https://igel.graa.dev/#ums-12.07.100</link>
     <guid isPermaLink="false">ums-12.07.100</guid>
     <category>IGEL UMS</category>
     <pubDate>Thu, 06 Mar 2025 00:00:00 +0000</pubDate>
-    <description>IGEL UMS 12.07.100 released 2025-03-06.</description>
+    <description>Highlights: Use UMS as an identity broker for OS 12; Manage virtual machines on IGEL devices</description>
   </item>
   <item>
     <title>IGEL OS 12.6.0 PR 2</title>
@@ -449,11 +449,11 @@
   </item>
   <item>
     <title>IGEL OS 12.6.0</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.6.0</link>
+    <link>https://igel.graa.dev/#os-12.6.0</link>
     <guid isPermaLink="false">os-12.6.0</guid>
     <category>IGEL OS</category>
     <pubDate>Mon, 10 Feb 2025 00:00:00 +0000</pubDate>
-    <description>IGEL OS 12.6.0 released 2025-02-10.</description>
+    <description>Highlights: VNC Viewer moved out of the base system; Zoom SSO without a full browser</description>
   </item>
   <item>
     <title>IGEL UMS 12.06.120</title>
@@ -489,19 +489,19 @@
   </item>
   <item>
     <title>IGEL UMS 12.06.100</title>
-    <link>https://igel.graa.dev/timeline.html#ums-12.06.100</link>
+    <link>https://igel.graa.dev/#ums-12.06.100</link>
     <guid isPermaLink="false">ums-12.06.100</guid>
     <category>IGEL UMS</category>
     <pubDate>Thu, 24 Oct 2024 00:00:00 +0000</pubDate>
-    <description>IGEL UMS 12.06.100 released 2024-10-24.</description>
+    <description>Highlights: Clean up expired or duplicate licenses; SSH key authentication for Cloud Gateway maintenance</description>
   </item>
   <item>
     <title>IGEL OS 12.5.0</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.5.0</link>
+    <link>https://igel.graa.dev/#os-12.5.0</link>
     <guid isPermaLink="false">os-12.5.0</guid>
     <category>IGEL OS</category>
     <pubDate>Fri, 20 Sep 2024 00:00:00 +0000</pubDate>
-    <description>IGEL OS 12.5.0 released 2024-09-20.</description>
+    <description>Highlights: Pair input devices when no keyboard or mouse is detected; Enter a custom pairing PIN from the tray</description>
   </item>
   <item>
     <title>IGEL UMS 12.05.130</title>
@@ -545,11 +545,11 @@
   </item>
   <item>
     <title>IGEL UMS 12.05.100</title>
-    <link>https://igel.graa.dev/timeline.html#ums-12.05.100</link>
+    <link>https://igel.graa.dev/#ums-12.05.100</link>
     <guid isPermaLink="false">ums-12.05.100</guid>
     <category>IGEL UMS</category>
     <pubDate>Mon, 15 Jul 2024 00:00:00 +0000</pubDate>
-    <description>IGEL UMS 12.05.100 released 2024-07-15.</description>
+    <description>Highlights: Restart a Cloud Gateway service from UMS; Manage template keys through IMI</description>
   </item>
   <item>
     <title>IGEL OS 12.4.1 PR 1</title>
@@ -577,11 +577,11 @@
   </item>
   <item>
     <title>IGEL OS 12.4.0</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.4.0</link>
+    <link>https://igel.graa.dev/#os-12.4.0</link>
     <guid isPermaLink="false">os-12.4.0</guid>
     <category>IGEL OS</category>
     <pubDate>Wed, 24 Apr 2024 00:00:00 +0000</pubDate>
-    <description>IGEL OS 12.4.0 released 2024-04-24.</description>
+    <description>Highlights: Automatic monitor detection in Xorg; Kernel boot parameters for input troubleshooting</description>
   </item>
   <item>
     <title>IGEL UMS 12.04.110</title>
@@ -593,11 +593,11 @@
   </item>
   <item>
     <title>IGEL UMS 12.04.100</title>
-    <link>https://igel.graa.dev/timeline.html#ums-12.04.100</link>
+    <link>https://igel.graa.dev/#ums-12.04.100</link>
     <guid isPermaLink="false">ums-12.04.100</guid>
     <category>IGEL UMS</category>
     <pubDate>Tue, 09 Apr 2024 00:00:00 +0000</pubDate>
-    <description>IGEL UMS 12.04.100 released 2024-04-09.</description>
+    <description>Highlights: Manage web certificates from the CLI; Use Advanced Searches as job targets</description>
   </item>
   <item>
     <title>IGEL OS 12.3.2</title>
@@ -625,11 +625,11 @@
   </item>
   <item>
     <title>IGEL OS 12.3.0</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.3.0</link>
+    <link>https://igel.graa.dev/#os-12.3.0</link>
     <guid isPermaLink="false">os-12.3.0</guid>
     <category>IGEL OS</category>
     <pubDate>Tue, 19 Dec 2023 00:00:00 +0000</pubDate>
-    <description>IGEL OS 12.3.0 released 2023-12-19.</description>
+    <description>Highlights: OpenID Connect identity providers; Mouse and touchpad controls in the tray</description>
   </item>
   <item>
     <title>IGEL OS 12.2.2 PR 2</title>
@@ -641,11 +641,11 @@
   </item>
   <item>
     <title>IGEL UMS 12.03.100</title>
-    <link>https://igel.graa.dev/timeline.html#ums-12.03.100</link>
+    <link>https://igel.graa.dev/#ums-12.03.100</link>
     <guid isPermaLink="false">ums-12.03.100</guid>
     <category>IGEL UMS</category>
     <pubDate>Wed, 13 Dec 2023 00:00:00 +0000</pubDate>
-    <description>IGEL UMS 12.03.100 released 2023-12-13.</description>
+    <description>Highlights: Separate logs for security events; Schedule OS 12 device commands as jobs</description>
   </item>
   <item>
     <title>IGEL OS 12.2.2</title>
@@ -681,11 +681,11 @@
   </item>
   <item>
     <title>IGEL OS 12.2.0</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.2.0</link>
+    <link>https://igel.graa.dev/#os-12.2.0</link>
     <guid isPermaLink="false">os-12.2.0</guid>
     <category>IGEL OS</category>
     <pubDate>Mon, 11 Sep 2023 00:00:00 +0000</pubDate>
-    <description>IGEL OS 12.2.0 released 2023-09-11.</description>
+    <description>Highlights: Left-handed touchpad configuration; Debug logging for single sign-on</description>
   </item>
   <item>
     <title>IGEL UMS 12.02.110</title>
@@ -697,11 +697,11 @@
   </item>
   <item>
     <title>IGEL UMS 12.02.100</title>
-    <link>https://igel.graa.dev/timeline.html#ums-12.02.100</link>
+    <link>https://igel.graa.dev/#ums-12.02.100</link>
     <guid isPermaLink="false">ums-12.02.100</guid>
     <category>IGEL UMS</category>
     <pubDate>Mon, 31 Jul 2023 00:00:00 +0000</pubDate>
-    <description>IGEL UMS 12.02.100 released 2023-07-31.</description>
+    <description>Highlights: Move OS 12 profiles between UMS installations; Older UMS hosts and databases dropped</description>
   </item>
   <item>
     <title>IGEL OS 12.1.140</title>
@@ -721,11 +721,11 @@
   </item>
   <item>
     <title>IGEL UMS 12.01.110</title>
-    <link>https://igel.graa.dev/timeline.html#ums-12.01.110</link>
+    <link>https://igel.graa.dev/#ums-12.01.110</link>
     <guid isPermaLink="false">ums-12.01.110</guid>
     <category>IGEL UMS</category>
     <pubDate>Tue, 18 Apr 2023 00:00:00 +0000</pubDate>
-    <description>IGEL UMS 12.01.110 released 2023-04-18.</description>
+    <description>Highlights: Identify the connector serving an OS 12 device; Assign third-party apps through profiles</description>
   </item>
   <item>
     <title>IGEL OS 12.1.110</title>
@@ -737,11 +737,11 @@
   </item>
   <item>
     <title>IGEL OS 12.1.100</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.1.100</link>
+    <link>https://igel.graa.dev/#os-12.1.100</link>
     <guid isPermaLink="false">os-12.1.100</guid>
     <category>IGEL OS</category>
     <pubDate>Tue, 28 Feb 2023 00:00:00 +0000</pubDate>
-    <description>IGEL OS 12.1.100 released 2023-02-28.</description>
+    <description>Highlights: See UMS connection status in the tray; Battery status and CPU power plan controls</description>
   </item>
   <item>
     <title>IGEL OS 12.0.910</title>
@@ -753,11 +753,11 @@
   </item>
   <item>
     <title>IGEL OS 12.0.900</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.0.900</link>
+    <link>https://igel.graa.dev/#os-12.0.900</link>
     <guid isPermaLink="false">os-12.0.900</guid>
     <category>IGEL OS</category>
     <pubDate>Wed, 23 Nov 2022 00:00:00 +0000</pubDate>
-    <description>IGEL OS 12.0.900 released 2022-11-23.</description>
+    <description>Highlights: Cloud identity provider sign-in; Fallback configuration for extra Ethernet interfaces</description>
   </item>
 </channel>
 </rss>

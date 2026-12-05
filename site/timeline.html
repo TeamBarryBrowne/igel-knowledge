@@ -83,10 +83,12 @@
     <h1><span class="g">IGEL Knowledge</span>: release timeline</h1>
     <p>Every IGEL OS 12 and UMS 12 release since late 2022, one year at a time. Glowing releases have a feature slideshow.</p>
   </div>
+  <div class="header-tools"><button class="search-btn" id="searchBtn" aria-label="Search (press /)">🔎 Search <kbd>/</kbd></button><button class="theme-btn" id="themeBtn">☀️ Light</button><nav class="header-resources" aria-label="Developer resources"><a href="feed.xml" title="RSS feed">RSS</a><a href="feed.json" title="JSON Feed">JSON</a><a href="api.html" title="API documentation">API</a></nav></div>
   <nav class="feeds">
     <a href="issues.html"><span aria-hidden="true">🔎</span> Issue search</a>
-    <a href="index.html">✨ Highlights</a><a href="timeline.html" class="here">🗓️ Timeline</a><a href="support.html">🛟 Support</a>
-    <button class="search-btn" id="searchBtn" aria-label="Search (press /)">🔎 Search <kbd>/</kbd></button><button class="theme-btn" id="themeBtn">☀️ Light</button>
+    <a href="index.html">✨ Highlights</a><a href="features.html"><span aria-hidden="true">🧩</span> All features</a><a href="timeline.html" class="here">🗓️ Timeline</a><a href="support.html">🛟 Support</a>
+    <a href="upgrades.html">⬆️ Upgrades</a>
+    <a href="trivia.html">🦔 Trivia &amp; quiz</a>
   </nav>
 </header>
 
@@ -120,10 +122,11 @@
   <div class="stats" id="stats"></div>
   <div id="years"></div>
 </div>
-<footer>OS dates are App Portal build dates. UMS dates are from the IGEL KB, with 12.06.120 corrected from 2024-01-16 to 2025-01-16. Not affiliated with IGEL Technology. Press / to search.<br><a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md">IGEL Knowledge v0.6.0</a> · data generated <span id="gen"></span> · <a href="https://github.com/erikgraa/igel-knowledge">source</a>
-<nav class="footer-tools" aria-label="API and feeds"><a href="api.html" aria-label="API documentation" title="API documentation"><span aria-hidden="true">&#9881;</span></a><a href="feed.xml" aria-label="RSS feed" title="RSS feed"><span aria-hidden="true">&#128225;</span></a><a href="feed.json" aria-label="JSON Feed" title="JSON Feed"><span aria-hidden="true">&#129534;</span></a></nav></footer>
+<footer>OS dates are App Portal build dates. UMS dates are from the IGEL KB, with 12.06.120 corrected from 2024-01-16 to 2025-01-16. Not affiliated with IGEL Technology. Press / to search.<br><a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md">IGEL Knowledge v0.7.0</a> · <span id="gen"></span> · <a class="repo-source" href="https://github.com/erikgraa/igel-knowledge">Source: https://github.com/erikgraa/igel-knowledge</a>
+<nav class="footer-tools" aria-label="Resources"><a href="https://blog.graa.dev" aria-label="Erik's blog" title="Erik's blog"><span aria-hidden="true">&#9997;</span></a></nav></footer>
 
 <script src="data.js"></script>
+<script src="freshness.js"></script>
 <script src="search.js"></script>
 <script src="timeline.js"></script>
 </body>

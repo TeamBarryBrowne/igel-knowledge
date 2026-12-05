@@ -7,9 +7,9 @@
     {
       "id": "os-12.11.0",
       "title": "IGEL OS 12.11.0",
-      "url": "https://igel.graa.dev/timeline.html#os-12.11.0",
+      "url": "https://igel.graa.dev/#os-12.11.0",
       "external_url": "https://app.igel.com/app/base_system/12.11.0/history",
-      "content_text": "IGEL OS 12.11.0 released 2026-12-03.",
+      "content_text": "Highlights: Debian 13 base with an app compatibility layer; Onboard replaces the Florence on-screen keyboard; USB FIDO2 keys for Entra ID sign-in",
       "date_published": "2026-12-03T00:00:00Z",
       "tags": [
         "os",
@@ -45,7 +45,7 @@
       "title": "IGEL UMS 12.15.100",
       "url": "https://igel.graa.dev/#ums-12.15.100",
       "external_url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-15-100",
-      "content_text": "Highlights: Secure Terminal in the browser; IGEL Managed Hypervisor VM operations; Admin settings as configuration; Quick Search, FIPS badges & new navigation",
+      "content_text": "Highlights: Secure Terminal in the browser; IGEL Managed Hypervisor VM operations; Admin settings as configuration; Quick Search, FIPS badges & new navigation; Conflicting Windows Server 2019 support notes",
       "date_published": "2026-11-16T00:00:00Z",
       "tags": [
         "ums",
@@ -177,9 +177,9 @@
     {
       "id": "os-12.8.4",
       "title": "IGEL OS 12.8.4 LTS",
-      "url": "https://igel.graa.dev/timeline.html#os-12.8.4",
+      "url": "https://igel.graa.dev/#os-12.8.4",
       "external_url": "https://app.igel.com/app/base_system/12.8.4/history",
-      "content_text": "IGEL OS 12.8.4 LTS released 2026-09-29.",
+      "content_text": "Highlights: Wake daisy-chained DisplayPort monitors; Choose what happens when a smartcard is removed",
       "date_published": "2026-09-29T00:00:00Z",
       "tags": [
         "os",
@@ -517,9 +517,9 @@
     {
       "id": "ums-12.09.100",
       "title": "IGEL UMS 12.09.100",
-      "url": "https://igel.graa.dev/timeline.html#ums-12.09.100",
+      "url": "https://igel.graa.dev/#ums-12.09.100",
       "external_url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-09-100",
-      "content_text": "IGEL UMS 12.09.100 released 2025-08-26.",
+      "content_text": "Highlights: UMS proxies client certificate requests over EST; Inspect and register licenses from the CLI",
       "date_published": "2025-08-26T00:00:00Z",
       "tags": [
         "ums",
@@ -589,9 +589,9 @@
     {
       "id": "os-12.7.0",
       "title": "IGEL OS 12.7.0",
-      "url": "https://igel.graa.dev/timeline.html#os-12.7.0",
+      "url": "https://igel.graa.dev/#os-12.7.0",
       "external_url": "https://app.igel.com/app/base_system/12.7.0/history",
-      "content_text": "IGEL OS 12.7.0 released 2025-06-04.",
+      "content_text": "Highlights: Evince moves out of the base system; Kernel modules must be signed",
       "date_published": "2025-06-04T00:00:00Z",
       "tags": [
         "os",
@@ -601,9 +601,9 @@
     {
       "id": "ums-12.08.100",
       "title": "IGEL UMS 12.08.100",
-      "url": "https://igel.graa.dev/timeline.html#ums-12.08.100",
+      "url": "https://igel.graa.dev/#ums-12.08.100",
       "external_url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-08-100",
-      "content_text": "IGEL UMS 12.08.100 released 2025-05-27.",
+      "content_text": "Highlights: Cloud identity sign-in for UMS Console and Web App; Asset Inventory Tracker for OS 12",
       "date_published": "2025-05-27T00:00:00Z",
       "tags": [
         "ums",
@@ -649,9 +649,9 @@
     {
       "id": "ums-12.07.100",
       "title": "IGEL UMS 12.07.100",
-      "url": "https://igel.graa.dev/timeline.html#ums-12.07.100",
+      "url": "https://igel.graa.dev/#ums-12.07.100",
       "external_url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-07-100",
-      "content_text": "IGEL UMS 12.07.100 released 2025-03-06.",
+      "content_text": "Highlights: Use UMS as an identity broker for OS 12; Manage virtual machines on IGEL devices",
       "date_published": "2025-03-06T00:00:00Z",
       "tags": [
         "ums",
@@ -673,9 +673,9 @@
     {
       "id": "os-12.6.0",
       "title": "IGEL OS 12.6.0",
-      "url": "https://igel.graa.dev/timeline.html#os-12.6.0",
+      "url": "https://igel.graa.dev/#os-12.6.0",
       "external_url": "https://app.igel.com/app/base_system/12.6.0/history",
-      "content_text": "IGEL OS 12.6.0 released 2025-02-10.",
+      "content_text": "Highlights: VNC Viewer moved out of the base system; Zoom SSO without a full browser",
       "date_published": "2025-02-10T00:00:00Z",
       "tags": [
         "os",
@@ -733,9 +733,9 @@
     {
       "id": "ums-12.06.100",
       "title": "IGEL UMS 12.06.100",
-      "url": "https://igel.graa.dev/timeline.html#ums-12.06.100",
+      "url": "https://igel.graa.dev/#ums-12.06.100",
       "external_url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-06-100",
-      "content_text": "IGEL UMS 12.06.100 released 2024-10-24.",
+      "content_text": "Highlights: Clean up expired or duplicate licenses; SSH key authentication for Cloud Gateway maintenance",
       "date_published": "2024-10-24T00:00:00Z",
       "tags": [
         "ums",
@@ -745,9 +745,9 @@
     {
       "id": "os-12.5.0",
       "title": "IGEL OS 12.5.0",
-      "url": "https://igel.graa.dev/timeline.html#os-12.5.0",
+      "url": "https://igel.graa.dev/#os-12.5.0",
       "external_url": "https://app.igel.com/app/base_system/12.5.0/history",
-      "content_text": "IGEL OS 12.5.0 released 2024-09-20.",
+      "content_text": "Highlights: Pair input devices when no keyboard or mouse is detected; Enter a custom pairing PIN from the tray",
       "date_published": "2024-09-20T00:00:00Z",
       "tags": [
         "os",
@@ -817,9 +817,9 @@
     {
       "id": "ums-12.05.100",
       "title": "IGEL UMS 12.05.100",
-      "url": "https://igel.graa.dev/timeline.html#ums-12.05.100",
+      "url": "https://igel.graa.dev/#ums-12.05.100",
       "external_url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-05-100",
-      "content_text": "IGEL UMS 12.05.100 released 2024-07-15.",
+      "content_text": "Highlights: Restart a Cloud Gateway service from UMS; Manage template keys through IMI",
       "date_published": "2024-07-15T00:00:00Z",
       "tags": [
         "ums",
@@ -865,9 +865,9 @@
     {
       "id": "os-12.4.0",
       "title": "IGEL OS 12.4.0",
-      "url": "https://igel.graa.dev/timeline.html#os-12.4.0",
+      "url": "https://igel.graa.dev/#os-12.4.0",
       "external_url": "https://app.igel.com/app/base_system/12.4.0/history",
-      "content_text": "IGEL OS 12.4.0 released 2024-04-24.",
+      "content_text": "Highlights: Automatic monitor detection in Xorg; Kernel boot parameters for input troubleshooting",
       "date_published": "2024-04-24T00:00:00Z",
       "tags": [
         "os",
@@ -889,9 +889,9 @@
     {
       "id": "ums-12.04.100",
       "title": "IGEL UMS 12.04.100",
-      "url": "https://igel.graa.dev/timeline.html#ums-12.04.100",
+      "url": "https://igel.graa.dev/#ums-12.04.100",
       "external_url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-04-100",
-      "content_text": "IGEL UMS 12.04.100 released 2024-04-09.",
+      "content_text": "Highlights: Manage web certificates from the CLI; Use Advanced Searches as job targets",
       "date_published": "2024-04-09T00:00:00Z",
       "tags": [
         "ums",
@@ -937,9 +937,9 @@
     {
       "id": "os-12.3.0",
       "title": "IGEL OS 12.3.0",
-      "url": "https://igel.graa.dev/timeline.html#os-12.3.0",
+      "url": "https://igel.graa.dev/#os-12.3.0",
       "external_url": "https://app.igel.com/app/base_system/12.3.0/history",
-      "content_text": "IGEL OS 12.3.0 released 2023-12-19.",
+      "content_text": "Highlights: OpenID Connect identity providers; Mouse and touchpad controls in the tray",
       "date_published": "2023-12-19T00:00:00Z",
       "tags": [
         "os",
@@ -961,9 +961,9 @@
     {
       "id": "ums-12.03.100",
       "title": "IGEL UMS 12.03.100",
-      "url": "https://igel.graa.dev/timeline.html#ums-12.03.100",
+      "url": "https://igel.graa.dev/#ums-12.03.100",
       "external_url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-03-100",
-      "content_text": "IGEL UMS 12.03.100 released 2023-12-13.",
+      "content_text": "Highlights: Separate logs for security events; Schedule OS 12 device commands as jobs",
       "date_published": "2023-12-13T00:00:00Z",
       "tags": [
         "ums",
@@ -1021,9 +1021,9 @@
     {
       "id": "os-12.2.0",
       "title": "IGEL OS 12.2.0",
-      "url": "https://igel.graa.dev/timeline.html#os-12.2.0",
+      "url": "https://igel.graa.dev/#os-12.2.0",
       "external_url": "https://app.igel.com/app/base_system/12.2.0/history",
-      "content_text": "IGEL OS 12.2.0 released 2023-09-11.",
+      "content_text": "Highlights: Left-handed touchpad configuration; Debug logging for single sign-on",
       "date_published": "2023-09-11T00:00:00Z",
       "tags": [
         "os",
@@ -1045,9 +1045,9 @@
     {
       "id": "ums-12.02.100",
       "title": "IGEL UMS 12.02.100",
-      "url": "https://igel.graa.dev/timeline.html#ums-12.02.100",
+      "url": "https://igel.graa.dev/#ums-12.02.100",
       "external_url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-02-100",
-      "content_text": "IGEL UMS 12.02.100 released 2023-07-31.",
+      "content_text": "Highlights: Move OS 12 profiles between UMS installations; Older UMS hosts and databases dropped",
       "date_published": "2023-07-31T00:00:00Z",
       "tags": [
         "ums",
@@ -1081,9 +1081,9 @@
     {
       "id": "ums-12.01.110",
       "title": "IGEL UMS 12.01.110",
-      "url": "https://igel.graa.dev/timeline.html#ums-12.01.110",
+      "url": "https://igel.graa.dev/#ums-12.01.110",
       "external_url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-01-110",
-      "content_text": "IGEL UMS 12.01.110 released 2023-04-18.",
+      "content_text": "Highlights: Identify the connector serving an OS 12 device; Assign third-party apps through profiles",
       "date_published": "2023-04-18T00:00:00Z",
       "tags": [
         "ums",
@@ -1105,9 +1105,9 @@
     {
       "id": "os-12.1.100",
       "title": "IGEL OS 12.1.100",
-      "url": "https://igel.graa.dev/timeline.html#os-12.1.100",
+      "url": "https://igel.graa.dev/#os-12.1.100",
       "external_url": "https://app.igel.com/app/base_system/12.1.100%2B1/history",
-      "content_text": "IGEL OS 12.1.100 released 2023-02-28.",
+      "content_text": "Highlights: See UMS connection status in the tray; Battery status and CPU power plan controls",
       "date_published": "2023-02-28T00:00:00Z",
       "tags": [
         "os",
@@ -1129,9 +1129,9 @@
     {
       "id": "os-12.0.900",
       "title": "IGEL OS 12.0.900",
-      "url": "https://igel.graa.dev/timeline.html#os-12.0.900",
+      "url": "https://igel.graa.dev/#os-12.0.900",
       "external_url": "https://app.igel.com/app/base_system/12.0.900%2B3/history",
-      "content_text": "IGEL OS 12.0.900 released 2022-11-23.",
+      "content_text": "Highlights: Cloud identity provider sign-in; Fallback configuration for extra Ethernet interfaces",
       "date_published": "2022-11-23T00:00:00Z",
       "tags": [
         "os",
