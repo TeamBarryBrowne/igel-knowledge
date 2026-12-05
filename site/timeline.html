@@ -109,16 +109,20 @@
 </header>
 
 <div class="wrap">
+  <nav class="subpages kb-chips" data-section="timeline" aria-label="Timeline pages">
+    <a class="chip" href="timeline.html">Release timeline</a>
+    <a class="chip" href="timeline.html?view=cves">Documented CVE fixes per release</a>
+  </nav>
   <div class="filters" id="filters">
     <button class="chip active" data-f="all">All releases</button>
     <button class="chip" data-f="os">IGEL OS 12</button>
     <button class="chip" data-f="ums">UMS 12</button>
-    <label class="toggle"><input type="checkbox" id="supp"> 🛟 support status</label>
-    <label class="toggle"><input type="checkbox" id="hotfix"> expand hotfix (PR) builds</label>
+    <label data-views="default" class="toggle"><input type="checkbox" id="supp"> 🛟 support status</label>
+    <label data-views="default" class="toggle"><input type="checkbox" id="hotfix"> expand hotfix (PR) builds</label>
   </div>
 
   <div class="ybar" id="ybar" role="tablist" aria-label="Year"></div>
-  <div class="tl" id="tl">
+  <div data-views="default" class="tl" id="tl">
     <div id="lanes"></div>
     <div class="tl-axis" id="axis"></div>
     <div class="tl-legend">
@@ -135,14 +139,14 @@
     <div class="tl-tip" id="tip"></div>
   </div>
 
-  <div class="stats" id="stats"></div>
-  <section class="cve-chart" id="cve-chart" aria-labelledby="cve-title">
+  <div data-views="default" class="stats" id="stats"></div>
+  <section data-views="cves" class="cve-chart" id="cve-chart" aria-labelledby="cve-title">
     <h2 id="cve-title">Documented CVE fixes per release</h2>
     <p>Each tile is one build, newest first. Darker orange means more distinct CVEs named in its fix notes, across all severities. Select a count to see the fixes. Zero means no CVE IDs were indexed.</p>
     <div class="cve-key" id="cveKey"></div>
     <div id="cveBuilds"></div>
   </section>
-  <div id="years"></div>
+  <div data-views="default" id="years"></div>
 </div>
 <footer>OS dates are App Portal build dates. UMS dates are from the IGEL KB, with 12.06.120 corrected from 2024-01-16 to 2025-01-16. Not affiliated with IGEL Technology. Press / to search.<br><a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md" target="_blank" rel="noopener">IGEL Knowledge v0.7.0</a> · <span id="gen"></span> · <a class="repo-source" href="https://github.com/erikgraa/igel-knowledge" target="_blank" rel="noopener">https://github.com/erikgraa/igel-knowledge</a>
 <nav class="footer-tools" aria-label="Resources"><span class="footer-blog"><span aria-hidden="true">&#9997;</span><a class="blog-link" href="https://blog.graa.dev" target="_blank" rel="noopener" title="Erik's blog">blog.graa.dev</a></span></nav></footer>
@@ -152,6 +156,7 @@
 <script src="search.js"></script>
 <script src="urgency.js"></script>
 <script src="lesser-highlights.js"></script>
+<script src="subpages.js"></script>
 <script src="timeline.js"></script>
 </body>
 </html>

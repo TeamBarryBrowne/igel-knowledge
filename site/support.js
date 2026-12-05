@@ -83,7 +83,7 @@ function render(){
 
 $('filters').addEventListener('click', e => {
   const b = e.target.closest('.chip'); if (!b) return;
-  filter = b.dataset.f; history.replaceState(null, '', filter==='all' ? location.pathname : '#'+filter); render();
+  filter = b.dataset.f; history.replaceState(null, '', location.pathname+location.search+(filter==='all'?'':'#'+filter)); render();
 });
 $('olderLines').onclick = () => { showOlder = !showOlder; render(); };
 addEventListener('hashchange', () => {
@@ -178,7 +178,7 @@ async function loadEnvironments(){
     $('envPickers').hidden = false; draw();
   } catch (error) { host.textContent = `Could not load the UMS environment matrix: ${error.message}`; }
 }
-loadEnvironments();
+if (!$('environments').classList.contains('inactive-view')) loadEnvironments();
 const target = location.hash.length > 4 && document.getElementById(location.hash.slice(1));
 if (target) { target.scrollIntoView({block:'center'}); target.style.outline = '2px solid var(--accent)'; }
 })();

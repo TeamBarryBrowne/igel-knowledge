@@ -73,15 +73,20 @@
 </header>
 
 <div class="wrap">
-  <div class="filters" id="filters">
+  <nav class="subpages kb-chips" data-section="support" aria-label="Support pages">
+    <a class="chip" href="support.html">Product generations &amp; policy</a>
+    <a class="chip" href="support.html?view=environments">UMS supported environments</a>
+    <a class="chip" href="support.html?view=lines">Release lines</a>
+  </nav>
+  <div data-views="default lines" class="filters" id="filters">
     <button class="chip active" data-f="all">All products</button>
     <button class="chip" data-f="os">IGEL OS</button>
     <button class="chip" data-f="ums">UMS</button>
   </div>
 
-  <div class="sect">Product generations</div>
-  <div class="gens" id="gens"></div>
-  <section id="environments">
+  <div data-views="default" class="sect">Product generations</div>
+  <div data-views="default" class="gens" id="gens"></div>
+  <section data-views="environments" id="environments">
     <h2 class="sect">UMS supported environments</h2>
     <p>Start with the latest UMS build, or choose a second build to compare. A difference in the notes is not proof that support was added or removed. <strong>Recommended</strong> is this guide’s pick for a new Windows host: the newest Windows Server listed for that build, not an IGEL endorsement.</p>
     <div id="envPickers" class="product-ums" hidden>
@@ -91,17 +96,19 @@
     <div id="envMatrix" class="env-matrix">Loading environment data…</div>
   </section>
 
+  <div data-views="lines">
   <div class="sect" id="release-lines">Release lines</div>
   <div class="legend" id="legend"></div>
   <div class="tbl" id="lines"></div>
   <button class="chip" type="button" id="olderLines" aria-expanded="false" aria-controls="lines" hidden>Show older release lines</button>
 
-  <div class="sect">What IGEL promises</div>
-  <div class="policy">
+  </div>
+  <div data-views="default" class="sect">What IGEL promises</div>
+  <div data-views="default" class="policy">
     <div class="panel"><ul id="rules"></ul></div>
     <div class="panel" id="src" style="font-size:13px"></div>
   </div>
-  <section id="compatibility" hidden><h2 class="sect">Platform compatibility changes</h2>
+  <section data-views="lines" id="compatibility" hidden><h2 class="sect">Platform compatibility changes</h2>
     <p>Selected changes from release notes, newest first.</p>
     <ol id="platformChanges" class="compat-track"></ol>
   </section>
@@ -112,6 +119,7 @@
 <script src="data.js"></script>
 <script src="freshness.js"></script>
 <script src="search.js"></script>
+<script src="subpages.js"></script>
 <script src="support.js"></script>
 </body>
 </html>
