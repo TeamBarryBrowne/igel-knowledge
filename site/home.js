@@ -17,7 +17,10 @@ const stackIcons = [
   [/angular|spring boot/i, '🧩']
 ];
 const stackIcon = item => stackIcons.find(([pattern]) => pattern.test(item))?.[1] || '📦';
-let filter = 'all', cur = featured[0], idx = 0;
+const params = new URLSearchParams(location.search);
+const isFeatured = params.get('view')==='featured';
+const product = params.get('product');
+let filter = Object.hasOwn(NAME,product) && (isFeatured || product!=='icg') ? product : 'all', cur = featured[0], idx = 0;
 const STATUS = {current:'Current', lts:'LTS', maintained:'Maintained', superseded:'Superseded', supported:'Supported', ending:'Ending', ended:'Ended'};
 const pill = s => `<span class="pill ${s}" title="Support status (derived, see Support page)">${STATUS[s]}</span>`;
 const lineOf = r => support.lines.find(L => L.product===r.product && L.line===r.version.split('.').slice(0,2).map(Number).join('.'));
@@ -37,19 +40,48 @@ function renderLatest(){
     .filter(([k]) => latest[k] && (filter==='all' || k.startsWith(filter)));
   $('latest').innerHTML = cards.map(([k,title]) => {
     const r = byId[latest[k]], p = r.product;
-    const feat = featured.find(f => f.product===p && r.version.startsWith(f.version.split('.').slice(0,2).join('.')+'.'));
-    const href = featured.some(f => f.id===r.id) ? `#${r.id}` : r.url;
-    return `<a class="lcard ${p}" href="${esc(href)}"${href.startsWith('#')?'':' target="_blank" rel="noopener"'}>
+    const estimatedEnd = k==='osLts' && lineOf(r)?.eos;
+    const important = ['critical','recommended'].includes(r.urgency.level);
+    const maintenance = p==='ums' && r.kind==='patch' && !important;
+    const deck = featured.find(f => f.id===r.id) || featured.find(f =>
+      f.product===p && (p!=='os' || byId[f.id].lts===r.lts));
+    const href = `index.html?view=featured&product=${p}${deck?'#'+deck.id:''}`;
+    return `<a class="lcard ${p}" href="${esc(href)}">
       <span class="badge latest">${k==='osLts'?'LATEST LTS':'LATEST'}</span>
       <small>${title}</small><b>${esc(r.label)}</b>
-      <span class="meta">${fmt(r.date)} · ${KIND[r.kind]}</span>
-      ${['critical','recommended'].includes(r.urgency.level) ? `<span class="update-guidance"><span class="urgency-pill urgency-${esc(r.urgency.level)}">Important update</span></span>` : ''}
-      ${k==='osLts' && lineOf(r).eos ? `<span class="meta">LTS est. end ${fmt(lineOf(r).eos)}</span>` : ''}
-      ${k!=='osLts' && feat && feat.id!==r.id ? `<span class="meta">highlights: ${NAME[p]} ${feat.version}</span>` : ''}
+      <span class="meta">${fmt(r.date)}${maintenance?'':' · '+KIND[r.kind]}</span>
+      ${maintenance ? '<span class="pill release-box">Maintenance</span>' : ''}
+      ${important ? `<span class="update-guidance"><span class="urgency-pill urgency-${esc(r.urgency.level)}">Important update</span></span>` : ''}
+      ${estimatedEnd ? `<span class="pill lts release-box">Est. LTS end: <time datetime="${esc(estimatedEnd)}">${fmt(estimatedEnd)}</time></span>` : ''}
     </a>`;
   }).join('');
   $('latest').previousElementSibling.hidden = !cards.length;
 }
+
+function syncFilters(){
+  $('filters').querySelectorAll('.chip').forEach(b=>b.classList.toggle('active',b.dataset.f===filter));
+  for (const a of document.querySelectorAll('.subpages a')) {
+    const url = new URL(a.href);
+    if (filter==='all' || (filter==='icg' && !url.searchParams.has('view'))) url.searchParams.delete('product');
+    else url.searchParams.set('product',filter);
+    a.href=url.href;
+  }
+}
+syncFilters();
+renderAlerts();
+$('filters').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  filter = b.dataset.f;
+  syncFilters(); renderAlerts();
+  const url=new URL(location.href);
+  if (filter==='all') url.searchParams.delete('product'); else url.searchParams.set('product',filter);
+  history.replaceState(null,'',url);
+  if (!isFeatured) return renderLatest();
+  showOlder = false;
+  if (filter!=='all' && cur.product!==filter) return select(featured.find(f => f.product===filter));
+  renderGroups();
+});
+if (!isFeatured) { renderLatest(); return; }
 
 /* ---------- featured groups ---------- */
 let showOlder = false;
@@ -149,16 +181,6 @@ document.addEventListener('keydown', e => {
   if (e.key==='ArrowLeft') go(idx-1); if (e.key==='ArrowRight') go(idx+1);
 });
 
-$('filters').addEventListener('click', e => {
-  const b = e.target.closest('.chip'); if (!b) return;
-  filter = b.dataset.f;
-  showOlder = false;
-  $('filters').querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c===b));
-  renderLatest(); renderAlerts();
-  if (filter!=='all' && cur.product!==filter) return select(featured.find(f => f.product===filter));
-  renderGroups();
-});
-
 // Deep links: #<release-id> or #<release-id>/<slide>
 function fromHash(){
   const [id, n] = decodeURIComponent(location.hash.slice(1)).split('/');
@@ -187,6 +209,5 @@ fetch('api/security-highlights.json').then(r => {
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   return r.json();
 }).then(data => { security = data; renderSecurity(); }).catch(error => console.error('Security highlights unavailable:', error));
-renderLatest(); renderAlerts();
-if (!fromHash()) select(featured[0]);
+if (!fromHash()) select(featured.find(f=>filter==='all' || f.product===filter));
 })();

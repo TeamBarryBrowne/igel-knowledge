@@ -5,7 +5,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-- Split Upgrades, Support and Timeline into focused views with consistent navigation. The release timeline and CVE heatmap share product and year filters.
+- Added per-build documented fix counts to the release timeline and All features. Each badge opens the matching IGEL OS or UMS fixes in issue search.
+
+- Split Highlights, Upgrades, Support and Timeline into focused views with consistent navigation. Highlights separates latest releases from featured slideshows; the release timeline and CVE heatmap share product and year filters.
 - Added derived update urgency for OS and UMS releases and a comparison of documented changes from an installed build to the latest on its track.
 - Added a release timeline heatmap of documented CVE fixes, with links to the underlying notes and a coverage explanation when no CVE IDs are indexed.
 - Replaced header resource labels with accessible icons, displayed the blog URL in the footer, and made external source links open in a new tab.

@@ -8,6 +8,7 @@ The "generated" timestamp only changes when the content changes, so rebuilding
 unchanged data produces no diff.
 """
 import argparse, hashlib, json, os, re, html, sys
+from collections import Counter
 from datetime import datetime, timezone
 from email.utils import format_datetime
 from pathlib import Path
@@ -187,14 +188,22 @@ for L in lines.values():
 ratings = json.loads((SITE / "api" / "security-highlights.json").read_text(encoding="utf-8"))["ratings"]
 exploited = set(load("exploited-cves.json")["cves"])
 fixes_by_build = {}
+documented_fixes = Counter()
 for issue in issue_snapshot["issues"]:
     if issue["kind"] == "fixed":
+        documented_fixes.update(set(issue["releases"]))
         for rid in issue["releases"]:
             if rid not in issue.get("archivedSources", {}):
                 fixes_by_build.setdefault(rid, []).append(issue)
 precautions = {f["id"] for f in featured if f.get("upgradeNotes")}
 for r in releases:
     L = lines[line_of(r)]
+    r["documentedFixCount"] = documented_fixes[r["id"]]
+    # A selected highlight can quote just the first sentence of an indexed fix.
+    fix_texts = [i["text"].replace("`", "") for i in fixes_by_build.get(r["id"], [])]
+    for highlight in r["lesserHighlights"]:
+        if any(text.startswith(highlight["text"]) for text in fix_texts):
+            highlight["documentedFix"] = True
     r["support"] = {"line": L["line"], "status": L["status"]} | ({"eos": L["eos"]} if "eos" in L else {})
     scores = [ratings[c]["score"] for c in r["security"]["cves"] if c in ratings]
     r["security"]["severityCounts"] = {

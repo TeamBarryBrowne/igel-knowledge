@@ -4,7 +4,10 @@
   const viewOf = url => url.searchParams.get('view') || '';
   const current = new URL(location.href);
   const legacyView = hash => {
-    if (nav.dataset.section === 'support') {
+    if (nav.dataset.section === 'highlights') {
+      if (hash === 'latest') return '';
+      if (window.IGEL.featured.some(f => f.id === hash.split('/')[0])) return 'featured';
+    } else if (nav.dataset.section === 'support') {
       if (hash === 'environments') return 'environments';
       if (['release-lines','compatibility'].includes(hash) || /^(os|ums)-/.test(hash)) return 'lines';
     } else if (nav.dataset.section === 'upgrades') {
