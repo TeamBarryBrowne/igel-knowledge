@@ -5,6 +5,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+- Added a release timeline heatmap of documented CVE fixes, with links to the underlying notes and a coverage explanation when no CVE IDs are indexed.
+- Replaced header resource labels with accessible icons, displayed the blog URL in the footer, and made external source links open in a new tab.
+
 ## [0.7.0] - 2026-12-05
 
 ### Changed

@@ -31,7 +31,7 @@
       card.append(ul);
     } else card.append(element('p', 'No upgrade precaution is indexed for this build. Check the official notes before upgrading.'));
     const source = element('a', 'Official release notes →');
-    source.href = r.url; card.append(source);
+    source.href = r.url; source.target = '_blank'; source.rel = 'noopener'; card.append(source);
     return card;
   }
   function render() {

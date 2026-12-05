@@ -46,8 +46,31 @@ const supp = () => $('supp').checked;
 const spill = r => supp() ? `<span class="pill ${r.support.status}" title="${esc(lineById[r.product+'-'+r.support.line].note)}">${STATUS[r.support.status]}</span>` : '';
 const badges = r => `${r.latest?'<span class="badge latest">LATEST</span>':''}${r.latestLts?'<span class="badge latest">LATEST LTS</span>':''}${spill(r)}`;
 const link = r => r.featured ? `index.html#${r.id}/1` : r.url;
+const cveSearch = r => `issues.html?release=${encodeURIComponent(r.id)}&amp;kind=fixed&amp;security=1&amp;query=CVE-`;
 const issueLink = r => `<a href="issues.html?release=${encodeURIComponent(r.id)}" aria-label="Issues for ${esc(r.name)}">issues</a> · ${
-  r.security.cves.length ? `<a href="issues.html?release=${encodeURIComponent(r.id)}&amp;kind=fixed&amp;security=1&amp;query=CVE-" aria-label="Documented CVE fixes for ${esc(r.name)}">🛡️ ${r.security.cves.length} CVEs</a>` : '<small>No CVE IDs indexed</small>'}`;
+  r.security.cves.length ? `<a href="${cveSearch(r)}" aria-label="Documented CVE fixes for ${esc(r.name)}">🛡️ ${r.security.cves.length} CVEs</a>` : '<small>No CVE IDs indexed</small>'}`;
+
+function renderCveChart(){
+  const bands = [0,1,10,50,100];
+  $('cveKey').innerHTML = 'CVEs per build: ' + bands.map((min,i) => {
+    const max = bands[i+1]-1;
+    return `<span><i data-band="${i}" aria-hidden="true"></i>${i===bands.length-1 ? `${min}+` : min===max ? min : `${min}–${max}`}</span>`;
+  }).join('');
+  $('cveBuilds').innerHTML = prods().map(p => {
+    const rows = visible(p);
+    if (!rows.length) return '';
+    const heading = `<h3>${LABEL[p]} · ${year==='all'?'All years':year}</h3>`;
+    if (rows.every(r => !r.security.cves.length)) {
+      return `${heading}<p>No CVE IDs found in the indexed fix notes (${rows.length} ${rows.length===1?'build':'builds'}). Security fixes without IDs are not counted.</p>`;
+    }
+    return `${heading}<div class="cve-tiles">${rows.map(r => {
+      const n = r.security.cves.length, band = bands.filter(min => n>=min).length-1;
+      const attrs = `class="cve-tile" data-band="${band}" title="${esc(r.name)} · ${fmt(r.date)}"`;
+      const body = `<span>${esc(r.label)}</span><b>${n}</b>`;
+      return n ? `<a ${attrs} href="${cveSearch(r)}" aria-label="${n} documented CVE fixes for ${esc(r.name)}">${body}</a>` : `<span ${attrs}>${body}</span>`;
+    }).join('')}</div>`;
+  }).join('') || '<p>No releases match these filters.</p>';
+}
 
 function prs(r){
   const k = (kids[ownKey(r)] || []).slice().sort((a,b) => a.date.localeCompare(b.date));
@@ -82,6 +105,7 @@ function render(){
                `<div class="stat ${p}"><b>${all[0].label}</b><small>latest ${LABEL[p]} · ${fmt(all[0].date)}</small></div>`);
   }
   $('stats').innerHTML = stats.join('');
+  renderCveChart();
 
   const years = year==='all' ? YEARS : [year];
   $('years').innerHTML = years.map(y => {

@@ -100,6 +100,7 @@
     function versionBox(r, change) {
       const a = document.createElement('a');
       a.className = `build-badge product-${r.product}`; a.href = r.url;
+      a.target = '_blank'; a.rel = 'noopener';
       a.textContent = `${change ? change + ': ' : ''}${name(r)}`;
       return a;
     }
@@ -129,6 +130,7 @@
     if (s.note) section('Release note caveat', s.note);
     function link(text, href) {
       const a = document.createElement('a'); a.textContent = text; a.href = href;
+      if (a.origin !== location.origin) { a.target = '_blank'; a.rel = 'noopener'; }
       body.append(a);
     }
     for (const h of changes) {

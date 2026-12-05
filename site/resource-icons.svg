@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="rss" viewBox="0 0 24 24">
+    <circle cx="5" cy="19" r="1.8" fill="currentColor" stroke="none"/>
+    <path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/>
+  </symbol>
+  <symbol id="json" viewBox="0 0 24 24">
+    <path d="M9 3H8q-2 0-2 3v3q0 3-3 3 3 0 3 3v3q0 3 2 3h1m6-18h1q2 0 2 3v3q0 3 3 3-3 0-3 3v3q0 3-2 3h-1"/>
+  </symbol>
+  <symbol id="api" viewBox="0 0 24 24">
+    <path d="M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2Zm0 0v15"/>
+  </symbol>
+</svg>
