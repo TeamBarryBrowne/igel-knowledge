@@ -36,11 +36,11 @@
   </nav>
 </header>
 <main class="wrap">
-  <div class="upgrade-intro">
-    <h2>Upgrade field guide</h2>
-    <p>Choose a build to see release notes and upgrade precautions. <a href="support.html">Line statuses</a> are estimates, not supported upgrade paths.</p>
-  </div>
-  <section class="panel build-comparison" id="update-comparison" aria-labelledby="compareTitle">
+  <nav class="subpages kb-chips" data-section="upgrades" aria-label="Upgrade pages">
+    <a class="chip" href="upgrades.html">From my build to latest</a>
+    <a class="chip" href="upgrades.html?view=notes">Upgrade notes by release</a>
+  </nav>
+  <section data-views="default" class="panel build-comparison" id="update-comparison" aria-labelledby="compareTitle">
     <div class="compare-top">
       <svg class="compare-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 20 6v6c0 4-3.2 7.4-8 9.5C7.2 19.4 4 16 4 12V6z"/><path d="M9 14.5l3-3 2 1.5 3-4"/></svg>
       <div><h3 id="compareTitle">From my build to latest</h3>
@@ -67,7 +67,7 @@
     </dialog>
     <p class="compare-note">Release notes, not a supported upgrade path or a device assessment. <a href="api.html#update-urgency">How ratings work</a></p>
   </section>
-  <section class="panel upgrade-library" aria-labelledby="upgradeLibraryTitle">
+  <section data-views="notes" class="panel upgrade-library" aria-labelledby="upgradeLibraryTitle">
     <h3 id="upgradeLibraryTitle"><span aria-hidden="true">📋</span> Upgrade notes by release</h3>
     <fieldset class="compare-picker"><legend>Release build</legend>
     <div id="upgradeProducts" class="kb-chips compare-products" role="group" aria-label="Product for release notes">
@@ -99,6 +99,7 @@
 <script src="data.js"></script>
 <script src="search.js"></script>
 <script src="urgency.js"></script>
+<script src="subpages.js"></script>
 <script src="upgrades.js"></script>
 </body>
 </html>

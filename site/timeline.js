@@ -16,10 +16,11 @@ function readHash(){
   filter = parts.find(x => x==='os' || x==='ums') || 'all';
   year = parts.find(x => x==='all' || YEARS.includes(x)) || YEARS[0];
 }
-const syncHash = () => {
+const filterHash = () => {
   const parts = [filter!=='all'?filter:'', year!==YEARS[0]?year:''].filter(Boolean);
-  history.replaceState(null, '', parts.length ? '#'+parts.join('/') : location.pathname);
+  return parts.length ? '#'+parts.join('/') : '';
 };
+const syncHash = () => history.replaceState(null,'',location.pathname+location.search+filterHash());
 
 // Hotfix (PR) builds fold under their parent release in the same year: "12.8.4 LTS PR 3" -> "12.8.4 LTS"
 const parentKey = r => r.kind==='hotfix' ? r.product+'|'+r.label.replace(/ PR \d+$/,'')+'|'+r.date.slice(0,4) : null;
@@ -86,6 +87,7 @@ function prs(r){
 }
 
 function render(){
+  document.querySelectorAll('.subpages a').forEach(a=>a.hash=filterHash());
   setRange();
   $('tl').classList.toggle('supp', supp());
   document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.f===filter));
