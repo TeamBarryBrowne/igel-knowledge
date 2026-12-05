@@ -43,7 +43,7 @@ function renderLatest(){
       <span class="badge latest">${k==='osLts'?'LATEST LTS':'LATEST'}</span>
       <small>${title}</small><b>${esc(r.label)}</b>
       <span class="meta">${fmt(r.date)} · ${KIND[r.kind]}</span>
-      ${window.IGELUrgency(r).outerHTML}
+      ${['critical','recommended'].includes(r.urgency.level) ? `<span class="update-guidance"><span class="urgency-pill urgency-${esc(r.urgency.level)}">Important update</span></span>` : ''}
       ${k==='osLts' && lineOf(r).eos ? `<span class="meta">LTS est. end ${fmt(lineOf(r).eos)}</span>` : ''}
       ${k!=='osLts' && feat && feat.id!==r.id ? `<span class="meta">highlights: ${NAME[p]} ${feat.version}</span>` : ''}
     </a>`;
