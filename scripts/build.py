@@ -293,7 +293,7 @@ write("data.js", "window.IGEL=" + json.dumps(
 
 # Stamp the version into every page footer so it also shows without JavaScript
 stamp = f'<a class="ver" href="{REPO}/blob/main/CHANGELOG.md" target="_blank" rel="noopener">IGEL Knowledge v{VERSION}</a>'
-repo_link = f'<a class="repo-source" href="{REPO}" target="_blank" rel="noopener">Source: {REPO}</a>'
+repo_link = f'<a class="repo-source" href="{REPO}" target="_blank" rel="noopener">{REPO}</a>'
 for p in SITE.glob("*.html"):
     text = p.read_text(encoding="utf-8")
     new = re.sub(r'(IGEL Knowledge )?<a class="ver"[^>]*>[^<]*</a>', stamp, text)
