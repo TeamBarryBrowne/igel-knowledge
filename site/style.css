@@ -212,7 +212,8 @@ footer a.ver:is(:hover,:focus-visible){border-color:var(--accent)}
 .freshness{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px;cursor:pointer}
 .freshness.recent{color:var(--os)}
 #freshness-info{max-width:min(32em,90vw);padding:16px;color:var(--text);background:var(--card);border:1px solid var(--hover);border-radius:12px;font-size:15px}
-.footer-tools{display:flex;gap:6px;margin-top:8px}
+.footer-tools{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px;vertical-align:middle}
+.footer-tools::before{content:"·";margin-inline:2px}
 .footer-tools a{display:inline-grid;place-items:center;min-width:40px;min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);font-size:17px;text-decoration:none}
 .footer-tools a:hover,.footer-tools a:focus-visible{border-color:var(--accent)}
 .footer-tools .blog-link{display:inline-flex;align-items:center;gap:.4em;border:0;background:none;font-size:inherit;text-decoration:underline}
