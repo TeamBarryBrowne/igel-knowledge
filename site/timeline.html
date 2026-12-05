@@ -82,9 +82,9 @@
 .ybar button.active{color:var(--text,inherit);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
 .ybar button small{font-weight:400;opacity:.7;margin-left:5px}
 .tl-axis span.m{font-size:11px}
-.prs summary{list-style:none;cursor:pointer;display:inline-block;font-size:11px;color:var(--muted);border:1px dashed var(--line);border-radius:8px;padding:1px 7px}
-.prs summary::-webkit-details-marker{display:none}
-.prs[open] summary{color:var(--accent)}
+.prs>summary{list-style:none;cursor:pointer;display:inline-block;font-size:11px;color:var(--muted);border:1px dashed var(--line);border-radius:8px;padding:1px 7px}
+.prs>summary::-webkit-details-marker{display:none}
+.prs[open]>summary{color:var(--accent)}
 .prs .sub{display:grid;grid-template-columns:90px 1fr auto;gap:10px;padding:3px 0 0;margin-left:-100px;font-size:12.5px;color:var(--muted);scroll-margin-top:90px;transition:background .3s}
 .prs .sub .d{font:11.5px var(--mono)}
 .prs .sub.flash{background:rgba(255,138,61,.18)}
@@ -103,7 +103,7 @@
   <nav class="feeds">
     <a href="issues.html"><span aria-hidden="true">🔎</span> Issue search</a>
     <a href="index.html">✨ Highlights</a><a href="features.html"><span aria-hidden="true">🧩</span> All features</a><a href="timeline.html" class="here">🗓️ Timeline</a><a href="support.html">🛟 Support</a>
-    <a href="upgrades.html">⬆️ Upgrades</a>
+    <a href="upgrades.html">⬆️ Upgrades</a><a href="advisories.html">🛡️ Advisories</a>
     <a href="trivia.html">🦔 Trivia &amp; quiz</a>
   </nav>
 </header>
@@ -150,6 +150,8 @@
 <script src="data.js"></script>
 <script src="freshness.js"></script>
 <script src="search.js"></script>
+<script src="urgency.js"></script>
+<script src="lesser-highlights.js"></script>
 <script src="timeline.js"></script>
 </body>
 </html>

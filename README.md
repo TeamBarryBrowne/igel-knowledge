@@ -8,9 +8,11 @@
 
 ## Find an answer
 
+- **Does IGEL name a fix for my track?** [Search security advisories](https://igel.graa.dev/advisories.html) by ISN, CVE or build. The daily refresh checks new and revised vendor notices from 2026 onward.
+
 - **Which builds mention this problem?** [Search issues](https://igel.graa.dev/issues.html) by symptom, component or CVE. Open a result for exact builds, original wording, sources and any documented workaround. Enable **Include security fixes** to search patches.
-- **What changed?** [Browse features](https://igel.graa.dev/features.html) or [compare documented CVE counts by release](https://igel.graa.dev/timeline.html#cve-chart). The timeline counts all indexed CVE IDs; security highlights focus on High and Critical NVD ratings.
-- **What should I check before upgrading?** Read [upgrade and rollback precautions](https://igel.graa.dev/upgrades.html) or [compare UMS environments](https://igel.graa.dev/support.html) by server OS, client OS, database and browser.
+- **What changed?** Expand **Highlights** on the [timeline](https://igel.graa.dev/timeline.html), including under hotfix builds, or [browse featured slides](https://igel.graa.dev/features.html). The [CVE chart](https://igel.graa.dev/timeline.html#cve-chart) counts all indexed CVE IDs; security highlights focus on High and Critical NVD ratings.
+- **Should I update?** [Compare your build with the latest on its track](https://igel.graa.dev/upgrades.html#update-comparison), review the documented changes and upgrade precautions, or [compare UMS environments](https://igel.graa.dev/support.html). [Update urgency](https://igel.graa.dev/api.html#update-urgency) is the guide’s assessment, not an IGEL recommendation.
 - **Can I use the data elsewhere?** The [API reference](https://igel.graa.dev/api.html) includes curl and PowerShell examples. Subscribe to OS and UMS releases via [RSS](https://igel.graa.dev/feed.xml) or [JSON Feed](https://igel.graa.dev/feed.json).
 
 Coverage is not exhaustive. A build listed in a result is one where IGEL **documented** the entry. Its disappearance from later notes does not establish a fix, and an unlisted platform is not necessarily unsupported.
@@ -28,6 +30,8 @@ For Docker, run `docker run --rm -p 8080:8080 ghcr.io/erikgraa/igel-knowledge:st
 ## Data and maintenance
 
 The [refresh workflow](.github/workflows/pages.yml) checks OS and UMS releases and [IGEL lifecycle policy](https://kb.igel.com/en/igel-product-information/current/igel-product-lifecycle) daily. Release-line support statuses are derived from that policy, not vendor-published 12.x end dates.
+
+Daily refresh also selects up to five lesser highlights per OS/UMS build from its own App Portal changelog or version-specific KB notes. If IGEL lists no change bullets, a **Bundled component** entry can report a package version changed since IGEL's named baseline; it does not imply a fix. The release API exposes these as `lesserHighlights: [{text, area, source}]`, separate from curated slideshow titles in `highlights`.
 
 On Mondays at 05:17 UTC, the workflow revisits version-specific [OS](https://app.igel.com/), [UMS](https://kb.igel.com/en/universal-management-suite/current/ums-release-notes) and [Gateway](https://kb.igel.com/en/igel-cloud-gateway/current/icg-release-notes) notes. It reuses unchanged enrichment, retains earlier observations and refreshes CVE ratings and UMS compatibility. **First seen** means first observed by the index, not when a bug began. The separate [slide workflow](.github/workflows/draft-slides.yml) requests drafts for review at 06:00 UTC on Mondays.
 

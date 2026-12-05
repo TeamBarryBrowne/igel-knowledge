@@ -15,6 +15,7 @@ from pathlib import Path
 from deck import validate as validate_deck
 from release_ids import os_release
 from security_highlights import fixed_by_release
+from update_urgency import rate_release
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -50,6 +51,9 @@ def ums_release(row):
 
 
 releases = [os_release(r) for r in load("os-dates.json")] + [ums_release(r) for r in load("ums-dates.json")]
+lesser = load("lesser-highlights.json")
+for r in releases:
+    r["lesserHighlights"] = lesser.get(r["id"], [])
 issue_snapshot = json.loads((SITE / "api" / "issues.json").read_text(encoding="utf-8"))
 cloud_releases = issue_snapshot["cloudReleases"]
 fixed_cves = fixed_by_release(issue_snapshot["issues"])
@@ -180,9 +184,24 @@ for L in lines.values():
     else:
         L.update(status="superseded", note=f"No builds for {age} days. IGEL ships fixes in newer lines: upgrade to {upgrade}.")
 
+ratings = json.loads((SITE / "api" / "security-highlights.json").read_text(encoding="utf-8"))["ratings"]
+exploited = set(load("exploited-cves.json")["cves"])
+fixes_by_build = {}
+for issue in issue_snapshot["issues"]:
+    if issue["kind"] == "fixed":
+        for rid in issue["releases"]:
+            if rid not in issue.get("archivedSources", {}):
+                fixes_by_build.setdefault(rid, []).append(issue)
+precautions = {f["id"] for f in featured if f.get("upgradeNotes")}
 for r in releases:
     L = lines[line_of(r)]
     r["support"] = {"line": L["line"], "status": L["status"]} | ({"eos": L["eos"]} if "eos" in L else {})
+    scores = [ratings[c]["score"] for c in r["security"]["cves"] if c in ratings]
+    r["security"]["severityCounts"] = {
+        "critical": sum(s >= 9 for s in scores), "high": sum(7 <= s < 9 for s in scores),
+        "belowHigh": sum(s < 7 for s in scores), "notIndexed": len(r["security"]["cves"]) - len(scores),
+    }
+    r["urgency"] = rate_release(r, L, ratings, fixes_by_build.get(r["id"], []), r["id"] in precautions, TODAY, exploited)
 
 GENERATIONS = [
     {"product": "os", "name": "IGEL OS 12", "status": "supported", "end": None,
@@ -287,8 +306,15 @@ dump("feed.json", {
                "date_published": r["date"] + "T00:00:00Z",
                "tags": [r["product"], r["kind"]] + (["lts"] if r["lts"] else [])} for r in releases]})
 
+announced = {}
+for notice in json.loads((SITE / "api" / "advisories.json").read_text(encoding="utf-8")):
+    for target in notice["targets"]:
+        if target["announced"] and target["build"] not in by_id:
+            item = announced.setdefault(target["build"], {"track": target["track"], "label": target["label"], "notices": {}})
+            item["notices"][notice["id"]] = notice["url"]
+
 write("data.js", "window.IGEL=" + json.dumps(
-    {**meta, "releases": releases, "cloudReleases": cloud_releases, "featured": featured,
+    {**meta, "releases": releases, "cloudReleases": cloud_releases, "featured": featured, "announcedFixes": list(announced.values()),
      "latest": {k: v["id"] if v else None for k, v in LATEST.items()}, "support": SUPPORT}, ensure_ascii=False) + ";\n")
 
 # Stamp the version into every page footer so it also shows without JavaScript

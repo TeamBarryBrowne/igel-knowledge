@@ -32,22 +32,58 @@
   <div class="header-tools"><button class="search-btn" id="searchBtn" aria-label="Search (press /)">🔎 Search <kbd>/</kbd></button><button class="theme-btn" id="themeBtn">☀️ Light</button><nav class="header-resources" aria-label="Developer resources"><a href="feed.xml" title="RSS feed" aria-label="RSS feed"><svg aria-hidden="true"><use href="resource-icons.svg#rss"></use></svg></a><a href="feed.json" title="JSON Feed" aria-label="JSON Feed"><svg aria-hidden="true"><use href="resource-icons.svg#json"></use></svg></a><a href="api.html" title="API documentation" aria-label="API documentation"><svg aria-hidden="true"><use href="resource-icons.svg#api"></use></svg></a></nav></div>
   <nav class="feeds">
     <a href="issues.html">🔎 Issue search</a><a href="index.html">✨ Highlights</a><a href="features.html"><span aria-hidden="true">🧩</span> All features</a><a href="timeline.html">🗓️ Timeline</a><a href="support.html">🛟 Support</a>
-    <a href="upgrades.html" class="here" aria-current="page">⬆️ Upgrades</a><a href="trivia.html">🦔 Trivia &amp; quiz</a>
+    <a href="upgrades.html" class="here" aria-current="page">⬆️ Upgrades</a><a href="advisories.html">🛡️ Advisories</a><a href="trivia.html">🦔 Trivia &amp; quiz</a>
   </nav>
 </header>
 <main class="wrap">
-  <div class="upgrade-intro"><span class="kicker">Change planning</span>
+  <div class="upgrade-intro">
     <h2>Upgrade field guide</h2>
-    <p>Start with the newest OS, OS LTS and UMS builds that have upgrade notes. Open a badge to read them, or use Show more for earlier versions. <a href="support.html">Line statuses</a> are estimates, not a supported upgrade-path matrix.</p>
+    <p>Choose a build to see release notes and upgrade precautions. <a href="support.html">Line statuses</a> are estimates, not supported upgrade paths.</p>
   </div>
-  <div class="upgrade-filters">
-    <fieldset id="upgradeProducts" class="kb-chips"><legend>Products</legend>
-      <button type="button" class="chip product-os" value="os" aria-pressed="true"><span aria-hidden="true">🖥️</span> IGEL OS</button>
-      <button type="button" class="chip product-ums" value="ums" aria-pressed="true"><span aria-hidden="true">🗄️</span> IGEL UMS</button>
+  <section class="panel build-comparison" id="update-comparison" aria-labelledby="compareTitle">
+    <div class="compare-top">
+      <svg class="compare-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 20 6v6c0 4-3.2 7.4-8 9.5C7.2 19.4 4 16 4 12V6z"/><path d="M9 14.5l3-3 2 1.5 3-4"/></svg>
+      <div><h3 id="compareTitle">From my build to latest</h3>
+        <p>See what changed on your OS, OS LTS or UMS track, which fixes were documented, and why the guide rates the update.</p></div>
+    </div>
+    <fieldset class="compare-picker"><legend>Installed build</legend>
+      <div class="kb-chips compare-products" id="compareProducts" role="group" aria-label="Product to compare">
+        <button type="button" class="chip product-os" value="os" aria-pressed="true"><span aria-hidden="true">🖥️</span> IGEL OS</button>
+        <button type="button" class="chip product-ums" value="ums" aria-pressed="false"><span aria-hidden="true">🗄️</span> UMS</button>
+      </div>
+      <div id="compareTrackPicker" class="kb-chips" role="group" aria-label="OS track">OS track
+        <button type="button" class="chip product-os" value="stable" aria-pressed="true">Stable</button>
+        <button type="button" class="chip product-os" value="lts" aria-pressed="false">LTS</button>
+      </div>
+      <div class="upgrade-filters kb-chips" id="buildChoices">
+        <select id="installedBuild" aria-label="Older installed builds"><option value="">Older builds…</option></select>
+      </div>
     </fieldset>
-    <label><span aria-hidden="true">🏷️</span> Version <select id="upgradeVersion"><option value="">All versions</option></select></label>
-    <div class="kb-chips"><button type="button" class="chip" id="upgradeNotesOnly" aria-pressed="true"><span aria-hidden="true">📋</span> With upgrade notes only</button></div>
+    <div id="compareTargets" class="compare-targets" aria-live="polite"></div>
+    <div id="compareAnnouncements" aria-live="polite"></div>
+    <dialog id="compareDialog" aria-labelledby="compareDetailTitle">
+      <div class="detail-top"><span id="compareRating">Update recommendation</span><form method="dialog"><button type="submit" class="chip" autofocus>Close</button></form></div>
+      <h2 id="compareDetailTitle"></h2><div id="compareResult"></div>
+    </dialog>
+    <p class="compare-note">Release notes, not a supported upgrade path or a device assessment. <a href="api.html#update-urgency">How ratings work</a></p>
+  </section>
+  <section class="panel upgrade-library" aria-labelledby="upgradeLibraryTitle">
+    <h3 id="upgradeLibraryTitle"><span aria-hidden="true">📋</span> Upgrade notes by release</h3>
+    <fieldset class="compare-picker"><legend>Release build</legend>
+    <div id="upgradeProducts" class="kb-chips compare-products" role="group" aria-label="Product for release notes">
+      <button type="button" class="chip product-os" value="os" aria-pressed="true"><span aria-hidden="true">🖥️</span> IGEL OS</button>
+      <button type="button" class="chip product-ums" value="ums" aria-pressed="false"><span aria-hidden="true">🗄️</span> IGEL UMS</button>
+    </div>
+    <div id="notesTrackPicker" class="kb-chips" role="group" aria-label="OS track">OS track
+      <button type="button" class="chip product-os" value="stable" aria-pressed="true">Stable</button>
+      <button type="button" class="chip product-os" value="lts" aria-pressed="false">LTS</button>
+    </div>
+  <div id="notesBuildChoices" class="upgrade-filters kb-chips" role="group" aria-label="Release version">
+    <button type="button" class="chip" id="allNoteBuilds" aria-pressed="true">All versions</button>
+    <select id="upgradeVersion" aria-label="Older builds for upgrade notes"><option value="">Older builds…</option></select>
   </div>
+  </fieldset>
+  <div class="kb-chips"><button type="button" class="chip" id="upgradeNotesOnly" aria-pressed="false"><span aria-hidden="true">📋</span> With upgrade notes only</button></div>
   <aside class="panel upgrade-backup" id="umsBackup" aria-label="General UMS upgrade advice">
     <strong><span aria-hidden="true">⚠️</span> Before updating UMS</strong>
     <p>Back up the UMS database and certificates, including their private keys, and verify that you can restore them. If UMS runs in a virtual machine and your platform supports it, take a snapshot for quick rollback. A snapshot does not replace the backups or capture a database hosted on another server.</p>
@@ -56,11 +92,13 @@
   <button type="button" class="chip" id="moreUpgrades" aria-expanded="false" aria-controls="upgradeList" hidden>Show more</button>
   <div id="upgradeList"></div>
   <noscript>Enable JavaScript or open the <a href="api/featured.json">featured release data</a>.</noscript>
+  </section>
 </main>
 <footer>Not affiliated with IGEL Technology. <a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md" target="_blank" rel="noopener">IGEL Knowledge v0.7.0</a> · <a class="repo-source" href="https://github.com/erikgraa/igel-knowledge" target="_blank" rel="noopener">https://github.com/erikgraa/igel-knowledge</a>
 <nav class="footer-tools" aria-label="Resources"><span class="footer-blog"><span aria-hidden="true">&#9997;</span><a class="blog-link" href="https://blog.graa.dev" target="_blank" rel="noopener" title="Erik's blog">blog.graa.dev</a></span></nav></footer>
 <script src="data.js"></script>
 <script src="search.js"></script>
+<script src="urgency.js"></script>
 <script src="upgrades.js"></script>
 </body>
 </html>

@@ -1,0 +1,1790 @@
+[
+  {
+    "id": "ISN 2026-49",
+    "title": "“NoisyTCP” Kernel Issue in IGEL OS",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-49-noisytcp-kernel-issue-in-igel-os",
+    "published": "2026-11-18",
+    "updated": "2026-12-03",
+    "summaryExcerpt": "A security vulnerability has been found in the Linux Kernel used in IGEL OS. This affects the following product versions:",
+    "severity": "Medium",
+    "score": 5.9,
+    "cves": [
+      "CVE-2026-99288"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [
+      {
+        "track": "os",
+        "label": "12.11.0",
+        "build": "os-12.11.0",
+        "announced": false
+      }
+    ],
+    "components": [],
+    "fixStatements": [],
+    "mitigation": true
+  },
+  {
+    "id": "ISN 2026-53",
+    "title": "USB2Shell IGEL OS Vulnerability",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-53-usb2shell-igel-os-vulnerability",
+    "published": "2026-12-01",
+    "updated": "2026-12-01",
+    "summaryExcerpt": "A vulnerability has been found in the Linux Kernel used in IGEL OS. This affects the following product versions:",
+    "severity": "High",
+    "score": 7.6,
+    "cves": [
+      "CVE-2026-98232"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [
+      {
+        "track": "os",
+        "label": "12.11.0",
+        "build": "os-12.11.0",
+        "announced": true
+      }
+    ],
+    "components": [],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-52",
+    "title": "Critical Webkit Vulnerability",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-52-critical-webkit-vulnerability",
+    "published": "2026-12-01",
+    "updated": "2026-12-01",
+    "summaryExcerpt": "Multiple vulnerabilities have been found in Webkit, a web content rendering library used in IGEL OS. This affects the following product versions.",
+    "severity": "Critical",
+    "score": 10.0,
+    "cves": [
+      "CVE-2026-112623",
+      "CVE-2026-112626",
+      "CVE-2026-112637",
+      "CVE-2026-112639",
+      "CVE-2026-113897"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [
+      {
+        "track": "os",
+        "label": "12.11.0 PR 1",
+        "build": "os-12.11.0-pr1",
+        "announced": true
+      }
+    ],
+    "components": [],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-45",
+    "title": "EMudhra CA Compromise Affecting UMS",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-45-emudhra-ca-compromise-affecting-ums",
+    "published": "2026-11-02",
+    "updated": "2026-11-27",
+    "summaryExcerpt": "Several eMudhra intermediate CA certificates have insecure keys. This affects the following product versions:",
+    "severity": "Medium",
+    "score": 6.5,
+    "cves": [
+      "CVE-2026-114820"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "ums"
+    ],
+    "products": [
+      "ums"
+    ],
+    "affectedGroups": [],
+    "targets": [
+      {
+        "track": "ums",
+        "label": "12.15.110",
+        "build": "ums-12.15.110",
+        "announced": false
+      },
+      {
+        "track": "ums",
+        "label": "12.16.100",
+        "build": "ums-12.16.100",
+        "announced": true
+      }
+    ],
+    "components": [],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-47",
+    "title": "Firefox ESR Vulnerabilities",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-47-firefox-esr-vulnerabilities",
+    "published": "2026-11-12",
+    "updated": "2026-11-26",
+    "summaryExcerpt": "Security vulnerabilities have been found in Firefox ESR, a web browser used in IGEL OS. This affects the following product versions:",
+    "severity": "High",
+    "score": 8.8,
+    "cves": [
+      "CVE-2026-113470",
+      "CVE-2026-124854",
+      "CVE-2026-124855",
+      "CVE-2026-124865",
+      "CVE-2026-124866",
+      "CVE-2026-124894",
+      "CVE-2026-135504",
+      "CVE-2026-135520"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [],
+    "components": [
+      "Firefox ESR"
+    ],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-51",
+    "title": "Java4Shell",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-51-java4shell",
+    "published": "2026-11-25",
+    "updated": "2026-11-25",
+    "summaryExcerpt": "A vulnerability has been found in the Java runtime and is tracked as CVE-2026-114938, also referred to in the news as \"Java4(2)shell\". The issue…",
+    "severity": "High",
+    "score": 8.1,
+    "cves": [
+      "CVE-2026-114938"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "ums"
+    ],
+    "products": [
+      "ums"
+    ],
+    "affectedGroups": [
+      {
+        "scope": "UMS and ICG when server hosting them runs on a x86-64 CPU with AVX-512 VBMI",
+        "versions": [
+          "12.15.100 and lower"
+        ]
+      }
+    ],
+    "targets": [
+      {
+        "track": "ums",
+        "label": "12.15.110",
+        "build": "ums-12.15.110",
+        "announced": true
+      },
+      {
+        "track": "ums",
+        "label": "12.16.100",
+        "build": "ums-12.16.100",
+        "announced": true
+      }
+    ],
+    "components": [],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-42",
+    "title": "EMudhra CA Compromise Affecting IGEL OS",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-42-emudhra-ca-compromise-affecting-igel-os",
+    "published": "2026-10-29",
+    "updated": "2026-11-18",
+    "summaryExcerpt": "Several eMudhra intermediate CA certificates have insecure keys. This affects the following product versions:",
+    "severity": "High",
+    "score": 7.7,
+    "cves": [
+      "CVE-2026-114820"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [
+      {
+        "track": "os",
+        "label": "12.10.1 PR 1",
+        "build": "os-12.10.1-pr1",
+        "announced": true
+      },
+      {
+        "track": "lts",
+        "label": "12.08.4 LTS PR 3",
+        "build": "os-12.8.4-pr3",
+        "announced": true
+      }
+    ],
+    "components": [],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-50",
+    "title": "ZipSlip Vulnerability in UMS",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-50-zipslip-vulnerability-in-ums",
+    "published": "2026-11-17",
+    "updated": "2026-11-17",
+    "summaryExcerpt": "A security vulnerability has been found in the UMS. A validation was missing on file uploads when using the UMS as an App Proxy.…",
+    "severity": "High",
+    "score": 8.5,
+    "cves": [],
+    "rceCves": [],
+    "tracks": [
+      "ums"
+    ],
+    "products": [
+      "ums"
+    ],
+    "affectedGroups": [
+      {
+        "scope": "UMS when used as an App Proxy",
+        "versions": [
+          "12.13.130 and below",
+          "12.14.110 and below"
+        ]
+      }
+    ],
+    "targets": [
+      {
+        "track": "ums",
+        "label": "12.13.140",
+        "build": "ums-12.13.140",
+        "announced": false
+      },
+      {
+        "track": "ums",
+        "label": "12.14.120",
+        "build": "ums-12.14.120",
+        "announced": false
+      },
+      {
+        "track": "ums",
+        "label": "12.15.100",
+        "build": "ums-12.15.100",
+        "announced": false
+      }
+    ],
+    "components": [],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-48",
+    "title": "Chromium Vulnerabilities",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-48-chromium-vulnerabilities",
+    "published": "2026-11-16",
+    "updated": "2026-11-16",
+    "summaryExcerpt": "Security vulnerabilities have been found in Chromium, a web browser used in IGEL OS. This affects the following product versions:",
+    "severity": "High",
+    "score": 8.8,
+    "cves": [
+      "CVE-2026-76024",
+      "CVE-2026-76025",
+      "CVE-2026-76028",
+      "CVE-2026-76029",
+      "CVE-2026-76030"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [],
+    "components": [
+      "Chromium"
+    ],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-44",
+    "title": "UMS Certificate Replay Vulnerability",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-44-ums-certificate-replay-vulnerability",
+    "published": "2026-11-16",
+    "updated": "2026-11-16",
+    "summaryExcerpt": "A security vulnerability was discovered in the network communications between IGEL Universal Management Suite (UMS) and IGEL OS, in which a certificate forwarded via…",
+    "severity": "Critical",
+    "score": 9.8,
+    "cves": [],
+    "rceCves": [],
+    "tracks": [
+      "ums"
+    ],
+    "products": [
+      "ums"
+    ],
+    "affectedGroups": [],
+    "targets": [
+      {
+        "track": "ums",
+        "label": "12.13.140",
+        "build": "ums-12.13.140",
+        "announced": false
+      },
+      {
+        "track": "ums",
+        "label": "12.14.120",
+        "build": "ums-12.14.120",
+        "announced": false
+      },
+      {
+        "track": "ums",
+        "label": "12.15.100",
+        "build": "ums-12.15.100",
+        "announced": false
+      }
+    ],
+    "components": [],
+    "fixStatements": [
+      {
+        "status": "notApplicable",
+        "statement": "UMS Installations using ICG or no reverse proxy are NOT affected."
+      }
+    ],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-46",
+    "title": "Critical Linux Kernel Issue in IGEL OS",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-46-critical-linux-kernel-issue-in-igel-os",
+    "published": "2026-11-03",
+    "updated": "2026-11-06",
+    "summaryExcerpt": "A security vulnerability has been found in the Linux Kernel used in IGEL OS. This affects the following product versions:",
+    "severity": "Critical",
+    "score": 9.8,
+    "cves": [
+      "CVE-2026-98432"
+    ],
+    "rceCves": [
+      "CVE-2026-98432"
+    ],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [
+      {
+        "track": "os",
+        "label": "12.10.1 PR 1",
+        "build": "os-12.10.1-pr1",
+        "announced": true
+      },
+      {
+        "track": "lts",
+        "label": "12.08.4 LTS PR 3",
+        "build": "os-12.8.4-pr3",
+        "announced": true
+      }
+    ],
+    "components": [],
+    "fixStatements": [],
+    "mitigation": true
+  },
+  {
+    "id": "ISN 2026-43",
+    "title": "Critical Brotli Issue in IGEL OS",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-43-critical-brotli-issue-in-igel-os",
+    "published": "2026-11-02",
+    "updated": "2026-11-02",
+    "summaryExcerpt": "A security vulnerability has been found in Brotli, an open-source compression library used in IGEL OS. This affects the following product versions:",
+    "severity": "Critical",
+    "score": 9.8,
+    "cves": [
+      "CVE-2026-111497"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [
+      {
+        "track": "os",
+        "label": "12.10.1 PR 1",
+        "build": "os-12.10.1-pr1",
+        "announced": true
+      },
+      {
+        "track": "lts",
+        "label": "12.8.4 LTS PR 3",
+        "build": "os-12.8.4-pr3",
+        "announced": true
+      }
+    ],
+    "components": [],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-41",
+    "title": "Critical Chromium Vulnerabilities",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-41-critical-chromium-vulnerabilities",
+    "published": "2026-10-05",
+    "updated": "2026-10-05",
+    "summaryExcerpt": "Security vulnerabilities have been found in Chromium, a web browser used in IGEL OS. This affects the following product versions:",
+    "severity": "Critical",
+    "score": 9.6,
+    "cves": [
+      "CVE-2026-95276",
+      "CVE-2026-95277",
+      "CVE-2026-95281",
+      "CVE-2026-95283",
+      "CVE-2026-95310",
+      "CVE-2026-95313",
+      "CVE-2026-95318",
+      "CVE-2026-95322",
+      "CVE-2026-95341",
+      "CVE-2026-95349",
+      "CVE-2026-95380"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [],
+    "components": [
+      "Chromium"
+    ],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-39",
+    "title": "Critical Chromium Vulnerabilities",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-39-critical-chromium-vulnerabilities",
+    "published": "2026-09-28",
+    "updated": "2026-09-28",
+    "summaryExcerpt": "Security vulnerabilities have been found in Chromium, a web browser used in IGEL OS. This affects the following product versions:",
+    "severity": "Critical",
+    "score": 9.6,
+    "cves": [
+      "CVE-2026-87438",
+      "CVE-2026-87464",
+      "CVE-2026-87488",
+      "CVE-2026-87527",
+      "CVE-2026-91721",
+      "CVE-2026-91749",
+      "CVE-2026-93373",
+      "CVE-2026-93381"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [],
+    "components": [
+      "Chromium"
+    ],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-38",
+    "title": "Critical Firefox ESR Vulnerabilities",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-38-critical-firefox-esr-vulnerabilities",
+    "published": "2026-09-21",
+    "updated": "2026-09-21",
+    "summaryExcerpt": "Security vulnerabilities have been found in Firefox ESR, a web browser used in IGEL OS. This affects the following product versions:",
+    "severity": "Critical",
+    "score": 10.0,
+    "cves": [
+      "CVE-2026-16365",
+      "CVE-2026-75874",
+      "CVE-2026-84119",
+      "CVE-2026-84121",
+      "CVE-2026-84143"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [],
+    "components": [
+      "Firefox ESR"
+    ],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-37",
+    "title": "OpenSSH Vulnerability",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-37-openssh-vulnerability",
+    "published": "2026-09-14",
+    "updated": "2026-09-14",
+    "summaryExcerpt": "Security vulnerabilities have been found in OpenSSH, a secure shell implementation used in IGEL OS. This affects the following product versions:",
+    "severity": "High",
+    "score": 7.7,
+    "cves": [
+      "CVE-2026-59999",
+      "CVE-2026-60001",
+      "CVE-2026-60002"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [
+      {
+        "track": "lts",
+        "label": "12.8.3 LTS",
+        "build": "os-12.8.3",
+        "announced": true
+      },
+      {
+        "track": "os",
+        "label": "12.10.1",
+        "build": "os-12.10.1",
+        "announced": true
+      }
+    ],
+    "components": [],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-36",
+    "title": "Chromium Issue Exploited in the Wild",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-36-chromium-issue-exploited-in-the-wild",
+    "published": "2026-09-14",
+    "updated": "2026-09-14",
+    "summaryExcerpt": "Security vulnerabilities have been found in the Chromium web browser used in IGEL OS. This affects the following product versions:",
+    "severity": "Critical",
+    "score": 9.8,
+    "cves": [
+      "CVE-2026-84354",
+      "CVE-2026-85045",
+      "CVE-2026-85046",
+      "CVE-2026-85050",
+      "CVE-2026-85052"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [],
+    "components": [
+      "Chromium"
+    ],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-20",
+    "title": "GRUB Shell Escape in IGEL OS",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-20-grub-shell-escape-in-igel-os",
+    "published": "2026-06-17",
+    "updated": "2026-09-08",
+    "summaryExcerpt": "A security vulnerability has been found in the IGEL OS boot mechanism. This affects the following product versions:",
+    "severity": "Medium",
+    "score": 6.1,
+    "cves": [
+      "CVE-2026-82018"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [
+      {
+        "track": "os",
+        "label": "12.9.0",
+        "build": "os-12.9.0",
+        "announced": false
+      },
+      {
+        "track": "lts",
+        "label": "12.8.3 LTS",
+        "build": "os-12.8.3",
+        "announced": false
+      }
+    ],
+    "components": [],
+    "fixStatements": [],
+    "mitigation": true
+  },
+  {
+    "id": "ISN 2026-19",
+    "title": "Code Execution via Boot Registry",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-19-code-execution-via-boot-registry",
+    "published": "2026-06-16",
+    "updated": "2026-09-08",
+    "summaryExcerpt": "A security vulnerability has been found in the IGEL OS Boot Registry. This affects the following product versions:",
+    "severity": "High",
+    "score": 7.6,
+    "cves": [
+      "CVE-2026-82017"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [
+      {
+        "track": "os",
+        "label": "12.7.6",
+        "build": "os-12.7.6",
+        "announced": false
+      }
+    ],
+    "components": [],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-35",
+    "title": "IGEL OS Kernel Vulnerability",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-35-igel-os-kernel-vulnerability",
+    "published": "2026-09-03",
+    "updated": "2026-09-03",
+    "summaryExcerpt": "A security vulnerability has been found in the Linux kernel used in IGEL OS. This affects the following product versions:",
+    "severity": "High",
+    "score": 7.8,
+    "cves": [
+      "CVE-2026-53362"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [
+      {
+        "track": "os",
+        "label": "12.10.1",
+        "build": "os-12.10.1",
+        "announced": true
+      },
+      {
+        "track": "lts",
+        "label": "12.8.4 LTS",
+        "build": "os-12.8.4",
+        "announced": true
+      }
+    ],
+    "components": [],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-33",
+    "title": "Critical Firefox ESR Vulnerabilities",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-33-critical-firefox-esr-vulnerabilities",
+    "published": "2026-09-02",
+    "updated": "2026-09-02",
+    "summaryExcerpt": "Multiple security vulnerabilities have been found in Firefox ESR, a web browser used in IGEL OS. This affects the following product versions:",
+    "severity": "Critical",
+    "score": 9.8,
+    "cves": [
+      "CVE-2026-74935",
+      "CVE-2026-74936",
+      "CVE-2026-74939",
+      "CVE-2026-74940",
+      "CVE-2026-74941",
+      "CVE-2026-74942",
+      "CVE-2026-74946"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [],
+    "components": [
+      "Firefox ESR"
+    ],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-34",
+    "title": "Critical Chromium Vulnerabilities",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-34-critical-chromium-vulnerabilities",
+    "published": "2026-09-01",
+    "updated": "2026-09-01",
+    "summaryExcerpt": "Multiple security vulnerabilities have been found in Chromium, a web browser used in IGEL OS. This affects the following product versions:",
+    "severity": "Critical",
+    "score": 9.6,
+    "cves": [
+      "CVE-2026-19149",
+      "CVE-2026-19168",
+      "CVE-2026-19169",
+      "CVE-2026-19172",
+      "CVE-2026-19556",
+      "CVE-2026-19558",
+      "CVE-2026-19559",
+      "CVE-2026-19560"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [],
+    "components": [
+      "Chromium"
+    ],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-32",
+    "title": "Critical Chromium Vulnerabilities",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-32-critical-chromium-vulnerabilities",
+    "published": "2026-08-05",
+    "updated": "2026-08-06",
+    "summaryExcerpt": "Multiple security vulnerabilities have been found in Chromium, a web browser used in IGEL OS. This affects the following product versions:",
+    "severity": "Critical",
+    "score": 9.6,
+    "cves": [
+      "CVE-2026-15901",
+      "CVE-2026-16807",
+      "CVE-2026-17650",
+      "CVE-2026-17652",
+      "CVE-2026-17653",
+      "CVE-2026-17655",
+      "CVE-2026-17656",
+      "CVE-2026-17679"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [],
+    "components": [
+      "Chromium"
+    ],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-31",
+    "title": "Chromium Vulnerabilities",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-31-chromium-vulnerabilities",
+    "published": "2026-07-24",
+    "updated": "2026-07-24",
+    "summaryExcerpt": "Multiple security vulnerabilities have been found in Chromium, a web browser used in IGEL OS. This affects the following product versions:",
+    "severity": "High",
+    "score": 8.8,
+    "cves": [
+      "CVE-2026-15112",
+      "CVE-2026-15114",
+      "CVE-2026-15129",
+      "CVE-2026-15764",
+      "CVE-2026-15765",
+      "CVE-2026-15776"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [],
+    "components": [
+      "Chromium"
+    ],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-30",
+    "title": "Critical Firefox ESR Vulnerabilities",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-30-critical-firefox-esr-vulnerabilities",
+    "published": "2026-07-22",
+    "updated": "2026-07-22",
+    "summaryExcerpt": "Multiple security vulnerabilities have been found in Firefox ESR, a web browser used in IGEL OS. This affects the following product versions:",
+    "severity": null,
+    "score": null,
+    "cves": [
+      "CVE-2026-15718",
+      "CVE-2026-15719",
+      "CVE-2026-16349",
+      "CVE-2026-16351",
+      "CVE-2026-16369"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [],
+    "components": [
+      "Firefox ESR"
+    ],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-29",
+    "title": "Critical Chromium Vulnerabilities",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-29-critical-chromium-vulnerabilities",
+    "published": "2026-07-15",
+    "updated": "2026-07-15",
+    "summaryExcerpt": "Multiple security vulnerabilities have been found in Chromium, a web browser used in IGEL OS. This affects the following product versions:",
+    "severity": "Critical",
+    "score": 9.6,
+    "cves": [
+      "CVE-2026-13781",
+      "CVE-2026-13782",
+      "CVE-2026-13783",
+      "CVE-2026-13784",
+      "CVE-2026-13791",
+      "CVE-2026-14382"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [],
+    "components": [
+      "Chromium"
+    ],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-27",
+    "title": "Firefox ESR Vulnerabilities",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-27-firefox-esr-vulnerabilities",
+    "published": "2026-07-09",
+    "updated": "2026-07-09",
+    "summaryExcerpt": "Multiple security vulnerabilities have been found in Firefox ESR, a web browser used in IGEL OS. This affects the following product versions:",
+    "severity": "High",
+    "score": 7.5,
+    "cves": [
+      "CVE-2026-8388",
+      "CVE-2026-8391",
+      "CVE-2026-8401",
+      "CVE-2026-8946",
+      "CVE-2026-8947"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [],
+    "components": [
+      "Firefox ESR"
+    ],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-24",
+    "title": "Multiple Critical Chromium Vulnerabilities",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-24-multiple-critical-chromium-vulnerabilities",
+    "published": "2026-06-08",
+    "updated": "2026-07-09",
+    "summaryExcerpt": "Multiple security vulnerabilities have been found in Chromium, a web browser used in IGEL OS. This affects the following product versions:",
+    "severity": "Critical",
+    "score": 9.6,
+    "cves": [
+      "CVE-2026-9873",
+      "CVE-2026-9874",
+      "CVE-2026-9885",
+      "CVE-2026-9891"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [],
+    "components": [
+      "Chromium"
+    ],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-28",
+    "title": "Critical Chromium Vulnerabilities",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-28-critical-chromium-vulnerabilities",
+    "published": "2026-06-02",
+    "updated": "2026-07-02",
+    "summaryExcerpt": "Multiple security vulnerabilities have been found in Chromium, a web browser used in IGEL OS. This affects the following product versions:",
+    "severity": "Critical",
+    "score": 9.6,
+    "cves": [
+      "CVE-2026-13774",
+      "CVE-2026-13775",
+      "CVE-2026-13776",
+      "CVE-2026-13778",
+      "CVE-2026-13780",
+      "CVE-2026-13782",
+      "CVE-2026-13783",
+      "CVE-2026-13786",
+      "CVE-2026-13787",
+      "CVE-2026-13791",
+      "CVE-2026-13809"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [],
+    "components": [
+      "Chromium"
+    ],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-25",
+    "title": "IGEL OS File Overwrite Vulnerability",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-25-igel-os-file-overwrite-vulnerability",
+    "published": "2026-07-02",
+    "updated": "2026-07-02",
+    "summaryExcerpt": "A security vulnerability regarding file downloads in web browsers has been found in IGEL OS. This affects the following product versions:",
+    "severity": "Medium",
+    "score": 6.3,
+    "cves": [],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [],
+    "components": [
+      "Chromium",
+      "Firefox ESR"
+    ],
+    "fixStatements": [],
+    "mitigation": true
+  },
+  {
+    "id": "ISN 2026-23",
+    "title": "Evince PDF Viewer Vulnerability",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-23-evince-pdf-viewer-vulnerability",
+    "published": "2026-06-18",
+    "updated": "2026-06-18",
+    "summaryExcerpt": "A security vulnerability has been found in Evince, a PDF viewer used in IGEL OS. This affects the following product versions:",
+    "severity": "High",
+    "score": 7.8,
+    "cves": [
+      "CVE-2026-46529"
+    ],
+    "rceCves": [
+      "CVE-2026-46529"
+    ],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [],
+    "components": [
+      "Evince"
+    ],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-26",
+    "title": "Chromium Vulnerabilities",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-26-chromium-vulnerabilities",
+    "published": "2026-06-16",
+    "updated": "2026-06-16",
+    "summaryExcerpt": "Multiple security vulnerabilities have been found in Chromium, a web browser used in IGEL OS. This affects the following product versions:",
+    "severity": "High",
+    "score": 8.3,
+    "cves": [
+      "CVE-2026-11629",
+      "CVE-2026-11630",
+      "CVE-2026-11632",
+      "CVE-2026-11640",
+      "CVE-2026-11642",
+      "CVE-2026-11643",
+      "CVE-2026-11644",
+      "CVE-2026-11649",
+      "CVE-2026-11650",
+      "CVE-2026-11666",
+      "CVE-2026-11675",
+      "CVE-2026-11676",
+      "CVE-2026-11682"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [],
+    "components": [
+      "Chromium"
+    ],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-22",
+    "title": "Firefox ESR Vulnerabilities",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-22-firefox-esr-vulnerabilities",
+    "published": "2026-06-02",
+    "updated": "2026-06-02",
+    "summaryExcerpt": "Multiple security vulnerabilities have been found in Firefox ESR, a web browser used in IGEL OS. This affects the following product versions:",
+    "severity": "High",
+    "score": 7.3,
+    "cves": [
+      "CVE-2026-8388",
+      "CVE-2026-8391",
+      "CVE-2026-8401",
+      "CVE-2026-8946",
+      "CVE-2026-8947"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [],
+    "components": [
+      "Firefox ESR"
+    ],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-21",
+    "title": "Chromium Vulnerabilities",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-21-chromium-vulnerabilities",
+    "published": "2026-05-13",
+    "updated": "2026-05-13",
+    "summaryExcerpt": "Multiple security vulnerabilities have been found in Chromium, a web browser used in IGEL OS. This affects the following product versions:",
+    "severity": "High",
+    "score": 8.8,
+    "cves": [
+      "CVE-2026-7896",
+      "CVE-2026-7901",
+      "CVE-2026-7906",
+      "CVE-2026-7907",
+      "CVE-2026-7910"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [],
+    "components": [
+      "Chromium"
+    ],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-18",
+    "title": "“Copy fail” Kernel Vulnerability",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-18-copy-fail-kernel-vulnerability",
+    "published": "2026-05-08",
+    "updated": "2026-05-08",
+    "summaryExcerpt": "An important security vulnerability has been found in the Linux Kernel used in IGEL OS. This affects the following product versions:",
+    "severity": "High",
+    "score": 7.8,
+    "cves": [
+      "CVE-2026-31431"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [
+      {
+        "track": "lts",
+        "label": "12.8.2 LTS",
+        "build": "os-12.8.2",
+        "announced": true
+      },
+      {
+        "track": "os",
+        "label": "12.9.0",
+        "build": "os-12.9.0",
+        "announced": true
+      }
+    ],
+    "components": [],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-17",
+    "title": "Critical Chromium Vulnerability",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-17-critical-chromium-vulnerability",
+    "published": "2026-05-04",
+    "updated": "2026-05-04",
+    "summaryExcerpt": "Multiple security vulnerabilities have been found in Chromium, a web browser used in IGEL OS. This affects the following product versions:",
+    "severity": "Critical",
+    "score": 9.8,
+    "cves": [
+      "CVE-2026-7333",
+      "CVE-2026-7334",
+      "CVE-2026-7358",
+      "CVE-2026-7359",
+      "CVE-2026-7363"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [],
+    "components": [
+      "Chromium"
+    ],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-16",
+    "title": "Firefox Vulnerabilities",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-16-firefox-vulnerabilities",
+    "published": "2026-05-04",
+    "updated": "2026-05-04",
+    "summaryExcerpt": "Multiple security vulnerabilities have been found in Firefox ESR, a web browser used in IGEL OS. This affects the following product versions:",
+    "severity": "High",
+    "score": 7.3,
+    "cves": [
+      "CVE-2026-7320",
+      "CVE-2026-7322",
+      "CVE-2026-7323"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [],
+    "components": [
+      "Firefox ESR"
+    ],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-15",
+    "title": "X.Org Vulnerabilities",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-15-x-org-vulnerabilities",
+    "published": "2026-04-29",
+    "updated": "2026-04-29",
+    "summaryExcerpt": "Multiple security vulnerabilities have been found in X.Org, a display server used in IGEL OS. This affects the following product versions:",
+    "severity": "High",
+    "score": 7.8,
+    "cves": [
+      "CVE-2026-33999",
+      "CVE-2026-34000",
+      "CVE-2026-34001",
+      "CVE-2026-34002",
+      "CVE-2026-34003"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [
+      {
+        "track": "os",
+        "label": "12.8.1",
+        "build": "os-12.8.1",
+        "announced": true
+      }
+    ],
+    "components": [],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-13",
+    "title": "Reset to Factory Defaults Vulnerability",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-13-reset-to-factory-defaults-vulnerability",
+    "published": "2026-04-29",
+    "updated": "2026-04-29",
+    "summaryExcerpt": "A security vulnerability has been found in a reset to factory defaults method in IGEL OS. This affects the following product versions:",
+    "severity": "Medium",
+    "score": 6.8,
+    "cves": [],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [
+      {
+        "track": "os",
+        "label": "12.8.0",
+        "build": "os-12.8.0",
+        "announced": false
+      }
+    ],
+    "components": [],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-14",
+    "title": "Critical Chromium Vulnerabilities",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-14-critical-chromium-vulnerabilities",
+    "published": "2026-04-28",
+    "updated": "2026-04-28",
+    "summaryExcerpt": "Multiple security vulnerabilities have been found in Chromium, a web browser used in IGEL OS. This affects the following product versions:",
+    "severity": "Critical",
+    "score": 9.6,
+    "cves": [
+      "CVE-2026-6296",
+      "CVE-2026-6297",
+      "CVE-2026-6298",
+      "CVE-2026-6299",
+      "CVE-2026-6300",
+      "CVE-2026-6305",
+      "CVE-2026-6306",
+      "CVE-2026-6358",
+      "CVE-2026-6359"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [],
+    "components": [
+      "Chromium"
+    ],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-12",
+    "title": "Critical Firefox ESR Vulnerabilities",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-12-critical-firefox-esr-vulnerabilities",
+    "published": "2026-04-28",
+    "updated": "2026-04-28",
+    "summaryExcerpt": "Critical security vulnerabilities have been found in Firefox ESR, a web browser used in IGEL OS. This affects the following product versions:",
+    "severity": "Critical",
+    "score": 9.8,
+    "cves": [
+      "CVE-2026-5731",
+      "CVE-2026-5732",
+      "CVE-2026-5734"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [],
+    "components": [
+      "Firefox ESR"
+    ],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-10",
+    "title": "Chromium Vulnerabilities Exploited in the Wild",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-10-chromium-vulnerabilities-exploited-in-the-wild",
+    "published": "2026-04-15",
+    "updated": "2026-04-15",
+    "summaryExcerpt": "Multiple security vulnerabilities have been found in Chromium, a web browser used in IGEL OS. This affects the following product versions:",
+    "severity": "High",
+    "score": 8.8,
+    "cves": [
+      "CVE-2026-5279",
+      "CVE-2026-5281",
+      "CVE-2026-5284",
+      "CVE-2026-5286",
+      "CVE-2026-5287"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [],
+    "components": [
+      "Chromium"
+    ],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-11",
+    "title": "Firefox ESR Vulnerabilities",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-11-firefox-esr-vulnerabilities",
+    "published": "2026-04-08",
+    "updated": "2026-04-08",
+    "summaryExcerpt": "Several security vulnerabilities have been found in Firefox ESR, a web browser used in IGEL OS. This affects the following product versions:",
+    "severity": "High",
+    "score": 8.6,
+    "cves": [
+      "CVE-2026-4685",
+      "CVE-2026-4686",
+      "CVE-2026-4687",
+      "CVE-2026-4688",
+      "CVE-2026-4689",
+      "CVE-2026-4690",
+      "CVE-2026-4692",
+      "CVE-2026-4696",
+      "CVE-2026-4698"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [],
+    "components": [
+      "Firefox"
+    ],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-09",
+    "title": "UMS Information Disclosure",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-09-ums-information-disclosure",
+    "published": "2026-04-01",
+    "updated": "2026-04-01",
+    "summaryExcerpt": "A security vulnerability has been found in the UMS. This affects the following product versions:",
+    "severity": "High",
+    "score": 8.6,
+    "cves": [],
+    "rceCves": [],
+    "tracks": [
+      "ums"
+    ],
+    "products": [
+      "ums"
+    ],
+    "affectedGroups": [],
+    "targets": [
+      {
+        "track": "ums",
+        "label": "12.11.100",
+        "build": "ums-12.11.100",
+        "announced": true
+      }
+    ],
+    "components": [],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-07",
+    "title": "AppArmor Vulnerabilities",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-07-apparmor-vulnerabilities",
+    "published": "2026-03-26",
+    "updated": "2026-03-30",
+    "summaryExcerpt": "A security vulnerability has been found in AppArmor, a mandatory access control (MAC) system used in IGEL OS. This affects the following product versions:",
+    "severity": "High",
+    "score": 7.8,
+    "cves": [
+      "CVE-2026-23268",
+      "CVE-2026-23269"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [
+      {
+        "track": "os",
+        "label": "12.8.1",
+        "build": "os-12.8.1",
+        "announced": true
+      }
+    ],
+    "components": [],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-08",
+    "title": "Telnetd Vulnerabilities",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-08-telnetd-vulnerabilities",
+    "published": "2026-03-26",
+    "updated": "2026-03-26",
+    "summaryExcerpt": "A security vulnerability has been found in Telnetd, a network service used in IGEL OS for the Secure Terminal feature. This affects the following…",
+    "severity": "High",
+    "score": 7.8,
+    "cves": [
+      "CVE-2026-24061",
+      "CVE-2026-32746"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [
+      {
+        "track": "os",
+        "label": "12.7.6",
+        "build": "os-12.7.6",
+        "announced": true
+      }
+    ],
+    "components": [],
+    "fixStatements": [
+      {
+        "status": "notApplicable",
+        "statement": "OS 11 is not affected, as it uses a different Telnetd implementation."
+      }
+    ],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-06",
+    "title": "Chromium Vulnerabilities Exploited in the Wild",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-06-chromium-vulnerabilities-exploited-in-",
+    "published": "2026-03-19",
+    "updated": "2026-03-19",
+    "summaryExcerpt": "A security vulnerability has been found in Chromium, a web browser used in IGEL OS. This affects the following product versions:",
+    "severity": "Critical",
+    "score": 9.8,
+    "cves": [
+      "CVE-2026-3909",
+      "CVE-2026-3913",
+      "CVE-2026-3914",
+      "CVE-2026-3915",
+      "CVE-2026-3916",
+      "CVE-2026-3917",
+      "CVE-2026-3918",
+      "CVE-2026-3920"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [],
+    "components": [
+      "Chromium"
+    ],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-05",
+    "title": "Firefox ESR Vulnerabilities",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-05-firefox-esr-vulnerabilities",
+    "published": "2026-03-02",
+    "updated": "2026-03-03",
+    "summaryExcerpt": "Multiple security vulnerabilities have been found in Firefox ESR, a web browser used in IGEL OS. This affects the following product versions:",
+    "severity": "High",
+    "score": 8.8,
+    "cves": [
+      "CVE-2026-2447",
+      "CVE-2026-2758",
+      "CVE-2026-2762",
+      "CVE-2026-2763",
+      "CVE-2026-2764",
+      "CVE-2026-2767",
+      "CVE-2026-2768",
+      "CVE-2026-2777",
+      "CVE-2026-2778"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [
+      {
+        "track": "os",
+        "label": "12.8.0",
+        "build": "os-12.8.0",
+        "announced": true
+      }
+    ],
+    "components": [
+      "Firefox ESR"
+    ],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-03",
+    "title": "OpenSSL Vulnerability",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-03-openssl-vulnerability",
+    "published": "2026-02-17",
+    "updated": "2026-03-03",
+    "summaryExcerpt": "A security vulnerability has been found in OpenSSL, a cryptography library and toolkit used in IGEL OS. This affects the following product versions:",
+    "severity": "High",
+    "score": 8.6,
+    "cves": [
+      "CVE-2025-15467"
+    ],
+    "rceCves": [
+      "CVE-2025-15467"
+    ],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [
+      {
+        "track": "os",
+        "label": "12.8.0",
+        "build": "os-12.8.0",
+        "announced": true
+      }
+    ],
+    "components": [],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-04",
+    "title": "Chromium Vulnerabilities Exploited in the Wild",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-04-chromium-vulnerabilities-exploited-in-",
+    "published": "2026-02-24",
+    "updated": "2026-02-24",
+    "summaryExcerpt": "Multiple security vulnerabilities have been found in Chromium, a web browser used in IGEL OS. This affects the following product versions:",
+    "severity": "High",
+    "score": 8.8,
+    "cves": [
+      "CVE-2026-1504",
+      "CVE-2026-1861",
+      "CVE-2026-1862",
+      "CVE-2026-2313",
+      "CVE-2026-2314",
+      "CVE-2026-2315",
+      "CVE-2026-2441"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [],
+    "components": [
+      "Chromium"
+    ],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-02",
+    "title": "Chromium Vulnerabilities",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-02-chromium-vulnerabilities",
+    "published": "2026-02-17",
+    "updated": "2026-02-17",
+    "summaryExcerpt": "Multiple security vulnerabilities have been found in Chromium, a web browser used in IGEL OS. This affects the following product versions:",
+    "severity": "High",
+    "score": 8.8,
+    "cves": [
+      "CVE-2025-14765",
+      "CVE-2025-14766",
+      "CVE-2026-0628",
+      "CVE-2026-0899",
+      "CVE-2026-0900",
+      "CVE-2026-0901",
+      "CVE-2026-1220"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [],
+    "components": [
+      "Chromium"
+    ],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-01",
+    "title": "X.Org Server Vulnerabilities",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-01-x-org-server-vulnerabilities",
+    "published": "2026-01-15",
+    "updated": "2026-01-15",
+    "summaryExcerpt": "A security vulnerability has been found in X.Org, the display server used in IGEL OS. This affects the following product versions:",
+    "severity": "High",
+    "score": 7.3,
+    "cves": [
+      "CVE-2025-62229",
+      "CVE-2025-62230",
+      "CVE-2025-62231"
+    ],
+    "rceCves": [],
+    "tracks": [],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [],
+    "components": [],
+    "fixStatements": [],
+    "mitigation": false
+  }
+]

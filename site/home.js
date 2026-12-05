@@ -43,6 +43,7 @@ function renderLatest(){
       <span class="badge latest">${k==='osLts'?'LATEST LTS':'LATEST'}</span>
       <small>${title}</small><b>${esc(r.label)}</b>
       <span class="meta">${fmt(r.date)} · ${KIND[r.kind]}</span>
+      ${window.IGELUrgency(r).outerHTML}
       ${k==='osLts' && lineOf(r).eos ? `<span class="meta">LTS est. end ${fmt(lineOf(r).eos)}</span>` : ''}
       ${k!=='osLts' && feat && feat.id!==r.id ? `<span class="meta">highlights: ${NAME[p]} ${feat.version}</span>` : ''}
     </a>`;
@@ -92,6 +93,7 @@ function select(f, slide){
   const L = lineOf(f);
   $('relDate').innerHTML = `Released ${fmt(f.date)}` + (L ? ` ${pill(L.status)} · Latest in line: ${esc(L.latestBuild)}${L.eos ? ` · Estimated end: ${fmt(L.eos)}` : ''} · <a href="support.html#${esc(L.id)}">Support details</a>` : '');
   const N = f.slides.length + 1;
+  if (byId[f.id].urgency) $('relDate').append(window.IGELUrgency(byId[f.id]));
   $('highlightBadges').innerHTML = f.slides.map((s,i) => `<button class="chip" data-go="${i+1}" aria-controls="deck"><span aria-hidden="true">${areaIcon(s.area)}</span> ${esc(s.title)}</button>`).join('');
   $('slides').innerHTML = f.slides.map((s,i) => `<article class="slide" data-i="${i+1}" data-s="${i}">
     <div class="kicker">${esc(s.area)} · ${i+1}/${N-1}</div>
@@ -106,6 +108,9 @@ function select(f, slide){
   </article>`).join('');
   $('dots').innerHTML = Array.from({length:N}, (_,i) => `<button class="dot" data-i="${i}" aria-label="${i?'Slide '+(i+1):'Headlines'}"></button>`).join('');
   $('stack').innerHTML = f.stack.map(s => `<span><span aria-hidden="true">${stackIcon(s)}</span> ${esc(s)}</span>`).join('');
+  const lesser = $('lesserHighlights'), list = window.IGELLesserList(byId[f.id]);
+  lesser.querySelector('div').innerHTML = list;
+  lesser.hidden = !list;
   renderSecurity();
   $('source').innerHTML = `<a href="${esc(byId[f.id].url)}" target="_blank" rel="noopener">${esc(f.sourceLabel)} ↗</a><br><a href="issues.html?release=${encodeURIComponent(f.id)}">Known issues and fixes for this release</a><br><a href="trivia.html#${esc(f.id)}">Trivia for this release</a>`;
   if (f.upgradeNotes && f.product!=='icg') $('source').insertAdjacentHTML('beforeend', `<br><a href="upgrades.html#${esc(f.id)}">Upgrade precautions for this release</a>`);

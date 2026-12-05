@@ -72,12 +72,17 @@ function renderCveChart(){
   }).join('') || '<p>No releases match these filters.</p>';
 }
 
+function highlights(r){
+  const list = window.IGELLesserList(r);
+  return list ? `<details class="lesser"><summary>Highlights (${r.lesserHighlights.length})</summary>${list}</details>` : '';
+}
+
 function prs(r){
   const k = (kids[ownKey(r)] || []).slice().sort((a,b) => a.date.localeCompare(b.date));
   if (!k.length) return '';
   const open = $('hotfix').checked || k.some(x => x.latest || x.latestLts);
   return `<details class="prs grp"${open?' open':''}><summary>+${k.length} hotfix build${k.length>1?'s':''}</summary>${k.map(x =>
-    `<div class="sub" id="${x.id}"><span class="d">${x.date}</span><span>${esc(x.label)} ${badges(x)}</span><span>${issueLink(x)} · <a href="${x.url}" target="_blank" rel="noopener">notes ↗</a></span></div>`).join('')}</details>`;
+    `<div class="sub" id="${x.id}"><span class="d">${x.date}</span><span>${esc(x.label)} ${badges(x)}</span><span>${issueLink(x)} · <a href="${x.url}" target="_blank" rel="noopener">notes ↗</a></span>${window.IGELUrgency(x).outerHTML}${highlights(x)}</div>`).join('')}</details>`;
 }
 
 function render(){
@@ -116,7 +121,7 @@ function render(){
         return `<div class="list ${p}"><h3>${LABEL[p]}</h3>${rows.length ? rows.map(r =>
           `<div class="item ${r.kind}" id="${r.id}"><span class="d">${r.date}</span><span><span class="v">${esc(r.label)}</span>${
             r.kind==='major'?'<span class="badge major">FEATURE</span>':''}${r.lts?'<span class="badge lts">LTS</span>':''}${badges(r)}${r.featured?`<a class="badge feat" href="${link(r)}" aria-label="Open slideshow for ${esc(r.name)}">SLIDESHOW</a>`:''}</span>${
-            `<span>${issueLink(r)} · <a href="${link(r)}"${r.featured?'':' target="_blank" rel="noopener"'}>${r.featured?'highlights →':'notes ↗'}</a></span>`}${prs(r)}</div>`).join('')
+            `<span>${issueLink(r)} · <a href="${link(r)}"${r.featured?'':' target="_blank" rel="noopener"'}>${r.featured?'slideshow →':'notes ↗'}</a></span>`}${window.IGELUrgency(r).outerHTML}${highlights(r)}${prs(r)}</div>`).join('')
           : '<div class="empty">No releases</div>'}</div>`;
       }).join('')
     }</div></section>`;
@@ -131,6 +136,7 @@ function reveal(r){
   if (again) render();
   const row = $(r.id); if (!row) return;
   const d = row.closest('details'); if (d) d.open = true;
+  const list = row.querySelector(':scope > .lesser'); if (list) list.open = true;
   row.scrollIntoView({behavior:'smooth', block:'center'});
   row.classList.add('flash'); setTimeout(() => row.classList.remove('flash'), 1600);
 }

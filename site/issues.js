@@ -173,15 +173,7 @@
         return sort.value === 'oldest' ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date);
       });
       if (hits.length) {
-        const shown = Math.min(limit, hits.length);
-        const meter = node('progress');
-        meter.max = hits.length; meter.value = shown;
-        meter.setAttribute('aria-hidden', 'true');
-        const tally = node('span', '', 'issue-tally');
-        tally.append(node('strong', hits.length.toLocaleString()), hits.length === 1 ? ' match' : ' matches');
-        const visibility = node('span', '', 'issue-visible');
-        visibility.append(meter, shown === hits.length ? 'All shown' : `${shown.toLocaleString()} shown`);
-        $('count').replaceChildren(tally, ' ', visibility);
+        window.IGELResultCount($('count'),hits.length,limit);
       } else $('count').textContent = selected.size && [...selected].every(id => !sources[id])
         ? 'No issue notes are indexed for the selected releases.'
         : 'No matching entries. Try another symptom, clear a filter, or include security fixes.';

@@ -37,7 +37,7 @@
   <nav class="feeds">
     <a href="issues.html"><span aria-hidden="true">🔎</span> Issue search</a>
     <a href="index.html">✨ Highlights</a><a href="features.html"><span aria-hidden="true">🧩</span> All features</a><a href="timeline.html">🗓️ Timeline</a><a href="support.html">🛟 Support</a>
-    <a href="upgrades.html">⬆️ Upgrades</a>
+    <a href="upgrades.html">⬆️ Upgrades</a><a href="advisories.html">🛡️ Advisories</a>
     <a href="trivia.html">🦔 Trivia &amp; quiz</a>
   </nav>
 </header>
@@ -46,6 +46,11 @@
   <p class="api-intro">Every endpoint is a plain file, so a <code>GET</code> is all you need. Examples use the base URL of the site you are on:
     <span class="base" id="base"></span>. Release <code>kind</code> is <code>major</code> (feature release), <code>patch</code> (maintenance) or <code>hotfix</code> (IGEL OS PR build). IGEL OS dates are App Portal build dates.</p>
   <nav class="toc" id="toc" aria-label="Endpoints"></nav>
+  <details class="panel" id="update-urgency"><summary>How update urgency is derived</summary>
+    <p>This is the guide’s rating of a build as an update target, not an IGEL recommendation. <strong>Skip</strong> means a newer build is already available on the same release line; it does not mean skip security updates. The reasons retain any security signals for the older build.</p>
+    <p><strong>Critical:</strong> an explicitly named fixed CVE has an indexed CVSS score of 9 or higher or appears in the <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA Known Exploited Vulnerabilities catalog</a>. A catalog match is not evidence of exploitation on IGEL devices. <strong>Recommended:</strong> a score of 7 or higher, a documented security fix even without a score, fix notes mentioning crashes, system freezes or data loss/corruption, or an estimated line end within six months or already passed. An approaching end calls for moving off the line, not extending its life by installing a patch.</p>
+    <p><strong>Routine priority</strong> (<code>optional</code> in the API): no stronger urgency signal was indexed for this build. This rates timing, not feature value or safety. Check the source notes and compatibility precautions for your environment. The index does not independently match IGEL security notices.</p>
+  </details>
   <div class="eps" id="eps"></div>
 </div>
 <footer>Not affiliated with IGEL Technology. Press / to search.<br><a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md" target="_blank" rel="noopener">IGEL Knowledge v0.7.0</a> · <span id="gen"></span> · <a class="repo-source" href="https://github.com/erikgraa/igel-knowledge" target="_blank" rel="noopener">https://github.com/erikgraa/igel-knowledge</a>
