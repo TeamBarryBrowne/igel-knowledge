@@ -21,7 +21,7 @@ RELEASES = ROOT / "site" / "api" / "releases.json"
 APPS = "https://app.igel.com/api/applications"
 # GitHub caps issue bodies at 65,536 characters
 MAX_NOTES = int(os.environ.get("MAX_NOTES_CHARS", "50000"))
-UA = {"User-Agent": "Mozilla/5.0 (compatible; igel-releases-curator; +https://github.com/erikgraa/igel-releases)"}
+UA = {"User-Agent": "Mozilla/5.0 (compatible; igel-knowledge-curator; +https://github.com/erikgraa/igel-knowledge)"}
 
 
 def get(url):
@@ -33,11 +33,16 @@ def load_json(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
+def catalog():
+    cloud = load_json(RELEASES.with_name("issues.json"))["cloudReleases"]
+    return load_json(RELEASES)["releases"] + [dict(r, kind="major" if r["version"].endswith(".100") else "patch") for r in cloud]
+
+
 def candidates(since_days, limit):
     featured = {d["id"] for d in load_json(FEATURED)}
     cutoff = (date.today() - timedelta(days=since_days)).isoformat()
-    rel = [r for r in load_json(RELEASES)["releases"]
-           if r["kind"] == "major" and r["id"] not in featured and r["date"] >= cutoff]
+    rel = [r for r in catalog()
+           if r["kind"] == "major" and r["id"] not in featured and r.get("date", "") >= cutoff]
     rel.sort(key=lambda r: r["date"], reverse=True)
     return [{"id": r["id"], "name": r["name"], "date": r["date"]} for r in rel[:limit]]
 
@@ -53,13 +58,13 @@ def text_of(page):
 
 def release_notes(r):
     """Returns (source URL, source label, notes text)."""
-    if r["product"] == "ums":
+    if r["product"] in ("ums", "icg"):
         page = get(r["url"])
         # The KB page is a short header that links the full Readme as a .txt attachment
         m = re.search(r'href="([^"]+?\.txt[^"]*)"', page)
         if m:
-            return r["url"], f"IGEL KB: Notes for Release IGEL UMS {r['version']}", get(urllib.parse.urljoin(r["url"], html.unescape(m.group(1))))
-        return r["url"], f"IGEL KB: Notes for Release IGEL UMS {r['version']}", text_of(page)
+            return r["url"], f"IGEL KB: {r['name']} release notes", get(urllib.parse.urljoin(r["url"], html.unescape(m.group(1))))
+        return r["url"], f"IGEL KB: {r['name']} release notes", text_of(page)
     apps = [a for a in json.loads(get(APPS)) if a.get("name") == "base_system"]
     rows = load_json(ROOT / "json" / "os-dates.json")
     wanted = {row["v"] for row in rows if re.sub(r"^12\.0+(\d)", r"12.\1", row["pub"]).split(" ")[0] == r["version"]
@@ -94,6 +99,10 @@ def issue_body(r):
 **Rules**
 - Follow the format of the existing decks (e.g. `{example}`); `scripts/deck.py` is the schema. Keep the file order: IGEL OS first, newest first within a product.
 - Use **only** facts from the release notes below. Never invent settings, registry keys, menu paths, commands or API endpoints.
+- If these notes explicitly enhance, remove or replace an earlier highlight, append a `history` entry to that earlier slide with `release` (this release id), `change` (`Enhanced`, `Removed` or `Replaced`), and `detail` explaining the scope. Never infer removal or continued availability from silence.
+- When the notes explicitly drop a supported host OS or database, include a highlight with area `Supported environment` naming the platform and version. Do not leave upgrade blockers only in tidbits.
+- Use the `Warning` snippet label for a required compatibility check or pre-upgrade precaution; keep general information labeled `Info`.
+- Add `upgradeNotes` only for upgrade, rollback or compatibility precautions explicitly documented for this release. Preserve the affected versions, hardware and other conditions. Do not infer a supported upgrade path.
 - `slides`: the 3–6 most significant new features (no overview slide; it is generated). Each has `area`, `title`, `what` (1–2 sentences), `why` (1–2 sentences on why an admin cares) and `enable` (1–3 snippets).
 - `enable[].label` is one of: {", ".join(sorted(LABELS))}. Use `IGEL OS shell` (`setparam <key> <value>`) only when the notes name the registry key, and `IMI API`/`PowerShell` only for documented endpoints; otherwise `Info`.
 - Add `"note": "⚠ …"` to any slide with a detail the notes don't state (e.g. an exact menu path).
@@ -125,7 +134,7 @@ def main():
         output(candidates=json.dumps(c))
         return 0
     if a.issue:
-        r = next((x for x in load_json(RELEASES)["releases"] if x["id"] == a.issue), None)
+        r = next((x for x in catalog() if x["id"] == a.issue), None)
         if not r:
             sys.exit(f"unknown release {a.issue}")
         sys.stdout.reconfigure(encoding="utf-8")

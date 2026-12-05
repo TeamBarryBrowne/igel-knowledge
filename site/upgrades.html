@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IGEL Knowledge: upgrade notes</title>
+<meta name="description" content="Version-specific upgrade and rollback precautions from official IGEL release notes.">
+<!-- social -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IGEL Knowledge">
+<meta property="og:title" content="IGEL Knowledge: upgrade notes">
+<meta property="og:description" content="Version-specific upgrade and rollback precautions from official IGEL release notes.">
+<meta property="og:url" content="https://igel.graa.dev/upgrades.html">
+<meta property="og:image" content="https://igel.graa.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IGEL Knowledge: issue search and release notes for OS, UMS and Cloud Gateway">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IGEL Knowledge: upgrade notes">
+<meta name="twitter:description" content="Version-specific upgrade and rollback precautions from official IGEL release notes.">
+<meta name="twitter:image" content="https://igel.graa.dev/og.png">
+<!-- /social -->
+<link rel="icon" href="hedgehog.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header>
+  <a href="index.html" class="logo"><img src="hedgehog.svg" alt="IGEL Knowledge home"></a>
+  <div><h1><span class="g">IGEL Knowledge</span>: upgrade notes</h1>
+    <p>What IGEL specifically calls out before an upgrade, after installation, or when rolling back.</p></div>
+  <div class="header-tools"><button class="search-btn" id="searchBtn" aria-label="Search (press /)">🔎 Search <kbd>/</kbd></button><button class="theme-btn" id="themeBtn">☀️ Light</button><nav class="header-resources" aria-label="Developer resources"><a href="feed.xml" title="RSS feed">RSS</a><a href="feed.json" title="JSON Feed">JSON</a><a href="api.html" title="API documentation">API</a></nav></div>
+  <nav class="feeds">
+    <a href="issues.html">🔎 Issue search</a><a href="index.html">✨ Highlights</a><a href="features.html"><span aria-hidden="true">🧩</span> All features</a><a href="timeline.html">🗓️ Timeline</a><a href="support.html">🛟 Support</a>
+    <a href="upgrades.html" class="here" aria-current="page">⬆️ Upgrades</a><a href="trivia.html">🦔 Trivia &amp; quiz</a>
+  </nav>
+</header>
+<main class="wrap">
+  <div class="upgrade-intro"><span class="kicker">Change planning</span>
+    <h2>Upgrade field guide</h2>
+    <p>Start with the newest OS, OS LTS and UMS builds that have upgrade notes. Open a badge to read them, or use Show more for earlier versions. <a href="support.html">Line statuses</a> are estimates, not a supported upgrade-path matrix.</p>
+  </div>
+  <div class="upgrade-filters">
+    <fieldset id="upgradeProducts" class="kb-chips"><legend>Products</legend>
+      <button type="button" class="chip product-os" value="os" aria-pressed="true"><span aria-hidden="true">🖥️</span> IGEL OS</button>
+      <button type="button" class="chip product-ums" value="ums" aria-pressed="true"><span aria-hidden="true">🗄️</span> IGEL UMS</button>
+    </fieldset>
+    <label><span aria-hidden="true">🏷️</span> Version <select id="upgradeVersion"><option value="">All versions</option></select></label>
+    <div class="kb-chips"><button type="button" class="chip" id="upgradeNotesOnly" aria-pressed="true"><span aria-hidden="true">📋</span> With upgrade notes only</button></div>
+  </div>
+  <aside class="panel upgrade-backup" id="umsBackup" aria-label="General UMS upgrade advice">
+    <strong><span aria-hidden="true">⚠️</span> Before updating UMS</strong>
+    <p>Back up the UMS database and certificates, including their private keys, and verify that you can restore them. If UMS runs in a virtual machine and your platform supports it, take a snapshot for quick rollback. A snapshot does not replace the backups or capture a database hosted on another server.</p>
+  </aside>
+  <p id="upgradeCount" role="status"></p>
+  <button type="button" class="chip" id="moreUpgrades" aria-expanded="false" aria-controls="upgradeList" hidden>Show more</button>
+  <div id="upgradeList"></div>
+  <noscript>Enable JavaScript or open the <a href="api/featured.json">featured release data</a>.</noscript>
+</main>
+<footer>Not affiliated with IGEL Technology. <a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md">IGEL Knowledge v0.7.0</a> · <a class="repo-source" href="https://github.com/erikgraa/igel-knowledge">Source: https://github.com/erikgraa/igel-knowledge</a>
+<nav class="footer-tools" aria-label="Resources"><a href="https://blog.graa.dev" aria-label="Erik's blog">✍</a></nav></footer>
+<script src="data.js"></script>
+<script src="search.js"></script>
+<script src="upgrades.js"></script>
+</body>
+</html>

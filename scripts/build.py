@@ -13,13 +13,14 @@ from email.utils import format_datetime
 from pathlib import Path
 
 from deck import validate as validate_deck
+from release_ids import os_release
+from security_highlights import fixed_by_release
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 DEFAULT_BASE = "https://igel.graa.dev/"
-OS_SOURCE = "https://app.igel.com/"
 UMS_NOTES = "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-{}"
-REPO = "https://github.com/erikgraa/igel-releases"
+REPO = "https://github.com/erikgraa/igel-knowledge"
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--base-url", default=os.environ.get("SITE_URL") or DEFAULT_BASE)
@@ -38,20 +39,6 @@ for f in featured:
         sys.exit(f"json/featured.json: {f.get('id')}: " + "; ".join(problems))
 
 
-def os_release(row):
-    pub = row["pub"]
-    pub = re.sub(r" BUILD \d+", "", pub)
-    pub = re.sub(r"^12\.00\.", "12.0.", pub)
-    pub = re.sub(r"^12\.0(\d)\.", r"12.\1.", pub)
-    lts = " LTS" in pub
-    base = re.match(r"(12\.\d+\.\d+)", pub).group(1)
-    pr = re.search(r"PR (\d+)", pub)
-    kind = "hotfix" if pr else ("major" if re.search(r"\.(0|900|100)$", base) else "patch")
-    rid = f"os-{base}" + (f"-pr{pr.group(1)}" if pr else "")
-    return {"id": rid, "product": "os", "name": f"IGEL OS {pub}", "version": base,
-            "label": pub, "date": row["d"], "kind": kind, "lts": lts, "url": OS_SOURCE}
-
-
 def ums_release(row):
     v, d = row["v"], row["d"]
     if v == "12.06.120" and d == "2024-01-16":
@@ -63,9 +50,19 @@ def ums_release(row):
 
 
 releases = [os_release(r) for r in load("os-dates.json")] + [ums_release(r) for r in load("ums-dates.json")]
-by_id = {r["id"]: r for r in releases}
+issue_snapshot = json.loads((SITE / "api" / "issues.json").read_text(encoding="utf-8"))
+cloud_releases = issue_snapshot["cloudReleases"]
+fixed_cves = fixed_by_release(issue_snapshot["issues"])
+for r in releases:
+    r["security"] = {"cves": sorted(fixed_cves.get(r["id"], ()))}
+by_id = {r["id"]: r for r in releases + cloud_releases}
 for f in featured:
     r = by_id[f["id"]]
+    for slide in f["slides"]:
+        for h in slide.get("history", []):
+            later = by_id.get(h["release"])
+            if not later or later["product"] != r["product"] or later["date"] <= r["date"]:
+                sys.exit(f"{f['id']}: expected a later {r['product']} release for {h['release']}")
     r["featured"] = True
     r["highlights"] = [s["title"] for s in f["slides"]]
     if f["product"] == "ums":
@@ -98,7 +95,7 @@ def fetch_lifecycle():
     cached = json.loads(LIFECYCLE_CACHE.read_text(encoding="utf-8")) if LIFECYCLE_CACHE.exists() else None
     try:
         from urllib.request import Request, urlopen
-        raw = urlopen(Request(LIFECYCLE_URL, headers={"User-Agent": "igel-releases (+" + REPO + ")"}), timeout=30).read().decode("utf-8", "replace")
+        raw = urlopen(Request(LIFECYCLE_URL, headers={"User-Agent": "igel-knowledge (+" + REPO + ")"}), timeout=30).read().decode("utf-8", "replace")
         t = re.sub(r"<(script|style)[\s\S]*?</\1>", " ", raw)
         t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t)))
 
@@ -270,11 +267,11 @@ items = [f"""  <item>
 write("feed.xml", f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-  <title>IGEL Releases: IGEL OS 12 &amp; UMS 12</title>
+  <title>IGEL Knowledge: IGEL OS 12 &amp; UMS 12</title>
   <link>{BASE}</link>
   <atom:link href="{BASE}feed.xml" rel="self" type="application/rss+xml"/>
   <description>New IGEL OS 12 and UMS 12 releases with feature highlights.</description>
-  <generator>IGEL Releases {VERSION}</generator>
+  <generator>IGEL Knowledge {VERSION}</generator>
   <lastBuildDate>{format_datetime(gen_dt)}</lastBuildDate>
 {chr(10).join(items)}
 </channel>
@@ -283,7 +280,7 @@ write("feed.xml", f"""<?xml version="1.0" encoding="UTF-8"?>
 
 dump("feed.json", {
     "version": "https://jsonfeed.org/version/1.1",
-    "title": "IGEL Releases: IGEL OS 12 & UMS 12",
+    "title": "IGEL Knowledge: IGEL OS 12 & UMS 12",
     "home_page_url": BASE, "feed_url": BASE + "feed.json",
     "items": [{"id": r["id"], "title": r["name"], "url": page(r),
                "external_url": r["url"], "content_text": summary(r),
@@ -291,14 +288,18 @@ dump("feed.json", {
                "tags": [r["product"], r["kind"]] + (["lts"] if r["lts"] else [])} for r in releases]})
 
 write("data.js", "window.IGEL=" + json.dumps(
-    {**meta, "releases": releases, "featured": featured,
+    {**meta, "releases": releases, "cloudReleases": cloud_releases, "featured": featured,
      "latest": {k: v["id"] if v else None for k, v in LATEST.items()}, "support": SUPPORT}, ensure_ascii=False) + ";\n")
 
-# Stamp "IGEL Releases vX.Y.Z" (one link to the changelog) into every page footer so it also shows without JavaScript
-stamp = f'<a class="ver" href="{REPO}/blob/main/CHANGELOG.md">IGEL Releases v{VERSION}</a>'
+# Stamp the version into every page footer so it also shows without JavaScript
+stamp = f'<a class="ver" href="{REPO}/blob/main/CHANGELOG.md">IGEL Knowledge v{VERSION}</a>'
+repo_link = f'<a class="repo-source" href="{REPO}">Source: {REPO}</a>'
 for p in SITE.glob("*.html"):
     text = p.read_text(encoding="utf-8")
-    new = re.sub(r'(IGEL Releases )?<a class="ver"[^>]*>[^<]*</a>', stamp, text)
+    new = re.sub(r'(IGEL Knowledge )?<a class="ver"[^>]*>[^<]*</a>', stamp, text)
+    new = new.replace(f'<a href="{REPO}">source</a>', repo_link)
+    if repo_link not in new:
+        new = new.replace(stamp, stamp + " · " + repo_link)
     if new != text:
         p.write_text(new, encoding="utf-8", newline="\n")
         material.append(p.name)
@@ -310,10 +311,10 @@ def social(page, text):
     m = re.search(r'<meta name="description" content="([^"]*)"', text)
     desc = m.group(1) if m else "What's new in IGEL OS 12 and IGEL UMS 12: feature slideshows, timeline, support status and a JSON API."
     url = BASE if page == "index.html" else BASE + page
-    tags = [("property", "og:type", "website"), ("property", "og:site_name", "IGEL Releases"),
+    tags = [("property", "og:type", "website"), ("property", "og:site_name", "IGEL Knowledge"),
             ("property", "og:title", title), ("property", "og:description", desc), ("property", "og:url", url),
             ("property", "og:image", BASE + "og.png"), ("property", "og:image:width", "1200"),
-            ("property", "og:image:height", "630"), ("property", "og:image:alt", "IGEL Releases: what's new in IGEL OS 12 &amp; UMS 12"),
+            ("property", "og:image:height", "630"), ("property", "og:image:alt", "IGEL Knowledge: issue search and release notes for OS, UMS and Cloud Gateway"),
             ("name", "twitter:card", "summary_large_image"), ("name", "twitter:title", title),
             ("name", "twitter:description", desc), ("name", "twitter:image", BASE + "og.png")]
     return "<!-- social -->\n" + "\n".join(f'<meta {a}="{k}" content="{esc(v)}">' for a, k, v in tags) + "\n<!-- /social -->"
@@ -338,6 +339,6 @@ if os.environ.get("GITHUB_OUTPUT"):
         out.write(f"lifecycle_stale={'true' if LC.get('stale') else 'false'}\n")
         out.write(f"lifecycle_hash={LC['pageHash']}\n")
 
-print(f"IGEL Releases {VERSION}: {len(releases)} releases ({len(featured)} featured), {len(lines)} support lines, base {BASE}")
+print(f"IGEL Knowledge {VERSION}: {len(releases)} releases ({len(featured)} featured), {len(lines)} support lines, base {BASE}")
 print(f"lifecycle: hash {LC['pageHash']}" + (" (changed)" if LC_CHANGED else "") + (" (STALE cache)" if LC.get("stale") else ""))
 print("material changes: " + (", ".join(material) if material else "none"))

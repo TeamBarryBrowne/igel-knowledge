@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Smoke test of a running IGEL Releases container: content types, headers, 404 and a non-zero release count.
+# Smoke test of a running IGEL Knowledge container: content types, headers, 404 and a non-zero release count.
 # Usage: scripts/test-container.sh [base-url]   (default http://127.0.0.1:8080)
 set -euo pipefail
 
@@ -16,6 +16,8 @@ check_type / text/html
 check_type /timeline.html text/html
 check_type /api.html text/html
 check_type /support.html text/html
+check_type /issues.html text/html
+check_type /api/issues.json application/json
 check_type /healthz text/plain
 check_type /api/releases.json application/json
 check_type /api/latest.json application/json

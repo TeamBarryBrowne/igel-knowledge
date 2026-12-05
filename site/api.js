@@ -4,15 +4,29 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 const hl = code => code.split('\n').map(l => /^\s*#/.test(l) ? `<span class="c">${esc(l)}</span>` : esc(l)).join('\n');
 // Examples point at wherever the site is served (GitHub Pages, a custom domain or the container)
 const B = /^https?:$/.test(location.protocol) ? new URL('.', location.href).href : window.IGEL.base;
-$('gen').textContent = window.IGEL.generated;
 $('base').textContent = B;
 
 const EPS = [
+  {path: 'api/issues.json', title: 'Known issues and documented fixes', mime: 'application/json',
+   desc: 'Source-backed issue entries grouped across releases. Look up sources[releaseId][kind] for the official notes. Omission from later notes is not evidence of resolution.',
+   fields: '{ enrichmentVersion, sources, cloudReleases, noteHistory, issues: [ { id, product, kind, area, text, releases, firstSeen, archivedSources?, securityFix?, enrichment?: { headline, symptoms, remedy?, terms, identifiers, hasWorkaround } } ] }',
+   curl: `curl -s ${B}api/issues.json | jq '.issues[] | select(.kind=="fixed")'`,
+   ps: `(Invoke-RestMethod ${B}api/issues.json).issues | Where-Object kind -eq 'known'`},
   {path: 'api/releases.json', title: 'All releases', mime: 'application/json',
    desc: 'Every IGEL OS 12 and UMS 12 release, newest first, with metadata.',
-   fields: '{ generated, version, base, count, releases: [ { id, product, name, version, label, date, kind, lts, latest, latestLts, support: { line, status, eos? }, url, featured?, highlights? } ] }',
+   fields: '{ generated, version, base, count, releases: [ { id, product, name, version, label, date, kind, lts, latest, latestLts, support: { line, status, eos? }, security: { cves: [...] }, url, featured?, highlights? } ] }',
    curl: `# Feature releases of IGEL OS\ncurl -s ${B}api/releases.json \\\n  | jq -r '.releases[] | select(.product=="os" and .kind=="major") | "\\(.date)  \\(.name)"'`,
    ps: `# Feature releases of IGEL OS\n(Invoke-RestMethod ${B}api/releases.json).releases |\n  Where-Object { $_.product -eq 'os' -and $_.kind -eq 'major' } |\n  Select-Object date, name`},
+  {path: 'api/security-highlights.json', title: 'High and Critical security fixes', mime: 'application/json',
+   desc: 'CVE IDs named in documented fixes, grouped by release and limited to published High or Critical NVD assessments. No listing does not mean a build is unaffected.',
+   fields: '{ ratings: { [cve]: { score, source, version } }, releases: { [releaseId]: [cve, ...] } }',
+   curl: `curl -s ${B}api/security-highlights.json | jq '.releases | keys'`,
+   ps: `(Invoke-RestMethod ${B}api/security-highlights.json).releases.PSObject.Properties.Name`},
+  {path: 'api/ums-environments.json', title: 'UMS supported environments', mime: 'application/json',
+   desc: 'Version-specific server, client, database and browser listings with links to the IGEL notes.',
+   fields: '{ [releaseId]: { url, server, client, database, browser? } }',
+   curl: `curl -s ${B}api/ums-environments.json | jq '."ums-12.15.110"'`,
+   ps: `(Invoke-RestMethod ${B}api/ums-environments.json).'ums-12.15.110'`},
   {path: 'api/os.json', title: 'IGEL OS releases', mime: 'application/json',
    desc: 'IGEL OS 12 releases and PR builds only, as an array.',
    fields: '[ { id, product: "os", name, version, label, date, kind, lts, latest, latestLts, support, url } ]',
@@ -57,7 +71,7 @@ $('eps').innerHTML = EPS.map((e, i) => `<section class="ep" id="${slug(e.path)}"
   <p>${esc(e.desc)}</p>
   <p class="fields">${esc(e.fields)}</p>
   <div class="tabs"><button class="tab on" data-k="curl">curl</button><button class="tab" data-k="ps">PowerShell</button></div>
-  <div class="code"><button class="copy">Copy</button><pre>${hl(e.curl)}</pre></div>
+  <div class="code"><button class="copy">Copy</button><div class="snippet"><pre>${hl(e.curl)}</pre></div></div>
 </section>`).join('');
 
 $('eps').addEventListener('click', ev => {
@@ -65,10 +79,10 @@ $('eps').addEventListener('click', ev => {
   const e = EPS[+sec.dataset.i];
   if (ev.target.classList.contains('tab')) {
     sec.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t === ev.target));
-    sec.querySelector('pre').innerHTML = hl(e[ev.target.dataset.k]);
+    const key = ev.target.dataset.k, highlighted = hl(e[key]);
+    sec.querySelector('.snippet').innerHTML = key === 'ps' ? window.IGELSnippets.terminal(highlighted) : `<pre>${highlighted}</pre>`;
   } else if (ev.target.classList.contains('copy')) {
-    navigator.clipboard.writeText(sec.querySelector('pre').textContent);
-    ev.target.textContent = 'Copied ✓'; setTimeout(() => ev.target.textContent = 'Copy', 1200);
+    window.IGELSnippets.copy(ev.target, e[sec.querySelector('.tab.on').dataset.k]);
   }
 });
 })();

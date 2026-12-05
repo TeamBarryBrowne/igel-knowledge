@@ -9,6 +9,9 @@
     "kind": "patch",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-15-110",
+    "security": {
+      "cves": []
+    },
     "latest": true,
     "latestLts": false,
     "support": {
@@ -26,12 +29,16 @@
     "kind": "major",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-15-100",
+    "security": {
+      "cves": []
+    },
     "featured": true,
     "highlights": [
       "Secure Terminal in the browser",
       "IGEL Managed Hypervisor VM operations",
       "Admin settings as configuration",
-      "Quick Search, FIPS badges & new navigation"
+      "Quick Search, FIPS badges & new navigation",
+      "Conflicting Windows Server 2019 support notes"
     ],
     "latest": false,
     "latestLts": false,
@@ -50,6 +57,9 @@
     "kind": "patch",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-14-120",
+    "security": {
+      "cves": []
+    },
     "latest": false,
     "latestLts": false,
     "support": {
@@ -67,6 +77,9 @@
     "kind": "patch",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-13-140",
+    "security": {
+      "cves": []
+    },
     "latest": false,
     "latestLts": false,
     "support": {
@@ -84,6 +97,9 @@
     "kind": "patch",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-14-110",
+    "security": {
+      "cves": []
+    },
     "latest": false,
     "latestLts": false,
     "support": {
@@ -101,6 +117,9 @@
     "kind": "patch",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-13-130",
+    "security": {
+      "cves": []
+    },
     "latest": false,
     "latestLts": false,
     "support": {
@@ -118,6 +137,9 @@
     "kind": "major",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-14-100",
+    "security": {
+      "cves": []
+    },
     "featured": true,
     "highlights": [
       "Update on Shutdown",
@@ -141,6 +163,9 @@
     "kind": "patch",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-13-120",
+    "security": {
+      "cves": []
+    },
     "latest": false,
     "latestLts": false,
     "support": {
@@ -158,6 +183,9 @@
     "kind": "patch",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-13-110",
+    "security": {
+      "cves": []
+    },
     "latest": false,
     "latestLts": false,
     "support": {
@@ -175,6 +203,9 @@
     "kind": "major",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-13-100",
+    "security": {
+      "cves": []
+    },
     "featured": true,
     "highlights": [
       "Business Continuity and Disaster Recovery (BC&DR)",
@@ -201,6 +232,9 @@
     "kind": "patch",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-12-110",
+    "security": {
+      "cves": []
+    },
     "latest": false,
     "latestLts": false,
     "support": {
@@ -218,6 +252,9 @@
     "kind": "major",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-12-100",
+    "security": {
+      "cves": []
+    },
     "featured": true,
     "highlights": [
       "Persona Profiles",
@@ -244,6 +281,9 @@
     "kind": "patch",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-11-110",
+    "security": {
+      "cves": []
+    },
     "latest": false,
     "latestLts": false,
     "support": {
@@ -261,6 +301,9 @@
     "kind": "major",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-11-100",
+    "security": {
+      "cves": []
+    },
     "featured": true,
     "highlights": [
       "Unauthenticated file disclosure fixed",
@@ -287,6 +330,9 @@
     "kind": "major",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-10-100",
+    "security": {
+      "cves": []
+    },
     "featured": true,
     "highlights": [
       "Jobs in the Web App",
@@ -313,6 +359,9 @@
     "kind": "patch",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-09-110",
+    "security": {
+      "cves": []
+    },
     "latest": false,
     "latestLts": false,
     "support": {
@@ -330,6 +379,14 @@
     "kind": "major",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-09-100",
+    "security": {
+      "cves": []
+    },
+    "featured": true,
+    "highlights": [
+      "UMS proxies client certificate requests over EST",
+      "Inspect and register licenses from the CLI"
+    ],
     "latest": false,
     "latestLts": false,
     "support": {
@@ -347,6 +404,9 @@
     "kind": "patch",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-08-130",
+    "security": {
+      "cves": []
+    },
     "latest": false,
     "latestLts": false,
     "support": {
@@ -364,6 +424,9 @@
     "kind": "patch",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-08-120",
+    "security": {
+      "cves": []
+    },
     "latest": false,
     "latestLts": false,
     "support": {
@@ -381,6 +444,9 @@
     "kind": "patch",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-08-110",
+    "security": {
+      "cves": []
+    },
     "latest": false,
     "latestLts": false,
     "support": {
@@ -398,6 +464,14 @@
     "kind": "major",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-08-100",
+    "security": {
+      "cves": []
+    },
+    "featured": true,
+    "highlights": [
+      "Cloud identity sign-in for UMS Console and Web App",
+      "Asset Inventory Tracker for OS 12"
+    ],
     "latest": false,
     "latestLts": false,
     "support": {
@@ -415,6 +489,9 @@
     "kind": "patch",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-07-110",
+    "security": {
+      "cves": []
+    },
     "latest": false,
     "latestLts": false,
     "support": {
@@ -432,6 +509,14 @@
     "kind": "major",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-07-100",
+    "security": {
+      "cves": []
+    },
+    "featured": true,
+    "highlights": [
+      "Use UMS as an identity broker for OS 12",
+      "Manage virtual machines on IGEL devices"
+    ],
     "latest": false,
     "latestLts": false,
     "support": {
@@ -449,6 +534,9 @@
     "kind": "patch",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-06-120",
+    "security": {
+      "cves": []
+    },
     "latest": false,
     "latestLts": false,
     "support": {
@@ -466,6 +554,9 @@
     "kind": "patch",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-06-110",
+    "security": {
+      "cves": []
+    },
     "latest": false,
     "latestLts": false,
     "support": {
@@ -483,6 +574,14 @@
     "kind": "major",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-06-100",
+    "security": {
+      "cves": []
+    },
+    "featured": true,
+    "highlights": [
+      "Clean up expired or duplicate licenses",
+      "SSH key authentication for Cloud Gateway maintenance"
+    ],
     "latest": false,
     "latestLts": false,
     "support": {
@@ -500,6 +599,9 @@
     "kind": "patch",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-05-130",
+    "security": {
+      "cves": []
+    },
     "latest": false,
     "latestLts": false,
     "support": {
@@ -517,6 +619,9 @@
     "kind": "patch",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-05-120",
+    "security": {
+      "cves": []
+    },
     "latest": false,
     "latestLts": false,
     "support": {
@@ -534,6 +639,9 @@
     "kind": "patch",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-05-110",
+    "security": {
+      "cves": []
+    },
     "latest": false,
     "latestLts": false,
     "support": {
@@ -551,6 +659,14 @@
     "kind": "major",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-05-100",
+    "security": {
+      "cves": []
+    },
+    "featured": true,
+    "highlights": [
+      "Restart a Cloud Gateway service from UMS",
+      "Manage template keys through IMI"
+    ],
     "latest": false,
     "latestLts": false,
     "support": {
@@ -568,6 +684,9 @@
     "kind": "patch",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-04-120",
+    "security": {
+      "cves": []
+    },
     "latest": false,
     "latestLts": false,
     "support": {
@@ -585,6 +704,9 @@
     "kind": "patch",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-04-110",
+    "security": {
+      "cves": []
+    },
     "latest": false,
     "latestLts": false,
     "support": {
@@ -602,6 +724,14 @@
     "kind": "major",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-04-100",
+    "security": {
+      "cves": []
+    },
+    "featured": true,
+    "highlights": [
+      "Manage web certificates from the CLI",
+      "Use Advanced Searches as job targets"
+    ],
     "latest": false,
     "latestLts": false,
     "support": {
@@ -619,6 +749,9 @@
     "kind": "patch",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-03-110",
+    "security": {
+      "cves": []
+    },
     "latest": false,
     "latestLts": false,
     "support": {
@@ -636,6 +769,14 @@
     "kind": "major",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-03-100",
+    "security": {
+      "cves": []
+    },
+    "featured": true,
+    "highlights": [
+      "Separate logs for security events",
+      "Schedule OS 12 device commands as jobs"
+    ],
     "latest": false,
     "latestLts": false,
     "support": {
@@ -653,6 +794,9 @@
     "kind": "patch",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-02-130",
+    "security": {
+      "cves": []
+    },
     "latest": false,
     "latestLts": false,
     "support": {
@@ -670,6 +814,9 @@
     "kind": "patch",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-02-120",
+    "security": {
+      "cves": []
+    },
     "latest": false,
     "latestLts": false,
     "support": {
@@ -687,6 +834,9 @@
     "kind": "patch",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-02-110",
+    "security": {
+      "cves": []
+    },
     "latest": false,
     "latestLts": false,
     "support": {
@@ -704,6 +854,14 @@
     "kind": "major",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-02-100",
+    "security": {
+      "cves": []
+    },
+    "featured": true,
+    "highlights": [
+      "Move OS 12 profiles between UMS installations",
+      "Older UMS hosts and databases dropped"
+    ],
     "latest": false,
     "latestLts": false,
     "support": {
@@ -721,6 +879,14 @@
     "kind": "patch",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-01-110",
+    "security": {
+      "cves": []
+    },
+    "featured": true,
+    "highlights": [
+      "Identify the connector serving an OS 12 device",
+      "Assign third-party apps through profiles"
+    ],
     "latest": false,
     "latestLts": false,
     "support": {

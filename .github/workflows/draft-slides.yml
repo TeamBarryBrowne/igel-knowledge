@@ -47,7 +47,8 @@ jobs:
             python3 - <<'EOF'
           import json, os
           rid = os.environ["RELEASE"].strip()
-          r = next((x for x in json.load(open("site/api/releases.json"))["releases"] if x["id"] == rid), None)
+          releases = json.load(open("site/api/releases.json"))["releases"] + json.load(open("site/api/issues.json"))["cloudReleases"]
+          r = next((x for x in releases if x["id"] == rid), None)
           if not r:
               raise SystemExit(f"unknown release {rid}")
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
