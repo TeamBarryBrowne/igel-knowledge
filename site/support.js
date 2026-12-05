@@ -151,16 +151,17 @@ async function loadEnvironments(){
             if (!listed.length) return '';
             if (!listed[0].prefix) return `<li>${esc(col.get(listed[0].k))}${differs(listed[0].k) ? unique : ''}</li>`;
             const versions = new Map();
+            const bullets = [];
             for (const {k,distro,prefix} of listed) {
               const text = col.get(k);
               const v = text.slice(prefix.length).replace(/\s+\(?64 bit\)?/i,'').replace(/\s+\(with cluster support\)$/i,'');
-              const recommended = key === 'server' && newest[i] && windowsYear(text) === newest[i];
+              const latestWindows = key === 'server' && newest[i] && windowsYear(text) === newest[i];
               if (!versions.has(distro)) versions.set(distro, []);
-              versions.get(distro).push(esc(v) + (differs(k) ? unique : '') + (recommended ? ' <span class="env-recommend">★ Recommended</span>' : ''));
+              versions.get(distro).push(esc(v) + (differs(k) ? unique : ''));
+              bullets.push(`<li>${esc(text)}${latestWindows ? ' <span class="env-latest">Latest supported</span>' : ''}</li>`);
             }
             return `<li><details open><summary><strong>${esc(family)}</strong> · ${[...versions].map(([d,vs]) =>
-              `${d ? esc(d)+' ' : ''}${vs.join(', ')}`).join('; ')}</summary><ul>${listed.map(x =>
-              `<li>${esc(col.get(x.k))}</li>`).join('')}</ul></details></li>`;
+              `${d ? esc(d)+' ' : ''}${vs.join(', ')}`).join('; ')}</summary><ul>${bullets.join('')}</ul></details></li>`;
           }).join('');
           return `<div>${compare ? `<h4>UMS ${esc(release(ids[i]).version)}</h4>` : ''}${boxes ? `<ul class="env-boxes">${boxes}</ul>` :
             `<p class="env-absent">${!rows[ids[i]] ? 'Not yet indexed' : only && col.size ? 'No listings unique to this build.' : 'No listings for this category.'}</p>`}</div>`;
