@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05T02:15:34Z",
+  "generated": "2026-12-05T03:08:39Z",
   "version": "0.7.0",
   "base": "https://igel.graa.dev/",
   "os": {
@@ -416,6 +416,7 @@
     ],
     "latest": true,
     "latestLts": false,
+    "documentedFixCount": 221,
     "support": {
       "line": "12.11",
       "status": "current"
@@ -449,22 +450,26 @@
       {
         "area": "Resolved issues",
         "source": "https://app.igel.com/api/application/base_system/12.8.4+3/app.json",
-        "text": "Fixed Display Configuration dialog not always receiving focus when using hotkeys."
+        "text": "Fixed Display Configuration dialog not always receiving focus when using hotkeys.",
+        "documentedFix": true
       },
       {
         "area": "Hardware",
         "source": "https://app.igel.com/api/application/base_system/12.8.4+3/app.json",
-        "text": "Fixed issue for touchscreens where the calibrated values were sometimes lost when the touch input cable was disconnected then re-connected."
+        "text": "Fixed issue for touchscreens where the calibrated values were sometimes lost when the touch input cable was disconnected then re-connected.",
+        "documentedFix": true
       },
       {
         "area": "Remote Management",
         "source": "https://app.igel.com/api/application/base_system/12.8.4+3/app.json",
-        "text": "Improved sending of the user login/logout events to the UMS."
+        "text": "Improved sending of the user login/logout events to the UMS.",
+        "documentedFix": true
       },
       {
         "area": "Resolved issues",
         "source": "https://app.igel.com/api/application/base_system/12.8.4+3/app.json",
-        "text": "Fixed wrong calibration results for ELO Touchscreens which expose a secondary HID mouse interface."
+        "text": "Fixed wrong calibration results for ELO Touchscreens which expose a secondary HID mouse interface.",
+        "documentedFix": true
       }
     ],
     "security": {
@@ -481,6 +486,7 @@
     },
     "latest": false,
     "latestLts": true,
+    "documentedFixCount": 11,
     "support": {
       "line": "12.8",
       "status": "lts",
@@ -513,12 +519,14 @@
       {
         "area": "Device Connector",
         "source": "https://kb.igel.com/en/universal-management-suite/current/resolved-issues-igel-ums-12-15-110",
-        "text": "Fixed: UMS permanently disconnecting and reconnecting to ICG."
+        "text": "Fixed: UMS permanently disconnecting and reconnecting to ICG.",
+        "documentedFix": true
       },
       {
         "area": "Devices",
         "source": "https://kb.igel.com/en/universal-management-suite/current/resolved-issues-igel-ums-12-15-110",
-        "text": "Fixed: Issue where device cards incorrectly displayed an \"Active Security Level false\" badge."
+        "text": "Fixed: Issue where device cards incorrectly displayed an \"Active Security Level false\" badge.",
+        "documentedFix": true
       }
     ],
     "security": {
@@ -532,6 +540,7 @@
     },
     "latest": true,
     "latestLts": false,
+    "documentedFixCount": 2,
     "support": {
       "line": "12.15",
       "status": "current"

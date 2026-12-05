@@ -413,6 +413,7 @@
     ],
     "latest": true,
     "latestLts": false,
+    "documentedFixCount": 221,
     "support": {
       "line": "12.11",
       "status": "current"
@@ -455,6 +456,7 @@
     },
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 0,
     "support": {
       "line": "12.10",
       "status": "maintained"
@@ -485,22 +487,26 @@
       {
         "area": "Resolved issues",
         "source": "https://app.igel.com/api/application/base_system/12.8.4+3/app.json",
-        "text": "Fixed Display Configuration dialog not always receiving focus when using hotkeys."
+        "text": "Fixed Display Configuration dialog not always receiving focus when using hotkeys.",
+        "documentedFix": true
       },
       {
         "area": "Hardware",
         "source": "https://app.igel.com/api/application/base_system/12.8.4+3/app.json",
-        "text": "Fixed issue for touchscreens where the calibrated values were sometimes lost when the touch input cable was disconnected then re-connected."
+        "text": "Fixed issue for touchscreens where the calibrated values were sometimes lost when the touch input cable was disconnected then re-connected.",
+        "documentedFix": true
       },
       {
         "area": "Remote Management",
         "source": "https://app.igel.com/api/application/base_system/12.8.4+3/app.json",
-        "text": "Improved sending of the user login/logout events to the UMS."
+        "text": "Improved sending of the user login/logout events to the UMS.",
+        "documentedFix": true
       },
       {
         "area": "Resolved issues",
         "source": "https://app.igel.com/api/application/base_system/12.8.4+3/app.json",
-        "text": "Fixed wrong calibration results for ELO Touchscreens which expose a secondary HID mouse interface."
+        "text": "Fixed wrong calibration results for ELO Touchscreens which expose a secondary HID mouse interface.",
+        "documentedFix": true
       }
     ],
     "security": {
@@ -517,6 +523,7 @@
     },
     "latest": false,
     "latestLts": true,
+    "documentedFixCount": 11,
     "support": {
       "line": "12.8",
       "status": "lts",
@@ -544,27 +551,32 @@
       {
         "area": "Citrix",
         "source": "https://app.igel.com/api/application/base_system/12.10.1+1/app.json",
-        "text": "Fixed wrong movement of published Citrix applications in maximized state."
+        "text": "Fixed wrong movement of published Citrix applications in maximized state.",
+        "documentedFix": true
       },
       {
         "area": "Resolved issues",
         "source": "https://app.igel.com/api/application/base_system/12.10.1+1/app.json",
-        "text": "Fixed OSC reboot delay after base system installation."
+        "text": "Fixed OSC reboot delay after base system installation.",
+        "documentedFix": true
       },
       {
         "area": "App Management",
         "source": "https://app.igel.com/api/application/base_system/12.10.1+1/app.json",
-        "text": "Fixed potential installation issue where an app installation could fail because the UMS authentication token expired during the download. The token is now refreshed beforehand if it is about to expire (configurable via update.auth_token_min_validity, default: 3600 seconds)."
+        "text": "Fixed potential installation issue where an app installation could fail because the UMS authentication token expired during the download. The token is now refreshed beforehand if it is about to expire (configurable via update.auth_token_min_validity, default: 3600 seconds).",
+        "documentedFix": true
       },
       {
         "area": "Audio",
         "source": "https://app.igel.com/api/application/base_system/12.10.1+1/app.json",
-        "text": "Fixed audio volumes not getting reset to profile settings."
+        "text": "Fixed audio volumes not getting reset to profile settings.",
+        "documentedFix": true
       },
       {
         "area": "IGEL Desktop",
         "source": "https://app.igel.com/api/application/base_system/12.10.1+1/app.json",
-        "text": "Fixed login dialog not appearing on devices when disclaimer is enabled."
+        "text": "Fixed login dialog not appearing on devices when disclaimer is enabled.",
+        "documentedFix": true
       }
     ],
     "security": {
@@ -581,6 +593,7 @@
     },
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 10,
     "support": {
       "line": "12.10",
       "status": "maintained"
@@ -609,22 +622,26 @@
       {
         "area": "Remote Management",
         "source": "https://app.igel.com/api/application/base_system/12.8.4+2/app.json",
-        "text": "Fixed renewal of the root CA certificate used by the UMS or ICG server when the new certificate has the same distinguished name (DN) as the previous certificate."
+        "text": "Fixed renewal of the root CA certificate used by the UMS or ICG server when the new certificate has the same distinguished name (DN) as the previous certificate.",
+        "documentedFix": true
       },
       {
         "area": "IGEL Desktop",
         "source": "https://app.igel.com/api/application/base_system/12.8.4+2/app.json",
-        "text": "Fixed black screen shown on login screen."
+        "text": "Fixed black screen shown on login screen.",
+        "documentedFix": true
       },
       {
         "area": "IGEL Desktop",
         "source": "https://app.igel.com/api/application/base_system/12.8.4+2/app.json",
-        "text": "Fixed monitor flickering after login."
+        "text": "Fixed monitor flickering after login.",
+        "documentedFix": true
       },
       {
         "area": "Security fixes",
         "source": "https://app.igel.com/api/application/base_system/12.8.4+2/app.json",
-        "text": "Updated GRUB to SBAT Level 6 to meet current Secure Boot requirements."
+        "text": "Updated GRUB to SBAT Level 6 to meet current Secure Boot requirements.",
+        "documentedFix": true
       }
     ],
     "security": {
@@ -638,6 +655,7 @@
     },
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 4,
     "support": {
       "line": "12.8",
       "status": "lts",
@@ -853,6 +871,7 @@
     },
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 133,
     "support": {
       "line": "12.10",
       "status": "maintained"
@@ -881,12 +900,14 @@
       {
         "area": "Audio",
         "source": "https://app.igel.com/api/application/base_system/12.10.0+3/app.json",
-        "text": "Fixed missing audio tray icon and audio devices when the PipeWire backend was enabled."
+        "text": "Fixed missing audio tray icon and audio devices when the PipeWire backend was enabled.",
+        "documentedFix": true
       },
       {
         "area": "Security fixes",
         "source": "https://app.igel.com/api/application/base_system/12.10.0+3/app.json",
-        "text": "Updated GRUB to SBAT Level 6 to meet current Secure Boot requirements."
+        "text": "Updated GRUB to SBAT Level 6 to meet current Secure Boot requirements.",
+        "documentedFix": true
       }
     ],
     "security": {
@@ -900,6 +921,7 @@
     },
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 2,
     "support": {
       "line": "12.10",
       "status": "maintained"
@@ -926,17 +948,20 @@
       {
         "area": "Resolved issues",
         "source": "https://app.igel.com/api/application/base_system/12.10.0+2/app.json",
-        "text": "Fixed Cisco Jabber VDI audio output intermittently fail or stop working after the first call."
+        "text": "Fixed Cisco Jabber VDI audio output intermittently fail or stop working after the first call.",
+        "documentedFix": true
       },
       {
         "area": "WiFi",
         "source": "https://app.igel.com/api/application/base_system/12.10.0+2/app.json",
-        "text": "Fixed Realtek WiFi driver rekey process causing short disconnects."
+        "text": "Fixed Realtek WiFi driver rekey process causing short disconnects.",
+        "documentedFix": true
       },
       {
         "area": "Resolved issues",
         "source": "https://app.igel.com/api/application/base_system/12.10.0+2/app.json",
-        "text": "Updated GRUB to SBAT Level 5 to meet current Secure Boot requirements."
+        "text": "Updated GRUB to SBAT Level 5 to meet current Secure Boot requirements.",
+        "documentedFix": true
       }
     ],
     "security": {
@@ -950,6 +975,7 @@
     },
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 3,
     "support": {
       "line": "12.10",
       "status": "maintained"
@@ -1071,6 +1097,7 @@
     ],
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 44,
     "support": {
       "line": "12.8",
       "status": "lts",
@@ -1135,6 +1162,7 @@
     },
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 22,
     "support": {
       "line": "12.10",
       "status": "maintained"
@@ -1392,6 +1420,7 @@
     },
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 74,
     "support": {
       "line": "12.8",
       "status": "lts",
@@ -1577,6 +1606,7 @@
     ],
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 63,
     "support": {
       "line": "12.10",
       "status": "maintained"
@@ -1610,12 +1640,14 @@
       {
         "area": "Resolved issues",
         "source": "https://app.igel.com/api/application/base_system/12.9.0+3/app.json",
-        "text": "Fixed dynamicParam for app.honeywell_utc.sound.touch_sink.device_name not writing device name to configuration"
+        "text": "Fixed dynamicParam for app.honeywell_utc.sound.touch_sink.device_name not writing device name to configuration",
+        "documentedFix": true
       },
       {
         "area": "App Management",
         "source": "https://app.igel.com/api/application/base_system/12.9.0+3/app.json",
-        "text": "Fixed: App and base OS installation failed with DEV license on IGEL OS versions above 12.7.3 when the device was not connected to UMS."
+        "text": "Fixed: App and base OS installation failed with DEV license on IGEL OS versions above 12.7.3 when the device was not connected to UMS.",
+        "documentedFix": true
       }
     ],
     "security": {
@@ -1629,6 +1661,7 @@
     },
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 6,
     "support": {
       "line": "12.9",
       "status": "superseded"
@@ -1654,7 +1687,8 @@
       {
         "area": "IGEL Desktop",
         "source": "https://app.igel.com/api/application/base_system/12.8.2+1/app.json",
-        "text": "Fixed desktop folders for sessions that could not be opened."
+        "text": "Fixed desktop folders for sessions that could not be opened.",
+        "documentedFix": true
       }
     ],
     "security": {
@@ -1668,6 +1702,7 @@
     },
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 1,
     "support": {
       "line": "12.8",
       "status": "lts",
@@ -1694,12 +1729,14 @@
       {
         "area": "Multimedia",
         "source": "https://app.igel.com/api/application/base_system/12.9.0+2/app.json",
-        "text": "Fixed H.264 video decoding failures caused by a missing GStreamer video parser plugin."
+        "text": "Fixed H.264 video decoding failures caused by a missing GStreamer video parser plugin.",
+        "documentedFix": true
       },
       {
         "area": "IGEL Desktop",
         "source": "https://app.igel.com/api/application/base_system/12.9.0+2/app.json",
-        "text": "Fixed desktop folders for sessions that could not be opened."
+        "text": "Fixed desktop folders for sessions that could not be opened.",
+        "documentedFix": true
       }
     ],
     "security": {
@@ -1713,6 +1750,7 @@
     },
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 4,
     "support": {
       "line": "12.9",
       "status": "superseded"
@@ -1758,7 +1796,8 @@
       {
         "area": "CUPS Printing",
         "source": "https://app.igel.com/api/application/base_system/12.8.2/app.json",
-        "text": "Fixed invisible \"stop print job\" button in printer tray app."
+        "text": "Fixed invisible \"stop print job\" button in printer tray app.",
+        "documentedFix": true
       }
     ],
     "security": {
@@ -1800,6 +1839,7 @@
     },
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 46,
     "support": {
       "line": "12.8",
       "status": "lts",
@@ -1829,12 +1869,14 @@
       {
         "area": "Resolved issues",
         "source": "https://app.igel.com/api/application/base_system/12.9.0+1/app.json",
-        "text": "Fixed Bluetooth devices becoming unpaired and disconnected after device configuration changes."
+        "text": "Fixed Bluetooth devices becoming unpaired and disconnected after device configuration changes.",
+        "documentedFix": true
       },
       {
         "area": "Resolved issues",
         "source": "https://app.igel.com/api/application/base_system/12.9.0+1/app.json",
-        "text": "Fixed paired Bluetooth devices not being retained across reboots."
+        "text": "Fixed paired Bluetooth devices not being retained across reboots.",
+        "documentedFix": true
       }
     ],
     "security": {
@@ -1848,6 +1890,7 @@
     },
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 2,
     "support": {
       "line": "12.9",
       "status": "superseded"
@@ -1978,6 +2021,7 @@
     ],
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 81,
     "support": {
       "line": "12.9",
       "status": "superseded"
@@ -2017,17 +2061,20 @@
       {
         "area": "Resolved issues",
         "source": "https://app.igel.com/api/application/base_system/12.8.1/app.json",
-        "text": "Fixed inability to log in after closing and reopening the laptop lid."
+        "text": "Fixed inability to log in after closing and reopening the laptop lid.",
+        "documentedFix": true
       },
       {
         "area": "OSC Installer",
         "source": "https://app.igel.com/api/application/base_system/12.8.1/app.json",
-        "text": "Fixed PXE installation failures causing unexpected shutdowns or incomplete installs."
+        "text": "Fixed PXE installation failures causing unexpected shutdowns or incomplete installs.",
+        "documentedFix": true
       },
       {
         "area": "IGEL Desktop",
         "source": "https://app.igel.com/api/application/base_system/12.8.1/app.json",
-        "text": "Fixed open applications appearing in the application menu instead of the taskbar when no quick start applications were configured"
+        "text": "Fixed open applications appearing in the application menu instead of the taskbar when no quick start applications were configured",
+        "documentedFix": true
       }
     ],
     "security": {
@@ -2095,6 +2142,7 @@
     },
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 21,
     "support": {
       "line": "12.8",
       "status": "lts",
@@ -2410,6 +2458,7 @@
     ],
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 205,
     "support": {
       "line": "12.8",
       "status": "lts",
@@ -2449,17 +2498,20 @@
       {
         "area": "Network",
         "source": "https://app.igel.com/api/application/base_system/12.7.6/app.json",
-        "text": "Fixed issue with registry settings for rtw89-driver not being applied."
+        "text": "Fixed issue with registry settings for rtw89-driver not being applied.",
+        "documentedFix": true
       },
       {
         "area": "Hardware",
         "source": "https://app.igel.com/api/application/base_system/12.7.6/app.json",
-        "text": "Fixed the default disabled configuration of touch input on ELO touchscreen devices. If required, it can be enabled in Setup under User Interface > Input > Touchscreen."
+        "text": "Fixed the default disabled configuration of touch input on ELO touchscreen devices. If required, it can be enabled in Setup under User Interface > Input > Touchscreen.",
+        "documentedFix": true
       },
       {
         "area": "Hardware",
         "source": "https://app.igel.com/api/application/base_system/12.7.6/app.json",
-        "text": "Fixed that Pepperl+Fuchs BTC22 and BTC24 devices were shown as not supported."
+        "text": "Fixed that Pepperl+Fuchs BTC22 and BTC24 devices were shown as not supported.",
+        "documentedFix": true
       }
     ],
     "security": {
@@ -2478,6 +2530,7 @@
     },
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 13,
     "support": {
       "line": "12.7",
       "status": "superseded"
@@ -2574,6 +2627,7 @@
     },
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 32,
     "support": {
       "line": "12.7",
       "status": "superseded"
@@ -2662,6 +2716,7 @@
     },
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 24,
     "support": {
       "line": "12.7",
       "status": "superseded"
@@ -2814,6 +2869,7 @@
     },
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 46,
     "support": {
       "line": "12.7",
       "status": "superseded"
@@ -2861,7 +2917,8 @@
       {
         "area": "Resolved issues",
         "source": "https://app.igel.com/api/application/base_system/12.7.2+1/app.json",
-        "text": "Volume set by UMS now gets applied whenever a new device is connected, not only after a reboot"
+        "text": "Volume set by UMS now gets applied whenever a new device is connected, not only after a reboot",
+        "documentedFix": true
       }
     ],
     "security": {
@@ -2883,6 +2940,7 @@
     },
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 2,
     "support": {
       "line": "12.7",
       "status": "superseded"
@@ -3012,6 +3070,7 @@
     },
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 51,
     "support": {
       "line": "12.7",
       "status": "superseded"
@@ -3038,12 +3097,14 @@
       {
         "area": "Remote Management",
         "source": "https://app.igel.com/api/application/base_system/12.7.1+1/app.json",
-        "text": "Improved detection of IGEL Managed Hypervisor in UMS."
+        "text": "Improved detection of IGEL Managed Hypervisor in UMS.",
+        "documentedFix": true
       },
       {
         "area": "Remote Management",
         "source": "https://app.igel.com/api/application/base_system/12.7.1+1/app.json",
-        "text": "Removed unsupported UMS functions related to IGEL Managed Hypervisor: wipe and re-image"
+        "text": "Removed unsupported UMS functions related to IGEL Managed Hypervisor: wipe and re-image",
+        "documentedFix": true
       }
     ],
     "security": {
@@ -3057,6 +3118,7 @@
     },
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 2,
     "support": {
       "line": "12.7",
       "status": "superseded"
@@ -3116,6 +3178,7 @@
     },
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 10,
     "support": {
       "line": "12.7",
       "status": "superseded"
@@ -3279,6 +3342,7 @@
     ],
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 86,
     "support": {
       "line": "12.7",
       "status": "superseded"
@@ -3311,17 +3375,20 @@
       {
         "area": "Resolved issues",
         "source": "https://app.igel.com/api/application/base_system/12.6.1+1/app.json",
-        "text": "Fixed tcpdump debug option."
+        "text": "Fixed tcpdump debug option.",
+        "documentedFix": true
       },
       {
         "area": "App Management",
         "source": "https://app.igel.com/api/application/base_system/12.6.1+1/app.json",
-        "text": "Fixed EULA being prompted during multistage updates."
+        "text": "Fixed EULA being prompted during multistage updates.",
+        "documentedFix": true
       },
       {
         "area": "Remote Management",
         "source": "https://app.igel.com/api/application/base_system/12.6.1+1/app.json",
-        "text": "Fixed start delay of the remote management during boot in devices with uninitialized unit id."
+        "text": "Fixed start delay of the remote management during boot in devices with uninitialized unit id.",
+        "documentedFix": true
       }
     ],
     "security": {
@@ -3335,6 +3402,7 @@
     },
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 4,
     "support": {
       "line": "12.6",
       "status": "superseded"
@@ -3474,6 +3542,7 @@
     },
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 43,
     "support": {
       "line": "12.6",
       "status": "superseded"
@@ -3501,7 +3570,8 @@
       {
         "area": "Security fixes",
         "source": "https://app.igel.com/api/application/base_system/12.6.0+2/app.json",
-        "text": "Fixed webkit2gtk security issues CVE-2025-24162, CVE-2025-24158, CVE-2025-24150, CVE-2025-24143, CVE-2024-54658, CVE-2024-54543, CVE-2024-54534, CVE-2024-54508, CVE-2024-54505, CVE-2024-54502, CVE-2024-54479, CVE-2024-44309, CVE-2024-44308 and CVE-2024-27856."
+        "text": "Fixed webkit2gtk security issues CVE-2025-24162, CVE-2025-24158, CVE-2025-24150, CVE-2025-24143, CVE-2024-54658, CVE-2024-54543, CVE-2024-54534, CVE-2024-54508, CVE-2024-54505, CVE-2024-54502, CVE-2024-54479, CVE-2024-44309, CVE-2024-44308 and CVE-2024-27856.",
+        "documentedFix": true
       }
     ],
     "security": {
@@ -3530,6 +3600,7 @@
     },
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 1,
     "support": {
       "line": "12.6",
       "status": "superseded"
@@ -3634,6 +3705,7 @@
     ],
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 83,
     "support": {
       "line": "12.6",
       "status": "superseded"
@@ -3661,27 +3733,32 @@
       {
         "area": "Resolved issues",
         "source": "https://app.igel.com/api/application/base_system/12.5.2/app.json",
-        "text": "Fixed sporadic AD passthrough authentication failure, e.g. with RD Web Access login."
+        "text": "Fixed sporadic AD passthrough authentication failure, e.g. with RD Web Access login.",
+        "documentedFix": true
       },
       {
         "area": "App Management",
         "source": "https://app.igel.com/api/application/base_system/12.5.2/app.json",
-        "text": "Fixed credential handling for downloading packages via Distributed App Repository."
+        "text": "Fixed credential handling for downloading packages via Distributed App Repository.",
+        "documentedFix": true
       },
       {
         "area": "HID",
         "source": "https://app.igel.com/api/application/base_system/12.5.2/app.json",
-        "text": "Fixed auto-suspend of USB HID (non us-locale systems)"
+        "text": "Fixed auto-suspend of USB HID (non us-locale systems)",
+        "documentedFix": true
       },
       {
         "area": "Security fixes",
         "source": "https://app.igel.com/api/application/base_system/12.5.2/app.json",
-        "text": "Fixed nss security issues CVE-2024-6609, CVE-2024-6602 and CVE-2024-0743."
+        "text": "Fixed nss security issues CVE-2024-6609, CVE-2024-6602 and CVE-2024-0743.",
+        "documentedFix": true
       },
       {
         "area": "Security fixes",
         "source": "https://app.igel.com/api/application/base_system/12.5.2/app.json",
-        "text": "Fixed libarchive security issue CVE-2024-20696."
+        "text": "Fixed libarchive security issue CVE-2024-20696.",
+        "documentedFix": true
       }
     ],
     "security": {
@@ -3720,6 +3797,7 @@
     },
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 11,
     "support": {
       "line": "12.5",
       "status": "superseded"
@@ -3820,6 +3898,7 @@
     },
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 46,
     "support": {
       "line": "12.5",
       "status": "superseded"
@@ -4000,6 +4079,7 @@
     ],
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 85,
     "support": {
       "line": "12.5",
       "status": "superseded"
@@ -4041,12 +4121,14 @@
       {
         "area": "Resolved issues",
         "source": "https://app.igel.com/api/application/base_system/12.4.2+1/app.json",
-        "text": "Fixed unpair functionality in bluetooth utility."
+        "text": "Fixed unpair functionality in bluetooth utility.",
+        "documentedFix": true
       },
       {
         "area": "Audio",
         "source": "https://app.igel.com/api/application/base_system/12.4.2+1/app.json",
-        "text": "Fixed internal microphone on Lenovo ThinkPad L14 and L15 Gen4 (AMD)."
+        "text": "Fixed internal microphone on Lenovo ThinkPad L14 and L15 Gen4 (AMD).",
+        "documentedFix": true
       }
     ],
     "security": {
@@ -4060,6 +4142,7 @@
     },
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 2,
     "support": {
       "line": "12.4",
       "status": "superseded"
@@ -4190,6 +4273,7 @@
     },
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 34,
     "support": {
       "line": "12.4",
       "status": "superseded"
@@ -4226,17 +4310,20 @@
       {
         "area": "Hardware",
         "source": "https://app.igel.com/api/application/base_system/12.4.1+1/app.json",
-        "text": "Fixed microphone mute function key led on Lenovo L14 Gen5 Intel."
+        "text": "Fixed microphone mute function key led on Lenovo L14 Gen5 Intel.",
+        "documentedFix": true
       },
       {
         "area": "Hardware",
         "source": "https://app.igel.com/api/application/base_system/12.4.1+1/app.json",
-        "text": "Fixed microphone mute function key on HP mt645 G8."
+        "text": "Fixed microphone mute function key on HP mt645 G8.",
+        "documentedFix": true
       },
       {
         "area": "Resolved issues",
         "source": "https://app.igel.com/api/application/base_system/12.4.1+1/app.json",
-        "text": "Fixed screen lock countdown-done command execution."
+        "text": "Fixed screen lock countdown-done command execution.",
+        "documentedFix": true
       }
     ],
     "security": {
@@ -4250,6 +4337,7 @@
     },
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 4,
     "support": {
       "line": "12.4",
       "status": "superseded"
@@ -4330,6 +4418,7 @@
     },
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 24,
     "support": {
       "line": "12.4",
       "status": "superseded"
@@ -4474,6 +4563,7 @@
     ],
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 63,
     "support": {
       "line": "12.4",
       "status": "superseded"
@@ -4583,6 +4673,7 @@
     },
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 53,
     "support": {
       "line": "12.3",
       "status": "superseded"
@@ -4681,6 +4772,7 @@
     },
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 19,
     "support": {
       "line": "12.3",
       "status": "superseded"
@@ -4910,6 +5002,7 @@
     ],
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 67,
     "support": {
       "line": "12.3",
       "status": "superseded"
@@ -4937,7 +5030,8 @@
       {
         "area": "Security fixes",
         "source": "https://app.igel.com/api/application/base_system/12.2.2+2/app.json",
-        "text": "Fixed libminizip1 security issue CVE-2023-45853"
+        "text": "Fixed libminizip1 security issue CVE-2023-45853",
+        "documentedFix": true
       }
     ],
     "security": {
@@ -4953,6 +5047,7 @@
     },
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 1,
     "support": {
       "line": "12.2",
       "status": "superseded"
@@ -5067,6 +5162,7 @@
     },
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 15,
     "support": {
       "line": "12.2",
       "status": "superseded"
@@ -5202,6 +5298,7 @@
     },
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 35,
     "support": {
       "line": "12.2",
       "status": "superseded"
@@ -5499,6 +5596,7 @@
     ],
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 84,
     "support": {
       "line": "12.2",
       "status": "superseded"
@@ -5531,22 +5629,26 @@
       {
         "area": "Resolved issues",
         "source": "https://app.igel.com/api/application/base_system/12.1.140+1/app.json",
-        "text": "Fixed AD passthrough authentication for Citrix sessions."
+        "text": "Fixed AD passthrough authentication for Citrix sessions.",
+        "documentedFix": true
       },
       {
         "area": "Hardware",
         "source": "https://app.igel.com/api/application/base_system/12.1.140+1/app.json",
-        "text": "Fixed system suspend on Lenovo K14 Gen1."
+        "text": "Fixed system suspend on Lenovo K14 Gen1.",
+        "documentedFix": true
       },
       {
         "area": "Remote Management",
         "source": "https://app.igel.com/api/application/base_system/12.1.140+1/app.json",
-        "text": "Fixed: User interactions in UMS-triggered notifications are directly effective now (without timeout)."
+        "text": "Fixed: User interactions in UMS-triggered notifications are directly effective now (without timeout).",
+        "documentedFix": true
       },
       {
         "area": "Resolved issues",
         "source": "https://app.igel.com/api/application/base_system/12.1.140+1/app.json",
-        "text": "Fixed freeze during boot if more than 10 wireless interfaces were created."
+        "text": "Fixed freeze during boot if more than 10 wireless interfaces were created.",
+        "documentedFix": true
       }
     ],
     "security": {
@@ -5560,6 +5662,7 @@
     },
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 4,
     "support": {
       "line": "12.1",
       "status": "superseded"
@@ -5585,27 +5688,32 @@
       {
         "area": "Resolved issues",
         "source": "https://app.igel.com/api/application/base_system/12.1.120+1/app.json",
-        "text": "Fixed notification for session autostart"
+        "text": "Fixed notification for session autostart",
+        "documentedFix": true
       },
       {
         "area": "Network",
         "source": "https://app.igel.com/api/application/base_system/12.1.120+1/app.json",
-        "text": "Fixed tray icon for Fibocom L860-GL-16 LTE Module"
+        "text": "Fixed tray icon for Fibocom L860-GL-16 LTE Module",
+        "documentedFix": true
       },
       {
         "area": "Remote Management",
         "source": "https://app.igel.com/api/application/base_system/12.1.120+1/app.json",
-        "text": "Fixed configuration of additional WiFi networks (if configured via UMS)."
+        "text": "Fixed configuration of additional WiFi networks (if configured via UMS).",
+        "documentedFix": true
       },
       {
         "area": "Resolved issues",
         "source": "https://app.igel.com/api/application/base_system/12.1.120+1/app.json",
-        "text": "Fixed: SSO with Okta in Chromium functional over browser restarts."
+        "text": "Fixed: SSO with Okta in Chromium functional over browser restarts.",
+        "documentedFix": true
       },
       {
         "area": "Resolved issues",
         "source": "https://app.igel.com/api/application/base_system/12.1.120+1/app.json",
-        "text": "Fixed autostart notifications for apps."
+        "text": "Fixed autostart notifications for apps.",
+        "documentedFix": true
       }
     ],
     "security": {
@@ -5650,6 +5758,7 @@
     },
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 13,
     "support": {
       "line": "12.1",
       "status": "superseded"
@@ -5740,6 +5849,7 @@
     },
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 24,
     "support": {
       "line": "12.1",
       "status": "superseded"
@@ -6033,6 +6143,7 @@
     ],
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 29,
     "support": {
       "line": "12.1",
       "status": "superseded"
@@ -6060,12 +6171,14 @@
       {
         "area": "Resolved issues",
         "source": "https://app.igel.com/api/application/base_system/12.0.910+1/app.json",
-        "text": "Fix behaviour of Wi-Fi notifications."
+        "text": "Fix behaviour of Wi-Fi notifications.",
+        "documentedFix": true
       },
       {
         "area": "Security fixes",
         "source": "https://app.igel.com/api/application/base_system/12.0.910+1/app.json",
-        "text": "Fixed shell command injection in messages sent from UMS."
+        "text": "Fixed shell command injection in messages sent from UMS.",
+        "documentedFix": true
       }
     ],
     "security": {
@@ -6079,6 +6192,7 @@
     },
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 2,
     "support": {
       "line": "12.0",
       "status": "superseded"
@@ -6125,7 +6239,8 @@
       {
         "area": "Resolved issues",
         "source": "https://app.igel.com/api/application/base_system/12.0.900+3/app.json",
-        "text": "Added Options page to Accessories > System Log Viewer setup. At the Options page custom log files can be added."
+        "text": "Added Options page to Accessories > System Log Viewer setup. At the Options page custom log files can be added.",
+        "documentedFix": true
       }
     ],
     "security": {
@@ -6144,6 +6259,7 @@
     ],
     "latest": false,
     "latestLts": false,
+    "documentedFixCount": 14,
     "support": {
       "line": "12.0",
       "status": "superseded"

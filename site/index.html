@@ -43,17 +43,24 @@
 </header>
 
 <div class="wrap">
+  <nav class="subpages kb-chips" data-section="highlights" aria-label="Highlights pages">
+    <a class="chip" href="index.html">Latest releases</a>
+    <a class="chip" href="index.html?view=featured">Featured releases</a>
+  </nav>
   <div class="filters" id="filters">
     <button class="chip active" data-f="all">All releases</button>
     <button class="chip" data-f="os">IGEL OS 12</button>
     <button class="chip" data-f="ums">UMS 12</button>
-    <button class="chip" data-f="icg">☁️ Cloud Gateway</button>
+    <button data-views="featured" class="chip" data-f="icg">☁️ Cloud Gateway</button>
   </div>
 
   <div class="eos-alerts" id="eosAlerts"></div>
+  <div data-views="default">
   <div class="sect">Latest releases</div>
   <div class="latest-row" id="latest"></div>
+  </div>
 
+  <div data-views="featured">
   <div class="feature-heading"><div class="sect">Featured releases</div><a class="chip" id="allFeatures" href="features.html">Show all features →</a></div>
   <button class="chip" id="olderHighlights" aria-expanded="false" aria-controls="groups" hidden>Show older releases</button>
   <div class="groups" id="groups"></div>
@@ -79,6 +86,7 @@
       <div class="panel"><h4>📄 Source</h4><div id="source" style="font-size:13px"></div></div>
     </aside>
   </div>
+  </div>
 </div>
 <footer>Data from the IGEL KB release notes (UMS) and the IGEL App Portal changelogs (OS; dates are build dates). The KB lists UMS 12.06.120 as 2024-01-16, which is corrected here to 2025-01-16. Snippets marked ⚠ need verification. Not affiliated with IGEL Technology. Use ← → to flip slides, / to search.<br><a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md" target="_blank" rel="noopener">IGEL Knowledge v0.7.0</a> · <span id="gen"></span> · <a class="repo-source" href="https://github.com/erikgraa/igel-knowledge" target="_blank" rel="noopener">https://github.com/erikgraa/igel-knowledge</a>
 <nav class="footer-tools" aria-label="Resources"><span class="footer-blog"><span aria-hidden="true">&#9997;</span><a class="blog-link" href="https://blog.graa.dev" target="_blank" rel="noopener" title="Erik's blog">blog.graa.dev</a></span></nav></footer>
@@ -89,6 +97,7 @@
 <script src="snippets.js"></script>
 <script src="urgency.js"></script>
 <script src="lesser-highlights.js"></script>
+<script src="subpages.js"></script>
 <script src="home.js"></script>
 </body>
 </html>

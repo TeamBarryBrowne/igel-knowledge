@@ -54,6 +54,7 @@
     button.type='button'; button.setAttribute('aria-haspopup','dialog'); button.setAttribute('aria-controls','noticeDialog');
     const first=sort.value.startsWith('first-') || row.updated===row.published || (sort.value==='title' && row.published);
     button.append(metadata(row),el('strong',row.title,'notice-title'),dateRow(row,first));
+    if (sort.value==='rating') button.append(productBadges(row));
     button.onclick=()=>{ $('noticeDetail').replaceChildren(detail(row)); $('noticeDialog').showModal(); };
     return button;
   }
@@ -153,11 +154,14 @@
         [r.id,r.title,...r.cves,...r.components,r.rceCves?.length?'remote code execution (RCE)':'',...r.targets.flatMap(t=>[t.label,t.build])].join(' ').toLowerCase().includes(term));
       const field=sort.value==='title'?'title':sort.value.startsWith('first-')?'published':'updated';
       const direction=field==='title' || sort.value.endsWith('oldest')?1:-1;
-      hits.sort((a,b)=>Number(!a[field])-Number(!b[field]) ||
+      const byRating=sort.value==='rating';
+      hits.sort((a,b)=>(byRating ? (b.score ?? -1)-(a.score ?? -1) : 0) || Number(!a[field])-Number(!b[field]) ||
         direction*(a[field] || '').localeCompare(b[field] || '') || a.id.localeCompare(b.id,'en',{numeric:true}));
       list.replaceChildren();
+      list.classList.toggle('notice-grid',byRating);
       const grids=new Map();
       for (const row of hits.slice(0,limit)) {
+        if (byRating) { list.append(card(row)); continue; }
         const key=[...(row.products || row.tracks)].sort().join(',');
         if (!grids.has(key)) {
           const section=el('section',''), heading=el('h3',''), grid=el('div','','notice-grid');
