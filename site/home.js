@@ -3,6 +3,10 @@ const {releases, featured, generated, latest, support} = window.IGEL;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const NAME = {os:'IGEL OS', ums:'UMS'};
+const areaIcon = area => /security|boot|certific|smartcard|login|sso/i.test(area) ? '🔐'
+  : /wifi|bluetooth|network|proxy/i.test(area) ? '📶' : /cloud|icg/i.test(area) ? '☁️'
+  : /audio/i.test(area) ? '🔊' : /power/i.test(area) ? '🔋' : /install|app management/i.test(area) ? '📦'
+  : /automation|config|admin/i.test(area) ? '⚙️' : /accessibility/i.test(area) ? '♿' : '🖥️';
 const fmt = d => new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
 let filter = 'all', cur = featured[0], idx = 0;
 const STATUS = {current:'Current', lts:'LTS', maintained:'Maintained', superseded:'Superseded', supported:'Supported', ending:'Ending', ended:'Ended'};
@@ -70,11 +74,11 @@ function select(f, slide){
   $('slides').innerHTML = `<article class="slide overview" data-i="0">
     <div class="kicker">Headlines · 1/${N}</div>
     <h3>${NAME[f.product]} ${f.version} at a glance</h3>
-    <ol class="heads">${f.slides.map((s,i) => `<li><button data-go="${i+1}"><span class="area">${esc(s.area)}</span><b>${esc(s.title)}</b><span class="why1">${esc(s.why.split(/(?<=\.)\s/)[0])}</span></button></li>`).join('')}</ol>
+    <ol class="heads">${f.slides.map((s,i) => `<li><button data-go="${i+1}"><span class="area">${esc(s.area)}</span><b><span aria-hidden="true">${areaIcon(s.area)}</span> ${esc(s.title)}</b><span class="why1">${esc(s.why.split(/(?<=\.)\s/)[0])}</span></button></li>`).join('')}</ol>
     <div class="src">Use → or pick a headline to dive in.</div>
   </article>` + f.slides.map((s,i) => `<article class="slide" data-i="${i+1}" data-s="${i}">
     <div class="kicker">${esc(s.area)} · ${i+2}/${N}</div>
-    <h3>${esc(s.title)}</h3><div class="what">${esc(s.what)}</div>
+    <h3><span aria-hidden="true">${areaIcon(s.area)}</span> ${esc(s.title)}</h3><div class="what">${esc(s.what)}</div>
     <div class="why"><b>Why it matters.</b> ${esc(s.why)}</div>
     <div class="tabs">${s.enable.map((e,j) => `<button class="tab${j?'':' on'}" data-j="${j}">${esc(e.label)}</button>`).join('')}</div>
     <div class="code"><button class="copy">Copy</button><pre>${hl(s.enable[0].code)}</pre>${s.note?`<div class="note">${esc(s.note)}</div>`:''}</div>
@@ -82,7 +86,7 @@ function select(f, slide){
   $('dots').innerHTML = Array.from({length:N}, (_,i) => `<button class="dot" data-i="${i}" aria-label="${i?'Slide '+(i+1):'Headlines'}"></button>`).join('');
   $('tidbits').innerHTML = f.tidbits.map(([e,h]) => `<div class="tidbit"><span class="em">${e}</span>${h}</div>`).join('');
   $('stack').innerHTML = f.stack.map(s => `<span>${esc(s)}</span>`).join('');
-  $('source').innerHTML = `<a href="${f.source}" target="_blank" rel="noopener">${esc(f.sourceLabel)} ↗</a><br><a href="issues.html?release=${encodeURIComponent(f.id)}">Known issues and fixes for this release</a>`;
+  $('source').innerHTML = `<a href="${esc(byId[f.id].url)}" target="_blank" rel="noopener">${esc(f.sourceLabel)} ↗</a><br><a href="issues.html?release=${encodeURIComponent(f.id)}">Known issues and fixes for this release</a>`;
   renderGroups(); go(slide || 0);
 }
 function go(i){

@@ -51,6 +51,7 @@
   box.innerHTML = `<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search IGEL Knowledge">
     <div class="search-in"><span aria-hidden="true">🔎</span><input id="q" type="search" autocomplete="off" spellcheck="false"
       placeholder="Search issues, releases, features, registry keys…" aria-controls="qres" aria-autocomplete="list"><kbd>Esc</kbd></div>
+    <div class="search-help"><button class="chip" id="qsecurity" aria-pressed="false"><span aria-hidden="true">🛡️</span> Include security fixes</button></div>
     <ul id="qres" class="search-res" role="listbox"></ul>
     <div class="search-help"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span><span><kbd>/</kbd> or <kbd>Ctrl</kbd>/<kbd>⌘</kbd><kbd>K</kbd> search</span></div>
   </div>`;
@@ -62,18 +63,18 @@
     if (loadingIssues) return;
     loadingIssues = fetch('api/issues.json').then(async response => {
       if (!response.ok) throw Error(`HTTP ${response.status}`);
-      const {issues} = await response.json();
-      const names = new Map(releases.map(r => [r.id, r.name]));
+      const {issues, cloudReleases = []} = await response.json();
+      const names = new Map([...releases, ...cloudReleases].map(r => [r.id, r.name]));
       for (const i of issues) {
-        const title = i.enrichment.headline;
-        items.push({type: i.kind, title, sub: `${names.get(i.releases[0])} · ${i.area || 'Release notes'}`,
-          hay: [i.kind, i.area, i.text, ...i.enrichment.terms, ...i.releases.map(id => names.get(id))].join(' ').toLowerCase(),
+        const title = i.enrichment?.headline || i.text;
+        items.push({type: i.securityFix ? 'security' : i.kind, title, sub: `${names.get(i.releases[0])} · ${i.area || 'Release notes'}`,
+          hay: [i.kind, i.area, i.text, ...(i.enrichment?.terms || []), ...i.releases.map(id => names.get(id))].join(' ').toLowerCase(),
           href: `issues.html?entry=${encodeURIComponent(i.id)}`, w: 0});
       }
       if (!box.hidden) render();
     }).catch(error => {
       loadingIssues = null;
-      box.querySelector('.search-help').textContent = `Issue index unavailable: ${error.message}. Release search still works.`;
+      box.querySelector('.search-help:last-child').textContent = `Issue index unavailable: ${error.message}. Release search still works.`;
     });
   }
 
@@ -81,17 +82,18 @@
     const s = text.trim().toLowerCase();
     if (!s) return items.filter(i => i.type === 'slide').slice(0, 8);
     const words = s.split(/\s+/);
-    const matches = items.filter(i => words.every(w => i.hay.includes(w)))
+    const security = box.querySelector('#qsecurity').getAttribute('aria-pressed') === 'true';
+    const matches = items.filter(i => (i.type !== 'security' || security) && words.every(w => i.hay.includes(w)))
       .map(i => {
         const t = i.title.toLowerCase();
         return [i, (t === s ? 6 : t.startsWith(s) ? 4 : t.includes(s) ? 2 : 0) + i.w];
       })
       .sort((a, b) => b[1] - a[1]).slice(0, 40).map(x => x[0]);
     matches.splice(1, 0, {type: 'issues', title: `Search issue notes for “${text.trim()}”`,
-      sub: 'Documented known issues and fixes', href: `issues.html?query=${encodeURIComponent(text.trim())}`});
+      sub: 'Documented known issues and fixes', href: `issues.html?query=${encodeURIComponent(text.trim())}${security ? '&security=1' : ''}`});
     return matches;
   }
-  const LABEL = {os: 'OS', ums: 'UMS', slide: 'FEATURE', key: 'KEY', support: 'SUPPORT', issues: 'ISSUES', known: 'KNOWN', fixed: 'FIX'};
+  const LABEL = {os: 'OS', ums: 'UMS', slide: 'FEATURE', key: 'KEY', support: 'SUPPORT', issues: 'ISSUES', known: 'KNOWN', fixed: 'FIX', security: 'SECURITY'};
   function render() {
     hits = search(q.value); sel = Math.min(sel, Math.max(hits.length - 1, 0));
     res.innerHTML = hits.length ? hits.map((h, i) => `<li role="option" id="qr${i}" aria-selected="${i === sel}" data-i="${i}" class="${i === sel ? 'on' : ''}">
@@ -112,6 +114,11 @@
   function close() { box.hidden = true; document.body.classList.remove('searching'); if (last && last.focus) last.focus(); }
 
   q.addEventListener('input', () => { sel = 0; render(); });
+  box.querySelector('#qsecurity').addEventListener('click', e => {
+    const b = e.currentTarget;
+    b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+    sel = 0; render(); q.focus();
+  });
   q.addEventListener('keydown', e => {
     if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }

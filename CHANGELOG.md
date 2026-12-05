@@ -1,9 +1,12 @@
 # Changelog
 
-All notable changes to IGEL Releases are documented here.
+All notable changes to IGEL Knowledge are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+- Renamed the repository and site to **IGEL Knowledge**. Existing release and feed URLs on `igel.graa.dev` are unchanged.
+- Added source-linked issue search for OS, UMS and Cloud Gateway, weekly known-issue enrichment, opt-in security fixes, and a release-note detail view.
 
 ## [0.6.0] - 2026-12-03
 
@@ -23,7 +26,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - It uses only `GITHUB_TOKEN`.
 - Weekly slide drafts (`draft-slides.yml`): opens a "Curate slides for …" issue per feature release without a slideshow, with IGEL's release notes embedded, and assigns it to Copilot coding agent (via the `COPILOT_ASSIGN_TOKEN` secret), which opens a PR with the deck.
 - Deck schema validation in the build (`scripts/deck.py`).
-- Docker image (`ghcr.io/erikgraa/igel-releases`) built on unprivileged nginx-alpine. It is tagged `latest` from `main`, and `X.Y.Z`, `X.Y` and `stable` from release tags.
+- Docker image built on unprivileged nginx-alpine. It is tagged `latest` from `main`, and `X.Y.Z`, `X.Y` and `stable` from release tags.
 - Custom domain `igel.graa.dev`, and a configurable base URL (`--base-url` / `SITE_URL`).
 - Version shown in the footer, dark/light theme, a themed 404 page, and a logo that links home.
 - Explicit "latest" releases.
@@ -41,9 +44,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- Renamed the site from IGEL Notes to IGEL Releases (titles, feeds, API metadata, icon label, image labels). The domain and image name are unchanged.
+- Updated the original IGEL Notes branding (titles, feeds, API metadata, icon label, image labels). The domain and image name are unchanged.
 - `latest.os` is now the newest non-LTS IGEL OS build. The LTS build stays in `osLts`.
-- The footer version is a single link, "IGEL Releases v0.6.0", that opens the changelog.
+- The footer version is a single link that opens the changelog.
 
-[Unreleased]: https://github.com/erikgraa/igel-releases/compare/v0.6.0...HEAD
-[0.6.0]: https://github.com/erikgraa/igel-releases/releases/tag/v0.6.0
+[Unreleased]: https://github.com/erikgraa/igel-knowledge/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/erikgraa/igel-knowledge/releases/tag/v0.6.0

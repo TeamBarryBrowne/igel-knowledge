@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-  <title>IGEL Releases: IGEL OS 12 &amp; UMS 12</title>
+  <title>IGEL Knowledge: IGEL OS 12 &amp; UMS 12</title>
   <link>https://igel.graa.dev/</link>
   <atom:link href="https://igel.graa.dev/feed.xml" rel="self" type="application/rss+xml"/>
   <description>New IGEL OS 12 and UMS 12 releases with feature highlights.</description>
-  <generator>IGEL Releases 0.6.0</generator>
-  <lastBuildDate>Fri, 04 Dec 2026 05:23:04 +0000</lastBuildDate>
+  <generator>IGEL Knowledge 0.6.0</generator>
+  <lastBuildDate>Sat, 05 Dec 2026 00:05:14 +0000</lastBuildDate>
   <item>
     <title>IGEL OS 12.11.0</title>
     <link>https://igel.graa.dev/timeline.html#os-12.11.0</link>

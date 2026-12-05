@@ -4,6 +4,7 @@ import html
 import json
 import re
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
 
@@ -12,9 +13,19 @@ from release_ids import os_release
 from update_data import UMS_PAGE
 
 INDEX = ROOT / "site" / "api" / "issues.json"
+ICG_BASE = "https://kb.igel.com/en/igel-cloud-gateway/current/"
 ENRICHMENT = 2
 SECTIONS = {"known issues": "known", "resolved issues": "fixed", "fixed bugs": "fixed",
-            "security fixes": "fixed"}
+            "security fix": "security", "security fixes": "security"}
+
+SECURITY_EVIDENCE = re.compile(r"\b(?:CVE-\d{4}-\d{4,}|ISN-\d{4}-\d+|security (?:issues?|fix(?:es)?|updates?|patch(?:es)?)|vulnerabilit(?:y|ies))\b", re.I)
+# Only a completed maintenance statement, not "after updating Linux ... the device fails".
+PACKAGE_UPDATE = re.compile(
+    r"^(?:updated|upgraded|patched)\s+(?:the\s+)?[\w.+:-]+(?:\s+(?:kernel|package|library))?"
+    r"(?:\s+(?:from|to)\s+(?:version\s+)?[\w.+:~-]+){0,2}"
+    r"\s+(?:to\s+(?:address|fix|resolve|mitigate)|for)\s+"
+    r"(?:known\s+)?(?:security\s+(?:issues?|vulnerabilit(?:y|ies)|fixes)|vulnerabilit(?:y|ies)|CVE-\d{4}-\d{4,}|CVEs?)"
+    r"(?:[\s,:;()/-]*(?:CVE-\d{4}-\d{4,}|and))*[.)\s]*$", re.I)
 
 
 def os_entries(notes):
@@ -92,13 +103,14 @@ class Article(HTMLParser):
             self.section = self.article = False
 
 
-def ums_entries(page, version, kind):
+def article_entries(page, version, kind, product="ums"):
     parser = Article()
     parser.feed(page)
     title = "Known Issues" if kind == "known" else "Resolved Issues"
-    if not parser.blocks or not re.fullmatch(rf"{title} (?:IGEL )?UMS {re.escape(version)}",
+    prefix = r"(?:IGEL )?UMS " if product == "ums" else r"(?:(?:IGEL )?ICG )?"
+    if not parser.blocks or not re.fullmatch(rf"{title} {prefix}{re.escape(version)}",
                                               parser.blocks[0][1], re.I):
-        raise ValueError(f"expected {title} for UMS {version}")
+        raise ValueError(f"expected {title} for {product.upper()} {version}")
     area, paragraph = "", []
     previous_tag, detail = None, False
     for tag, text in [*parser.blocks[1:], ("h2", "")]:
@@ -119,8 +131,8 @@ def ums_entries(page, version, kind):
             else:
                 area = text
         elif kind == "fixed":
-            if re.match(r"^(?:fixed|resolved|corrected)\b", text, re.I):
-                yield kind, area, text
+            if (product == "icg" and tag == "li") or re.match(r"^(?:fixed|resolved|corrected)\b", text, re.I):
+                yield ("security" if SECTIONS.get(area.lower()) == "security" else kind), area, text
             elif tag == "p" and len(text) < 80:
                 area = text
         else:
@@ -157,13 +169,41 @@ def documents(release, apps):
             if urlsplit(url).hostname == "kb.igel.com":
                 return [(release_url, list(readme_entries(get(url), version)))]
         raise ValueError(f"no version-specific issue articles: {release_url}")
-    return [(url, list(ums_entries(get(url), version, kind))) for kind, url in sections.items()]
+    return [(url, list(article_entries(get(url), version, kind))) for kind, url in sections.items()]
+
+
+def icg_document(slug):
+    version = slug.removeprefix("notes-for-release-").removeprefix("icg-").replace("-", ".")
+    url = ICG_BASE + slug
+    page = get(url)
+    article = Article()
+    article.feed(page)
+    if not article.blocks or not re.fullmatch(rf"Notes for Release (?:ICG )?{re.escape(version)}", article.blocks[0][1], re.I):
+        raise ValueError(f"unexpected ICG release page: {url}")
+    release = dict(id="icg-" + version, product="icg", version=version, name="IGEL Cloud Gateway " + version, url=url)
+    blocks = [v for _, v in article.blocks]
+    if "Release Date:" in blocks:
+        d = blocks[blocks.index("Release Date:") + 1]
+        release["date"] = datetime.strptime(d, "%d.%m.%Y" if "." in d else "%Y-%m-%d").date().isoformat()
+    sections = {}
+    for href in re.findall(r'href="([^"]+)"', page):
+        target = urljoin(url, html.unescape(href))
+        match = re.fullmatch(re.escape(ICG_BASE) + rf"(known|resolved)-issues-(?:icg-)?{version.replace('.', '-')}", target)
+        if match:
+            sections["known" if match[1] == "known" else "fixed"] = target
+    docs = [(target, list(article_entries(get(target), version, kind, "icg"))) for kind, target in sections.items()]
+    if attachment := re.search(r'href="([^"]+?\.txt[^"]*)"', page, re.I):
+        target = urljoin(url, html.unescape(attachment[1]))
+        if urlsplit(target).hostname != "kb.igel.com":
+            raise ValueError(f"unexpected ICG Readme host: {url}")
+        docs.append((url, [row for row in readme_entries(get(target), version) if row[0] not in sections]))
+    return release, docs
 
 
 def readme_entries(notes, version):
     versions = re.split(r"(?im)^Version\s+([\d.]+)\s*$", notes, maxsplit=2)
     if len(versions) < 3 or versions[1] != version:
-        raise ValueError(f"Readme does not start with UMS {version}")
+        raise ValueError(f"Readme does not start with version {version}")
     current = re.split(r"(?im)^Including changes from\b", versions[2])[0]
     parts = re.split(r"(?m)^={5,}[ \t]*\r?\n([^\n=]+)\n={5,}[^\n]*", current)
     for heading, body in zip(parts[1::2], parts[2::2]):
@@ -177,7 +217,7 @@ def readme_entries(notes, version):
                 area, lines = lines[0][1:-1], lines[1:]
             if lines:
                 text = " ".join(lines).removeprefix("- ").strip()
-                if text and (kind == "known" or re.match(r"(fixed|resolved|corrected)\b", text, re.I)):
+                if text and (kind in ("known", "security") or re.match(r"(fixed|resolved|corrected)\b", text, re.I)):
                     yield kind, area, text
 
 
@@ -210,12 +250,21 @@ def assemble(releases, fetched, old):
         for url, entries in docs:
             for kind, area, text in entries:
                 text = " ".join(text.split())
+                if kind == "known" and product == "os" and PACKAGE_UPDATE.fullmatch(text):
+                    # A package update alone doesn't document a known product problem.
+                    continue
+                security = kind == "security" or (kind == "fixed" and SECURITY_EVIDENCE.search(text))
+                if kind == "security":
+                    kind = "fixed"
                 identity = json.dumps([product, kind, area, text], ensure_ascii=False)
                 key = hashlib.sha256(identity.encode()).hexdigest()[:24]
                 if key not in records:
-                    extra = cached[key]["enrichment"] if key in cached else enrich(area, text)
                     records[key] = dict(id=key, product=product, kind=kind, area=area, text=text,
-                                        enrichment=extra, releases=[])
+                                        releases=[])
+                    if kind == "known":
+                        records[key]["enrichment"] = cached.get(key, {}).get("enrichment") or enrich(area, text)
+                if security:
+                    records[key]["securityFix"] = True
                 if rid not in records[key]["releases"]:
                     records[key]["releases"].append(rid)
                 sources.setdefault(rid, {})[kind] = url
@@ -236,12 +285,21 @@ def main():
     def fetch(r):
         if r["product"] == "os" and r["id"] not in apps:
             print(f"{r['id']}: no longer in App Portal; retaining indexed observations")
-            return [(url, [(i["kind"], i["area"], i["text"]) for i in old.get("issues", [])
+            return [(url, [("security" if i.get("securityFix") else i["kind"], i["area"], i["text"]) for i in old.get("issues", [])
                            if i["kind"] == kind and r["id"] in i["releases"]])
                     for kind, url in old.get("sources", {}).get(r["id"], {}).items()]
         return documents(r, apps)
     with ThreadPoolExecutor(max_workers=5) as pool:
-        snapshot = assemble(releases, pool.map(fetch, releases), old)
+        slugs = list(dict.fromkeys(re.findall(r'href="/en/igel-cloud-gateway/current/(notes-for-release-(?:icg-)?\d+-\d+-\d+)"',
+                                              get(ICG_BASE + "icg-release-notes"))))
+        if not slugs:
+            raise ValueError("no release links in ICG release-notes index")
+        cloud, documents_icg = zip(*pool.map(icg_document, slugs))
+        combined = list(zip(releases, pool.map(fetch, releases))) + list(zip(cloud, documents_icg))
+        combined.sort(key=lambda pair: (pair[0].get("date", ""), pair[0]["id"]), reverse=True)
+        catalog, batches = zip(*combined)
+        snapshot = assemble(catalog, batches, old)
+        snapshot["cloudReleases"] = cloud
     output = json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n"
     if not INDEX.exists() or INDEX.read_text(encoding="utf-8") != output:
         temp = INDEX.with_suffix(".tmp")

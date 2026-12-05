@@ -8,7 +8,7 @@
     "date": "2026-12-03",
     "kind": "major",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.11.0/history",
     "latest": true,
     "latestLts": false,
     "support": {
@@ -25,7 +25,7 @@
     "date": "2026-11-20",
     "kind": "hotfix",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.10.1%2B2/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -42,7 +42,7 @@
     "date": "2026-11-13",
     "kind": "hotfix",
     "lts": true,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.8.4%2B3/history",
     "latest": false,
     "latestLts": true,
     "support": {
@@ -60,7 +60,7 @@
     "date": "2026-11-11",
     "kind": "hotfix",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.10.1%2B1/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -77,7 +77,7 @@
     "date": "2026-10-26",
     "kind": "hotfix",
     "lts": true,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.8.4%2B2/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -95,7 +95,7 @@
     "date": "2026-10-26",
     "kind": "patch",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.10.1/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -112,7 +112,7 @@
     "date": "2026-10-23",
     "kind": "hotfix",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.10.0%2B3/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -129,7 +129,7 @@
     "date": "2026-10-12",
     "kind": "hotfix",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.10.0%2B2/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -146,7 +146,7 @@
     "date": "2026-09-29",
     "kind": "patch",
     "lts": true,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.8.4/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -164,7 +164,7 @@
     "date": "2026-09-01",
     "kind": "hotfix",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.10.0%2B1/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -181,7 +181,7 @@
     "date": "2026-08-21",
     "kind": "patch",
     "lts": true,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.8.3/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -199,7 +199,7 @@
     "date": "2026-07-31",
     "kind": "major",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.10.0/history",
     "featured": true,
     "highlights": [
       "Rule-based default audio device",
@@ -224,7 +224,7 @@
     "date": "2026-06-24",
     "kind": "hotfix",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.9.0%2B3/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -241,7 +241,7 @@
     "date": "2026-06-17",
     "kind": "hotfix",
     "lts": true,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.8.2%2B1/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -259,7 +259,7 @@
     "date": "2026-06-16",
     "kind": "hotfix",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.9.0%2B2/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -276,7 +276,7 @@
     "date": "2026-06-11",
     "kind": "patch",
     "lts": true,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.8.2/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -294,7 +294,7 @@
     "date": "2026-06-10",
     "kind": "hotfix",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.9.0%2B1/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -311,7 +311,7 @@
     "date": "2026-06-08",
     "kind": "major",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.9.0/history",
     "featured": true,
     "highlights": [
       "Dual-signed shim bootloader",
@@ -337,7 +337,7 @@
     "date": "2026-04-29",
     "kind": "patch",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.8.1/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -355,7 +355,7 @@
     "date": "2026-04-08",
     "kind": "major",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.8.0/history",
     "featured": true,
     "highlights": [
       "Mutter replaces xfwm4",
@@ -382,7 +382,7 @@
     "date": "2026-04-08",
     "kind": "patch",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.7.6/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -399,7 +399,7 @@
     "date": "2026-02-09",
     "kind": "patch",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.7.5/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -416,7 +416,7 @@
     "date": "2025-12-09",
     "kind": "patch",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.7.4/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -433,7 +433,7 @@
     "date": "2025-10-28",
     "kind": "patch",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.7.3/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -450,7 +450,7 @@
     "date": "2025-09-30",
     "kind": "hotfix",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.7.2%2B1/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -467,7 +467,7 @@
     "date": "2025-09-29",
     "kind": "patch",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.7.2/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -484,7 +484,7 @@
     "date": "2025-07-29",
     "kind": "hotfix",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.7.1%2B1/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -501,7 +501,7 @@
     "date": "2025-06-25",
     "kind": "patch",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.7.1/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -518,7 +518,7 @@
     "date": "2025-06-04",
     "kind": "major",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.7.0/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -535,7 +535,7 @@
     "date": "2025-04-14",
     "kind": "hotfix",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.6.1%2B1/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -552,7 +552,7 @@
     "date": "2025-03-24",
     "kind": "patch",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.6.1/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -569,7 +569,7 @@
     "date": "2025-03-04",
     "kind": "hotfix",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.6.0%2B2/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -586,7 +586,7 @@
     "date": "2025-02-10",
     "kind": "major",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.6.0/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -603,7 +603,7 @@
     "date": "2024-12-16",
     "kind": "patch",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.5.2/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -620,7 +620,7 @@
     "date": "2024-11-12",
     "kind": "patch",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.5.1/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -637,7 +637,7 @@
     "date": "2024-09-20",
     "kind": "major",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.5.0/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -654,7 +654,7 @@
     "date": "2024-08-14",
     "kind": "hotfix",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.4.2%2B1/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -671,7 +671,7 @@
     "date": "2024-07-17",
     "kind": "patch",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.4.2/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -688,7 +688,7 @@
     "date": "2024-06-18",
     "kind": "hotfix",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.4.1%2B1/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -705,7 +705,7 @@
     "date": "2024-05-31",
     "kind": "patch",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.4.1/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -722,7 +722,7 @@
     "date": "2024-04-24",
     "kind": "major",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.4.0/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -739,7 +739,7 @@
     "date": "2024-03-20",
     "kind": "patch",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.3.2/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -756,7 +756,7 @@
     "date": "2024-02-01",
     "kind": "patch",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.3.1/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -773,7 +773,7 @@
     "date": "2023-12-19",
     "kind": "major",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.3.0/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -790,7 +790,7 @@
     "date": "2023-12-15",
     "kind": "hotfix",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.2.2%2B2/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -807,7 +807,7 @@
     "date": "2023-11-20",
     "kind": "patch",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.2.2/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -824,7 +824,7 @@
     "date": "2023-10-31",
     "kind": "patch",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.2.1/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -841,7 +841,7 @@
     "date": "2023-09-11",
     "kind": "major",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.2.0/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -858,7 +858,7 @@
     "date": "2023-07-19",
     "kind": "patch",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.1.140%2B1/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -875,7 +875,7 @@
     "date": "2023-06-05",
     "kind": "patch",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.1.120%2B1/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -892,7 +892,7 @@
     "date": "2023-04-17",
     "kind": "patch",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.1.110%2B1/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -909,7 +909,7 @@
     "date": "2023-02-28",
     "kind": "major",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.1.100%2B1/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -926,7 +926,7 @@
     "date": "2023-01-25",
     "kind": "patch",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.0.910%2B1/history",
     "latest": false,
     "latestLts": false,
     "support": {
@@ -943,7 +943,7 @@
     "date": "2022-11-23",
     "kind": "major",
     "lts": false,
-    "url": "https://app.igel.com/",
+    "url": "https://app.igel.com/app/base_system/12.0.900%2B3/history",
     "latest": false,
     "latestLts": false,
     "support": {

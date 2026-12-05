@@ -5,9 +5,9 @@ ARG REVISION=unknown
 ARG CREATED=unknown
 ARG VERSION=dev
 
-LABEL org.opencontainers.image.title="IGEL Releases" \
-      org.opencontainers.image.description="What's new in IGEL OS 12 and IGEL UMS 12: feature slideshows, release timeline, JSON API and RSS/JSON feeds, served as a static site." \
-      org.opencontainers.image.source="https://github.com/erikgraa/igel-releases" \
+LABEL org.opencontainers.image.title="IGEL Knowledge" \
+      org.opencontainers.image.description="Search IGEL OS, UMS and Cloud Gateway issue notes, browse releases and check support status." \
+      org.opencontainers.image.source="https://github.com/erikgraa/igel-knowledge" \
       org.opencontainers.image.url="https://igel.graa.dev/" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.revision="${REVISION}" \

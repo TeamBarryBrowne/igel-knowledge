@@ -1,12 +1,12 @@
 # 🦔 IGEL Knowledge
 
-Search **IGEL OS 12** and **IGEL UMS 12** known issues and documented fixes alongside the release timeline, feature slideshows, feeds and JSON API.
+Search **IGEL OS 12**, **IGEL UMS 12** and **IGEL Cloud Gateway** known issues and documented fixes alongside the OS/UMS release timeline, feature slideshows, feeds and JSON API.
 
 🌐 **https://igel.graa.dev**
 
 ## ✨ Features
 
-- **[Issue search](https://igel.graa.dev/issues.html)**: paste a symptom, component, or CVE and narrow the results by product, release, or known/fixed. Each entry links to the official changelog or KB article for the selected release. Identical observations are grouped; absence from a later release is never treated as a fix.
+- **[Issue search](https://igel.graa.dev/issues.html)**: paste a symptom or component and use the filter buttons for product, release and known/fixed. Choose **Include security fixes** for package patches and CVE searches. Each entry links to IGEL’s notes for the selected release; absence from a later release is never treated as a fix.
 
 - 🏷️ **Latest**: cards for the newest IGEL OS, IGEL OS LTS and UMS release. These releases are also marked LATEST on the timeline and in search.
 - 🎞️ **Highlights**: a slideshow per feature release that covers what changed, why it matters, and how to enable it (UMS profile paths, IMI REST API, PowerShell, IGEL OS shell). Each slide links to its source.
@@ -42,13 +42,13 @@ Every release also has `latest` (newest non-LTS OS / newest UMS) and `latestLts`
 ## 🐳 Self-hosted (Docker)
 
 ```sh
-docker run -d -p 8080:8080 ghcr.io/erikgraa/igel-releases:stable
+docker run -d -p 8080:8080 ghcr.io/erikgraa/igel-knowledge:stable
 ```
 
 ```yaml
 services:
-  igel-releases:
-    image: ghcr.io/erikgraa/igel-releases:stable
+  igel-knowledge:
+    image: ghcr.io/erikgraa/igel-knowledge:stable
     ports:
       - "8080:8080"
     restart: unless-stopped
@@ -80,7 +80,9 @@ The base URL used for feed links defaults to `https://igel.graa.dev/`. Override 
 
 New releases appear on the timeline and in the feeds automatically.
 
-**Weekly knowledge refresh.** On Monday at 05:17 UTC (and on manual dispatch), the same pipeline revisits published OS changelogs and version-specific UMS known/resolved articles after release discovery. For Readme-only releases it checks the version and excludes cumulative history. The index keeps distinct known and fixed observations. Every entry gets deterministic search enrichment: release/component context, terminology aliases where applicable, and documented identifiers. Unchanged entries reuse their enrichment; a failed fetch does not publish a partial replacement. The checked-in snapshot is searchable offline when served locally; official source links require internet access.
+**Weekly knowledge refresh.** On Monday at 05:17 UTC (and on manual dispatch), the same pipeline revisits OS changelogs and version-specific UMS and Cloud Gateway notes. For Readme-only releases it checks the version and excludes cumulative history. Only documented known product problems receive search enrichment (headline, terminology aliases and identifiers); a routine Linux security update alone is not a known bug. Fixes stay searchable as original release-note text, with security fixes hidden by default. Unchanged known issues reuse their enrichment; a failed fetch does not publish a partial replacement. The checked-in snapshot is searchable offline when served locally; official source links require internet access.
+
+In issue results, `12.10.x` means IGEL documented the entry in multiple patch versions on that line, **not** that every build was affected. Open the result for the exact builds and links to their release notes.
 
 Every run also re-reads IGEL's lifecycle page, recomputes latest and support statuses, and redeploys even when no data changed, because statuses depend on today's date. If the lifecycle page changes or can't be parsed, the workflow opens or updates an **"IGEL lifecycle page changed"** issue (label `lifecycle`).
 
@@ -95,6 +97,7 @@ The daily job needs only the built-in `GITHUB_TOKEN`. The weekly job uses `GITHU
 **Data sources**
 - IGEL OS: [IGEL App Portal](https://app.igel.com/) (`base_system`). Dates are build dates.
 - UMS: [UMS release notes](https://kb.igel.com/en/universal-management-suite/current/ums-release-notes).
+- Cloud Gateway: [ICG release notes](https://kb.igel.com/en/igel-cloud-gateway/current/icg-release-notes). The weekly job checks linked issue sections and version-matched Readmes. Releases without documented issues remain available in the release filter; the OS/UMS feeds are unchanged.
 
 ## 🚀 Setup (one-time)
 

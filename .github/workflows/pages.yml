@@ -198,7 +198,7 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v5
 
-  # Publishes ghcr.io/<owner>/igel-releases:latest from exactly the site that was just deployed.
+  # Publishes ghcr.io/<owner>/igel-knowledge:latest from exactly the site that was just deployed.
   # Versioned and stable tags come from release.yml when a v* tag is pushed.
   image:
     if: needs.deploy.result == 'success'
@@ -234,13 +234,13 @@ jobs:
         with:
           context: .
           load: true
-          tags: igel-releases:test
+          tags: igel-knowledge:test
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
       - name: Smoke test
         run: |
-          docker run -d --name igel-smoke -p 8080:8080 igel-releases:test
+          docker run -d --name igel-smoke -p 8080:8080 igel-knowledge:test
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8080/healthz >/dev/null 2>&1 && break; sleep 1; done
           bash scripts/test-container.sh http://127.0.0.1:8080 || { docker logs igel-smoke; exit 1; }
           docker rm -f igel-smoke

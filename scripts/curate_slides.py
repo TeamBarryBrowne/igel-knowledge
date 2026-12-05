@@ -21,7 +21,7 @@ RELEASES = ROOT / "site" / "api" / "releases.json"
 APPS = "https://app.igel.com/api/applications"
 # GitHub caps issue bodies at 65,536 characters
 MAX_NOTES = int(os.environ.get("MAX_NOTES_CHARS", "50000"))
-UA = {"User-Agent": "Mozilla/5.0 (compatible; igel-releases-curator; +https://github.com/erikgraa/igel-releases)"}
+UA = {"User-Agent": "Mozilla/5.0 (compatible; igel-knowledge-curator; +https://github.com/erikgraa/igel-knowledge)"}
 
 
 def get(url):

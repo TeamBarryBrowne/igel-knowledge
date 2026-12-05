@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 DEFAULT_BASE = "https://igel.graa.dev/"
 UMS_NOTES = "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-{}"
-REPO = "https://github.com/erikgraa/igel-releases"
+REPO = "https://github.com/erikgraa/igel-knowledge"
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--base-url", default=os.environ.get("SITE_URL") or DEFAULT_BASE)
@@ -84,7 +84,7 @@ def fetch_lifecycle():
     cached = json.loads(LIFECYCLE_CACHE.read_text(encoding="utf-8")) if LIFECYCLE_CACHE.exists() else None
     try:
         from urllib.request import Request, urlopen
-        raw = urlopen(Request(LIFECYCLE_URL, headers={"User-Agent": "igel-releases (+" + REPO + ")"}), timeout=30).read().decode("utf-8", "replace")
+        raw = urlopen(Request(LIFECYCLE_URL, headers={"User-Agent": "igel-knowledge (+" + REPO + ")"}), timeout=30).read().decode("utf-8", "replace")
         t = re.sub(r"<(script|style)[\s\S]*?</\1>", " ", raw)
         t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t)))
 
@@ -256,11 +256,11 @@ items = [f"""  <item>
 write("feed.xml", f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-  <title>IGEL Releases: IGEL OS 12 &amp; UMS 12</title>
+  <title>IGEL Knowledge: IGEL OS 12 &amp; UMS 12</title>
   <link>{BASE}</link>
   <atom:link href="{BASE}feed.xml" rel="self" type="application/rss+xml"/>
   <description>New IGEL OS 12 and UMS 12 releases with feature highlights.</description>
-  <generator>IGEL Releases {VERSION}</generator>
+  <generator>IGEL Knowledge {VERSION}</generator>
   <lastBuildDate>{format_datetime(gen_dt)}</lastBuildDate>
 {chr(10).join(items)}
 </channel>
@@ -269,7 +269,7 @@ write("feed.xml", f"""<?xml version="1.0" encoding="UTF-8"?>
 
 dump("feed.json", {
     "version": "https://jsonfeed.org/version/1.1",
-    "title": "IGEL Releases: IGEL OS 12 & UMS 12",
+    "title": "IGEL Knowledge: IGEL OS 12 & UMS 12",
     "home_page_url": BASE, "feed_url": BASE + "feed.json",
     "items": [{"id": r["id"], "title": r["name"], "url": page(r),
                "external_url": r["url"], "content_text": summary(r),
@@ -284,7 +284,7 @@ write("data.js", "window.IGEL=" + json.dumps(
 stamp = f'<a class="ver" href="{REPO}/blob/main/CHANGELOG.md">IGEL Knowledge v{VERSION}</a>'
 for p in SITE.glob("*.html"):
     text = p.read_text(encoding="utf-8")
-    new = re.sub(r'(IGEL Releases )?<a class="ver"[^>]*>[^<]*</a>', stamp, text)
+    new = re.sub(r'(IGEL Knowledge )?<a class="ver"[^>]*>[^<]*</a>', stamp, text)
     if new != text:
         p.write_text(new, encoding="utf-8", newline="\n")
         material.append(p.name)
@@ -299,7 +299,7 @@ def social(page, text):
     tags = [("property", "og:type", "website"), ("property", "og:site_name", "IGEL Knowledge"),
             ("property", "og:title", title), ("property", "og:description", desc), ("property", "og:url", url),
             ("property", "og:image", BASE + "og.png"), ("property", "og:image:width", "1200"),
-            ("property", "og:image:height", "630"), ("property", "og:image:alt", "IGEL Releases: what's new in IGEL OS 12 &amp; UMS 12"),
+            ("property", "og:image:height", "630"), ("property", "og:image:alt", "IGEL Knowledge: issue search and release notes for OS, UMS and Cloud Gateway"),
             ("name", "twitter:card", "summary_large_image"), ("name", "twitter:title", title),
             ("name", "twitter:description", desc), ("name", "twitter:image", BASE + "og.png")]
     return "<!-- social -->\n" + "\n".join(f'<meta {a}="{k}" content="{esc(v)}">' for a, k, v in tags) + "\n<!-- /social -->"
@@ -324,6 +324,6 @@ if os.environ.get("GITHUB_OUTPUT"):
         out.write(f"lifecycle_stale={'true' if LC.get('stale') else 'false'}\n")
         out.write(f"lifecycle_hash={LC['pageHash']}\n")
 
-print(f"IGEL Releases {VERSION}: {len(releases)} releases ({len(featured)} featured), {len(lines)} support lines, base {BASE}")
+print(f"IGEL Knowledge {VERSION}: {len(releases)} releases ({len(featured)} featured), {len(lines)} support lines, base {BASE}")
 print(f"lifecycle: hash {LC['pageHash']}" + (" (changed)" if LC_CHANGED else "") + (" (STALE cache)" if LC.get("stale") else ""))
 print("material changes: " + (", ".join(material) if material else "none"))

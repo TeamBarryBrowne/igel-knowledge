@@ -1,6 +1,6 @@
 name: "Release image"
 
-# Pushing a tag such as v0.6.0 publishes ghcr.io/<owner>/igel-releases:0.6.0, :0.6 and :stable
+# Pushing a tag such as v0.6.0 publishes ghcr.io/<owner>/igel-knowledge:0.6.0, :0.6 and :stable
 # and creates a GitHub release with the matching CHANGELOG.md section.
 on:
   push:
@@ -44,11 +44,11 @@ jobs:
         with:
           context: .
           load: true
-          tags: igel-releases:test
+          tags: igel-knowledge:test
 
       - name: Smoke test
         run: |
-          docker run -d --name igel-smoke -p 8080:8080 igel-releases:test
+          docker run -d --name igel-smoke -p 8080:8080 igel-knowledge:test
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8080/healthz >/dev/null 2>&1 && break; sleep 1; done
           bash scripts/test-container.sh http://127.0.0.1:8080 || { docker logs igel-smoke; exit 1; }
           docker rm -f igel-smoke
@@ -80,4 +80,4 @@ jobs:
           VERSION: ${{ steps.meta.outputs.version }}
         run: |
           awk -v v="$VERSION" '$0 ~ "^## \\[" v "\\]" {on=1; next} on && /^## \[/ {exit} on' CHANGELOG.md > notes.md
-          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "IGEL Releases $VERSION" --notes-file notes.md
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "IGEL Knowledge $VERSION" --notes-file notes.md

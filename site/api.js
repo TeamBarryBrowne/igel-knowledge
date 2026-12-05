@@ -10,7 +10,7 @@ $('base').textContent = B;
 const EPS = [
   {path: 'api/issues.json', title: 'Known issues and documented fixes', mime: 'application/json',
    desc: 'Source-backed issue entries grouped across releases. Look up sources[releaseId][kind] for the official notes. Omission from later notes is not evidence of resolution.',
-   fields: '{ enrichmentVersion, sources, issues: [ { id, product, kind, area, text, releases, enrichment: { headline, terms, identifiers, hasWorkaround } } ] }',
+   fields: '{ enrichmentVersion, sources, cloudReleases, issues: [ { id, product, kind, area, text, releases, securityFix?, enrichment?: { headline, terms, identifiers, hasWorkaround } } ] }',
    curl: `curl -s ${B}api/issues.json | jq '.issues[] | select(.kind=="fixed")'`,
    ps: `(Invoke-RestMethod ${B}api/issues.json).issues | Where-Object kind -eq 'known'`},
   {path: 'api/releases.json', title: 'All releases', mime: 'application/json',

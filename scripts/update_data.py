@@ -18,7 +18,7 @@ JSON = ROOT / "json"
 APPS = "https://app.igel.com/api/applications"
 UMS_INDEX = "https://kb.igel.com/en/universal-management-suite/current/ums-release-notes"
 UMS_PAGE = "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-{}"
-UA = {"User-Agent": "igel-releases-updater (+https://github.com/erikgraa/igel-releases)"}
+UA = {"User-Agent": "igel-knowledge-updater (+https://github.com/erikgraa/igel-knowledge)"}
 
 
 def get(url):
