@@ -51,6 +51,14 @@ jobs:
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: python3 scripts/update_data.py
 
+      - name: Refresh exact-build lesser highlights
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python3 scripts/lesser_highlights.py
+
+      - name: Refresh IGEL security notices
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python3 scripts/advisories.py
+
       # Also re-reads IGEL's lifecycle page (json/lifecycle.json is the fallback cache) and recomputes
       # latest and support statuses against today's date
       - name: Build site data, feeds, API and support status
@@ -71,7 +79,7 @@ jobs:
 
       - name: Validate output
         run: |
-          python3 -m unittest discover -s scripts -p 'test_issues.py'
+          python3 -m unittest discover -s scripts
           python3 - <<'EOF'
           import json, pathlib, xml.etree.ElementTree as ET
           s = pathlib.Path("site")
@@ -120,7 +128,7 @@ jobs:
         env:
           MATERIAL: ${{ steps.build.outputs.material }}
         run: |
-          if [ "$MATERIAL" = "true" ] || [ -n "$(git status --porcelain -- json site/api/issues.json site/api/security-highlights.json site/api/ums-environments.json)" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; else echo "changed=false" >> "$GITHUB_OUTPUT"; fi
+          if [ "$MATERIAL" = "true" ] || [ -n "$(git status --porcelain -- json site/api/issues.json site/api/security-highlights.json site/api/ums-environments.json site/api/advisories.json)" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; else echo "changed=false" >> "$GITHUB_OUTPUT"; fi
           git status --short -- json site
 
       - name: Commit updated data

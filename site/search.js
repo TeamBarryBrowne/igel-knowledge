@@ -13,6 +13,11 @@
 
   const items = [];
   for (const r of releases) {
+    for (const h of r.lesserHighlights || []) {
+      items.push({type: 'highlight', title: h.text, sub: `${r.name} · ${h.area}`,
+        security: /security (?:fix|issue)|\bCVE-\d{4}-/i.test(`${h.area} ${h.text}`),
+        href: `timeline.html#${r.id}`, hay: `${r.name} ${h.area} ${h.text}`.toLowerCase(), w: 1});
+    }
     items.push({type: r.product, title: r.name,
       badge: r.latest ? 'LATEST' : r.latestLts ? 'LATEST LTS' : '', status: r.support && r.support.status,
       sub: [r.date, r.kind === 'major' ? 'feature release' : r.kind, r.lts && 'LTS', r.featured && '✨ slideshow'].filter(Boolean).join(' · '),
@@ -83,7 +88,7 @@
     if (!s) return items.filter(i => i.type === 'slide').slice(0, 8);
     const words = s.split(/\s+/);
     const security = box.querySelector('#qsecurity').getAttribute('aria-pressed') === 'true';
-    const matches = items.filter(i => (i.type !== 'security' || security) && words.every(w => i.hay.includes(w)))
+    const matches = items.filter(i => (security || !(i.type === 'security' || i.security)) && words.every(w => i.hay.includes(w)))
       .map(i => {
         const t = i.title.toLowerCase();
         return [i, (t === s ? 6 : t.startsWith(s) ? 4 : t.includes(s) ? 2 : 0) + i.w];
@@ -93,7 +98,7 @@
       sub: 'Documented known issues and fixes', href: `issues.html?query=${encodeURIComponent(text.trim())}${security ? '&security=1' : ''}`});
     return matches;
   }
-  const LABEL = {os: 'OS', ums: 'UMS', slide: 'FEATURE', key: 'KEY', support: 'SUPPORT', issues: 'ISSUES', known: 'KNOWN', limitation: 'LIMITATION', fixed: 'FIX', security: 'SECURITY'};
+  const LABEL = {os: 'OS', ums: 'UMS', slide: 'FEATURE', highlight: 'HIGHLIGHT', key: 'KEY', support: 'SUPPORT', issues: 'ISSUES', known: 'KNOWN', limitation: 'LIMITATION', fixed: 'FIX', security: 'SECURITY'};
   function render() {
     hits = search(q.value); sel = Math.min(sel, Math.max(hits.length - 1, 0));
     res.innerHTML = hits.length ? hits.map((h, i) => `<li role="option" id="qr${i}" aria-selected="${i === sel}" data-i="${i}" class="${i === sel ? 'on' : ''}">

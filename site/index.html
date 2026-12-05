@@ -37,7 +37,7 @@
   <nav class="feeds">
     <a href="issues.html"><span aria-hidden="true">🔎</span> Issue search</a>
     <a href="index.html" class="here" aria-current="page">✨ Highlights</a><a href="features.html"><span aria-hidden="true">🧩</span> All features</a><a href="timeline.html">🗓️ Timeline</a><a href="support.html">🛟 Support</a>
-    <a href="upgrades.html">⬆️ Upgrades</a>
+    <a href="upgrades.html">⬆️ Upgrades</a><a href="advisories.html">🛡️ Advisories</a>
     <a href="trivia.html">🦔 Trivia &amp; quiz</a>
   </nav>
 </header>
@@ -74,6 +74,7 @@
     </section>
     <aside>
       <section class="panel" id="securityHighlight" hidden></section>
+      <section class="panel" id="lesserHighlights" hidden><h4>Also in this release</h4><div></div></section>
       <div class="panel"><h4>🧱 Under the hood</h4><div class="stack" id="stack"></div></div>
       <div class="panel"><h4>📄 Source</h4><div id="source" style="font-size:13px"></div></div>
     </aside>
@@ -86,6 +87,8 @@
 <script src="freshness.js"></script>
 <script src="search.js"></script>
 <script src="snippets.js"></script>
+<script src="urgency.js"></script>
+<script src="lesser-highlights.js"></script>
 <script src="home.js"></script>
 </body>
 </html>

@@ -8,6 +8,7 @@ from urllib.parse import urlencode
 from curate_slides import ROOT, get, load_json
 
 API = ROOT / "site" / "api"
+KEV = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
 
 
 def rating(cve):
@@ -35,9 +36,21 @@ def fixed_by_release(issues):
     return releases
 
 
+def refresh_exploited(ids):
+    catalog = json.loads(get(KEV))["vulnerabilities"]
+    if not catalog:
+        raise ValueError("Empty CISA Known Exploited Vulnerabilities catalog")
+    matches = sorted(set(ids) & {item["cveID"] for item in catalog})
+    path = ROOT / "json" / "exploited-cves.json"
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps({"source": KEV, "cves": matches}, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(path)
+
+
 def main():
     fixed = fixed_by_release(load_json(API / "issues.json")["issues"])
     ids = sorted(set().union(*fixed.values()))
+    refresh_exploited(ids)
     ratings = {}
     for start in range(0, len(ids), 100):
         if start:

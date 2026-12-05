@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05T01:19:26Z",
+  "generated": "2026-12-05T02:15:34Z",
   "version": "0.7.0",
   "base": "https://igel.graa.dev/",
   "os": {
@@ -12,6 +12,33 @@
     "kind": "major",
     "lts": false,
     "url": "https://app.igel.com/app/base_system/12.11.0/history",
+    "lesserHighlights": [
+      {
+        "area": "New features",
+        "source": "https://app.igel.com/api/application/base_system/12.11.0/app.json",
+        "text": "Added an option to suspend system without logging off (system.suspend_options.suspend_without_logoff)"
+      },
+      {
+        "area": "WiFi",
+        "source": "https://app.igel.com/api/application/base_system/12.11.0/app.json",
+        "text": "Added possibility in tray application to connect to unmanaged wireless enterprise networks. (network.interfaces.wirelesslan.device0.show_unmanaged_enterprise_ssids)"
+      },
+      {
+        "area": "Remote Management",
+        "source": "https://app.igel.com/api/application/base_system/12.11.0/app.json",
+        "text": "UMS jobs (reboot, shutdown) can now be configured to run only once the device has been idle for a configured time. (services.hooksd.idle_minutes)"
+      },
+      {
+        "area": "IGEL Desktop",
+        "source": "https://app.igel.com/api/application/base_system/12.11.0/app.json",
+        "text": "Added the parameter windowmanager.wm%.variables.clicktofocus_unfocusonleave to control the unfocus behavior of windows when windowmanager.wm%.variables.clicktofocus is not set."
+      },
+      {
+        "area": "Mobile Broadband",
+        "source": "https://app.igel.com/api/application/base_system/12.11.0/app.json",
+        "text": "Added a new setup parameter network.interfaces.mobile_broadband.lenovo_unlock_impl that can be used to switch between the two unlock tool implementations."
+      }
+    ],
     "security": {
       "cves": [
         "CVE-2026-0665",
@@ -373,7 +400,13 @@
         "CVE-2026-94422",
         "CVE-2026-9669",
         "CVE-2026-96889"
-      ]
+      ],
+      "severityCounts": {
+        "critical": 28,
+        "high": 138,
+        "belowHigh": 0,
+        "notIndexed": 193
+      }
     },
     "featured": true,
     "highlights": [
@@ -386,6 +419,15 @@
     "support": {
       "line": "12.11",
       "status": "current"
+    },
+    "urgency": {
+      "level": "critical",
+      "reasons": [
+        "Fix notes name CVE-2026-111497, listed by CISA as known exploited.",
+        "359 named CVEs; highest indexed CVSS 9.8 (CVE-2026-19773).",
+        "Fix notes mention a crash, system freeze, data loss or corruption.",
+        "Review the build-specific upgrade and compatibility precautions."
+      ]
     }
   },
   "osLts": {
@@ -398,11 +440,44 @@
     "kind": "hotfix",
     "lts": true,
     "url": "https://app.igel.com/app/base_system/12.8.4%2B3/history",
+    "lesserHighlights": [
+      {
+        "area": "Network",
+        "source": "https://app.igel.com/api/application/base_system/12.8.4+3/app.json",
+        "text": "Added kernel support for legacy iptables."
+      },
+      {
+        "area": "Resolved issues",
+        "source": "https://app.igel.com/api/application/base_system/12.8.4+3/app.json",
+        "text": "Fixed Display Configuration dialog not always receiving focus when using hotkeys."
+      },
+      {
+        "area": "Hardware",
+        "source": "https://app.igel.com/api/application/base_system/12.8.4+3/app.json",
+        "text": "Fixed issue for touchscreens where the calibrated values were sometimes lost when the touch input cable was disconnected then re-connected."
+      },
+      {
+        "area": "Remote Management",
+        "source": "https://app.igel.com/api/application/base_system/12.8.4+3/app.json",
+        "text": "Improved sending of the user login/logout events to the UMS."
+      },
+      {
+        "area": "Resolved issues",
+        "source": "https://app.igel.com/api/application/base_system/12.8.4+3/app.json",
+        "text": "Fixed wrong calibration results for ELO Touchscreens which expose a secondary HID mouse interface."
+      }
+    ],
     "security": {
       "cves": [
         "CVE-2026-111497",
         "CVE-2026-98432"
-      ]
+      ],
+      "severityCounts": {
+        "critical": 2,
+        "high": 0,
+        "belowHigh": 0,
+        "notIndexed": 0
+      }
     },
     "latest": false,
     "latestLts": true,
@@ -410,6 +485,13 @@
       "line": "12.8",
       "status": "lts",
       "eos": "2028-06-11"
+    },
+    "urgency": {
+      "level": "critical",
+      "reasons": [
+        "Fix notes name CVE-2026-111497, listed by CISA as known exploited.",
+        "2 named CVEs; highest indexed CVSS 9.8 (CVE-2026-98432)."
+      ]
     }
   },
   "ums": {
@@ -422,14 +504,43 @@
     "kind": "patch",
     "lts": false,
     "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-15-110",
+    "lesserHighlights": [
+      {
+        "area": "Installer (Linux)",
+        "source": "https://kb.igel.com/en/universal-management-suite/current/new-features-igel-ums-12-15-110",
+        "text": "Updated: Azul Zulu JRE from version 21.0.12.1+1 to 21.0.13.1+2"
+      },
+      {
+        "area": "Device Connector",
+        "source": "https://kb.igel.com/en/universal-management-suite/current/resolved-issues-igel-ums-12-15-110",
+        "text": "Fixed: UMS permanently disconnecting and reconnecting to ICG."
+      },
+      {
+        "area": "Devices",
+        "source": "https://kb.igel.com/en/universal-management-suite/current/resolved-issues-igel-ums-12-15-110",
+        "text": "Fixed: Issue where device cards incorrectly displayed an \"Active Security Level false\" badge."
+      }
+    ],
     "security": {
-      "cves": []
+      "cves": [],
+      "severityCounts": {
+        "critical": 0,
+        "high": 0,
+        "belowHigh": 0,
+        "notIndexed": 0
+      }
     },
     "latest": true,
     "latestLts": false,
     "support": {
       "line": "12.15",
       "status": "current"
+    },
+    "urgency": {
+      "level": "optional",
+      "reasons": [
+        "Maintenance release; review the fixes for your environment."
+      ]
     }
   }
 }
