@@ -9,7 +9,7 @@
 ## Find an answer
 
 - **Which builds mention this problem?** [Search issues](https://igel.graa.dev/issues.html) by symptom, component or CVE. Open a result for exact builds, original wording, sources and any documented workaround. Enable **Include security fixes** to search patches.
-- **What changed?** [Browse features](https://igel.graa.dev/features.html) across releases or use the [OS and UMS timeline](https://igel.graa.dev/timeline.html). Security highlights link CVEs named in IGEL fixes to published High or Critical NVD ratings.
+- **What changed?** [Browse features](https://igel.graa.dev/features.html) or [compare documented CVE counts by release](https://igel.graa.dev/timeline.html#cve-chart). The timeline counts all indexed CVE IDs; security highlights focus on High and Critical NVD ratings.
 - **What should I check before upgrading?** Read [upgrade and rollback precautions](https://igel.graa.dev/upgrades.html) or [compare UMS environments](https://igel.graa.dev/support.html) by server OS, client OS, database and browser.
 - **Can I use the data elsewhere?** The [API reference](https://igel.graa.dev/api.html) includes curl and PowerShell examples. Subscribe to OS and UMS releases via [RSS](https://igel.graa.dev/feed.xml) or [JSON Feed](https://igel.graa.dev/feed.json).
 

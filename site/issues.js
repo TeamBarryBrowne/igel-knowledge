@@ -111,7 +111,8 @@
       if (i.enrichment?.identifiers.length) box('🏷️', 'Identifiers', i.enrichment.identifiers.join(' · '));
       if (i.securityFix) {
         const links = [...new Set(i.text.toUpperCase().match(/\bCVE-\d{4}-\d{4,}\b/g) || [])].map(id => {
-          const a = node('a', id); a.href = `https://nvd.nist.gov/vuln/detail/${id}`; return a;
+          const a = node('a', id); a.href = `https://nvd.nist.gov/vuln/detail/${id}`;
+          a.target = '_blank'; a.rel = 'noopener'; return a;
         });
         if (links.length) box('🛡️', 'CVE records · NVD', ...links.flatMap((a,j) => j ? [' · ', a] : [a]));
       }
@@ -122,6 +123,7 @@
         const a = node('a', r.name, `build-badge product-${r.product}`);
         const archived = i.archivedSources?.[id];
         a.href = archived || (i.product === 'os' ? r.url : sources[id][i.kind]);
+        a.target = '_blank'; a.rel = 'noopener';
         const li = node('li');
         li.append(a);
         if (r.support?.status in supportLabels) li.append(' ', supportBadge(r.support.status));
@@ -191,6 +193,7 @@
       if (single?.product === 'icg') {
         const notes = node('a', 'Official Gateway release notes');
         notes.href = single.url;
+        notes.target = '_blank'; notes.rel = 'noopener';
         $('count').append(' · ', notes);
       }
       $('more').hidden = hits.length <= limit;

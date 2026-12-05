@@ -99,7 +99,7 @@ function select(f, slide){
     <div class="why"><b>Why it matters.</b> ${esc(s.why)}</div>
     <div class="feature-history"><b>After this release</b>${s.history?.length ? s.history.map(h => {
       const r = byId[h.release];
-      return `<p><strong>${esc(h.change)}</strong> in <a href="${esc(r.url)}">${NAME[r.product]} ${esc(r.version)} release notes</a>: ${esc(h.detail)}</p>`;
+      return `<p><strong>${esc(h.change)}</strong> in <a href="${esc(r.url)}" target="_blank" rel="noopener">${NAME[r.product]} ${esc(r.version)} release notes</a>: ${esc(h.detail)}</p>`;
     }).join('') : '<p>No later change is cited here. Check the notes for your build before relying on this behavior.</p>'}</div>
     <div class="tabs">${s.enable.map((e,j) => `<button class="tab${j?'':' on'}${e.label==='Warning'?' warning-tab':''}" data-j="${j}">${e.label==='Warning'?'<span aria-hidden="true">⚠️</span> ':''}${esc(e.label)}</button>`).join('')}</div>
     <div class="code"><button class="copy">Copy</button><div class="snippet">${snippet(s.enable[0])}</div>${s.note?`<div class="note">${esc(s.note)}</div>`:''}</div>
@@ -172,10 +172,10 @@ function renderSecurity(){
   if (!ids.length) { box.replaceChildren(); return; }
   const critical = ids.filter(id => security.ratings[id].score >= 9).length;
   box.innerHTML = `<h4>Security highlight</h4><p>${critical} Critical · ${ids.length-critical} High</p>
-    <p>CVEs named in <a href="${esc(byId[cur.id].url)}">IGEL’s fixes for this build</a>, with published CVSS base scores.</p>
+    <p>CVEs named in <a href="${esc(byId[cur.id].url)}" target="_blank" rel="noopener">IGEL’s fixes for this build</a>, with published CVSS base scores.</p>
     <details><summary>View ${ids.length} rated fixes</summary><ul>${ids.map(id => {
       const r = security.ratings[id];
-      return `<li><a href="https://nvd.nist.gov/vuln/detail/${encodeURIComponent(id)}">${esc(id)}</a> · ${r.score.toFixed(1)} (CVSS ${esc(r.version)}, ${esc(r.source)})</li>`;
+      return `<li><a href="https://nvd.nist.gov/vuln/detail/${encodeURIComponent(id)}" target="_blank" rel="noopener">${esc(id)}</a> · ${r.score.toFixed(1)} (CVSS ${esc(r.version)}, ${esc(r.source)})</li>`;
     }).join('')}</ul></details>`;
 }
 fetch('api/security-highlights.json').then(r => {

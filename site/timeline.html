@@ -33,6 +33,22 @@
 .stat b{display:block;font-size:22px;letter-spacing:-.02em}
 .stat small{color:var(--muted);font-size:12px}
 .stat.os b{color:var(--os)}.stat.ums b{color:var(--ums)}
+.cve-chart{margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.cve-chart h2{margin:0;font-size:18px}
+.cve-chart p{font-size:13px;color:var(--muted)}
+.cve-key{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:12px}
+.cve-key span{display:inline-flex;align-items:center;gap:4px}
+.cve-key i{width:13px;height:13px;border-radius:3px;border:1px solid var(--line)}
+.cve-chart [data-band="0"]{background:var(--bg2)}
+.cve-chart [data-band="1"]{background:#ffedbc;color:#392500}
+.cve-chart [data-band="2"]{background:#ffc862;color:#392500}
+.cve-chart [data-band="3"]{background:#e97832;color:#271407}
+.cve-chart [data-band="4"]{background:#a63d14;color:white}
+.cve-chart h3{font-size:14px;margin:16px 0 5px}
+.cve-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(91px,1fr));gap:5px}
+.cve-tile{display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line);border-radius:6px;padding:5px 8px;font-size:11px;line-height:1.3}
+.cve-tile b{font-size:18px;font-variant-numeric:tabular-nums}
+.cve-tile:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
 .year{margin-top:26px}
 .year h2{font-size:20px;margin:0 0 10px;display:flex;align-items:baseline;gap:12px}
 .year h2 small{font-size:12.5px;color:var(--muted);font-weight:400}
@@ -80,10 +96,10 @@
 <header>
   <a href="index.html" class="logo" title="IGEL Knowledge home"><img src="hedgehog.svg" alt="IGEL Knowledge home"></a>
   <div>
-    <h1><span class="g">IGEL Knowledge</span>: release timeline</h1>
+    <h1><span class="g">IGEL Knowledge</span>: Release timeline</h1>
     <p>Every IGEL OS 12 and UMS 12 release since late 2022, one year at a time. Glowing releases have a feature slideshow.</p>
   </div>
-  <div class="header-tools"><button class="search-btn" id="searchBtn" aria-label="Search (press /)">🔎 Search <kbd>/</kbd></button><button class="theme-btn" id="themeBtn">☀️ Light</button><nav class="header-resources" aria-label="Developer resources"><a href="feed.xml" title="RSS feed">RSS</a><a href="feed.json" title="JSON Feed">JSON</a><a href="api.html" title="API documentation">API</a></nav></div>
+  <div class="header-tools"><button class="search-btn" id="searchBtn" aria-label="Search (press /)">🔎 Search <kbd>/</kbd></button><button class="theme-btn" id="themeBtn">☀️ Light</button><nav class="header-resources" aria-label="Developer resources"><a href="feed.xml" title="RSS feed" aria-label="RSS feed"><svg aria-hidden="true"><use href="resource-icons.svg#rss"></use></svg></a><a href="feed.json" title="JSON Feed" aria-label="JSON Feed"><svg aria-hidden="true"><use href="resource-icons.svg#json"></use></svg></a><a href="api.html" title="API documentation" aria-label="API documentation"><svg aria-hidden="true"><use href="resource-icons.svg#api"></use></svg></a></nav></div>
   <nav class="feeds">
     <a href="issues.html"><span aria-hidden="true">🔎</span> Issue search</a>
     <a href="index.html">✨ Highlights</a><a href="features.html"><span aria-hidden="true">🧩</span> All features</a><a href="timeline.html" class="here">🗓️ Timeline</a><a href="support.html">🛟 Support</a>
@@ -120,10 +136,16 @@
   </div>
 
   <div class="stats" id="stats"></div>
+  <section class="cve-chart" id="cve-chart" aria-labelledby="cve-title">
+    <h2 id="cve-title">Documented CVE fixes per release</h2>
+    <p>Each tile is one build, newest first. Darker orange means more distinct CVEs named in its fix notes, across all severities. Select a count to see the fixes. Zero means no CVE IDs were indexed.</p>
+    <div class="cve-key" id="cveKey"></div>
+    <div id="cveBuilds"></div>
+  </section>
   <div id="years"></div>
 </div>
-<footer>OS dates are App Portal build dates. UMS dates are from the IGEL KB, with 12.06.120 corrected from 2024-01-16 to 2025-01-16. Not affiliated with IGEL Technology. Press / to search.<br><a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md">IGEL Knowledge v0.7.0</a> · <span id="gen"></span> · <a class="repo-source" href="https://github.com/erikgraa/igel-knowledge">Source: https://github.com/erikgraa/igel-knowledge</a>
-<nav class="footer-tools" aria-label="Resources"><a href="https://blog.graa.dev" aria-label="Erik's blog" title="Erik's blog"><span aria-hidden="true">&#9997;</span></a></nav></footer>
+<footer>OS dates are App Portal build dates. UMS dates are from the IGEL KB, with 12.06.120 corrected from 2024-01-16 to 2025-01-16. Not affiliated with IGEL Technology. Press / to search.<br><a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md" target="_blank" rel="noopener">IGEL Knowledge v0.7.0</a> · <span id="gen"></span> · <a class="repo-source" href="https://github.com/erikgraa/igel-knowledge" target="_blank" rel="noopener">Source: https://github.com/erikgraa/igel-knowledge</a>
+<nav class="footer-tools" aria-label="Resources"><a class="blog-link" href="https://blog.graa.dev" target="_blank" rel="noopener" title="Erik's blog"><span aria-hidden="true">&#9997;</span>blog.graa.dev</a></nav></footer>
 
 <script src="data.js"></script>
 <script src="freshness.js"></script>

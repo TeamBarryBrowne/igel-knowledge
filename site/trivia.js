@@ -45,7 +45,7 @@
     fact = pick(pool.filter(item => item !== fact));
     const [topic, text, url] = fact;
     const facts = document.getElementById('facts');
-    facts.innerHTML = `<p>${text}</p><p><a href="${url}">Source</a></p>`;
+    facts.innerHTML = `<p>${text}</p><p><a href="${url}" target="_blank" rel="noopener">Source</a></p>`;
     facts.prepend(topicBadge(topic));
   }
   const quiz = document.getElementById('quiz');
@@ -61,7 +61,7 @@
     if (!b) return;
     for (const option of b.parentElement.children) option.setAttribute('aria-pressed', option === b);
     const {answer, choices, explanation, url} = question;
-    quiz.querySelector('[role=status]').innerHTML = `${+b.dataset.choice === answer ? 'Correct' : 'Not quite'}: <b>${choices[answer]}</b>. ${explanation || ''} <a href="${url}">Source</a>`;
+    quiz.querySelector('[role=status]').innerHTML = `${+b.dataset.choice === answer ? 'Correct' : 'Not quite'}: <b>${choices[answer]}</b>. ${explanation || ''} <a href="${url}" target="_blank" rel="noopener">Source</a>`;
   });
   document.getElementById('anotherFact').onclick = () => showFact();
   document.getElementById('anotherQuestion').onclick = showQuestion;

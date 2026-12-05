@@ -168,7 +168,7 @@ async function loadEnvironments(){
         return `<details class="env-card"${key==='server' || only ? ' open' : ''}><summary><strong>${label}</strong>${compare ? ` · ${changes} difference${changes===1?'':'s'}` : ''}</summary>${content}</details>`;
       }).join('');
       host.innerHTML = `<p role="status">${compare ? `${differences} listing difference${differences===1?'':'s'} between these builds` : 'Showing one build'}</p>
-        <div class="env-categories">${body}</div><p>${ids.map(id => `<a href="${esc(rows[id]?.url || release(id).url)}">UMS ${esc(release(id).version)} notes ↗</a>`).join(' · ')}</p>`;
+        <div class="env-categories">${body}</div><p>${ids.map(id => `<a href="${esc(rows[id]?.url || release(id).url)}" target="_blank" rel="noopener">UMS ${esc(release(id).version)} notes ↗</a>`).join(' · ')}</p>`;
     }
     $('envFirst').onchange = $('envSecond').onchange = draw;
     $('envDiff').onclick = () => {
