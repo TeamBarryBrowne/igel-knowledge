@@ -29,8 +29,10 @@ from email.message import EmailMessage
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = ROOT / "site"
-STATE = ROOT / "json" / "notify-state.json"
+SITE = Path(os.environ.get("NOTIFY_SITE") or ROOT / "site")
+STATE = Path(os.environ.get("NOTIFY_STATE") or ROOT / "json" / "notify-state.json")
+# People who signed up on the site (written by alerts_api.py); merged into the config when present.
+SUBSCRIBERS = Path(os.environ.get("ALERTS_SUBSCRIBERS") or ROOT / "json" / "subscribers.json")
 DEFAULT_BASE = "https://igel.graa.dev/"
 UA = "igel-knowledge-notifier"
 
@@ -133,14 +135,53 @@ def expand_env(value):
     return value
 
 
-def load_config(path):
+def load_config(path, subscribers=None):
     raw = os.environ.get("NOTIFY_CONFIG_JSON")
     if raw:
-        return expand_env(json.loads(raw))
+        config = expand_env(json.loads(raw))
+    else:
+        p = Path(path)
+        if not p.exists():
+            return None
+        config = expand_env(read_json(p))
+    return with_subscribers(config, subscribers or SUBSCRIBERS)
+
+
+def template(config, kind):
+    """The channel whose settings (SMTP server, Twilio account) site sign-ups are sent through:
+    config["alerts"][kind] names it, otherwise the first channel of that type."""
+    channels = config.get("channels", {})
+    name = (config.get("alerts") or {}).get(kind)
+    if name:
+        return channels.get(name)
+    return next((c for c in channels.values() if c.get("type") == kind), None)
+
+
+SECURITY_EVENTS = ["isn", "isn-update"]
+
+
+def with_subscribers(config, path):
+    """Add a channel and a subscription for every site sign-up, reusing the email/SMS template settings."""
     p = Path(path)
     if not p.exists():
-        return None
-    return expand_env(read_json(p))
+        return config
+    subs = read_json(p).get("subscribers", [])
+    config = {**config, "channels": dict(config.get("channels", {})), "subscriptions": list(config.get("subscriptions", []))}
+    for s in subs:
+        key = hashlib.sha256(f"{s.get('email', '')}|{s.get('sms', '')}".encode()).hexdigest()[:10]
+        names = []
+        for kind in ("email", "sms"):
+            t = template(config, kind)
+            if s.get(kind) and t:
+                name = f"signup-{key}-{kind}"
+                config["channels"][name] = {**t, "to": [s[kind]]}
+                names.append(name)
+        if names:
+            f = {"events": SECURITY_EVENTS if s.get("what") == "security" else list(EVENTS)}
+            if s.get("products"):
+                f["products"] = s["products"]
+            config["subscriptions"].append({"name": f"signup {key}", "filter": f, "channels": names})
+    return config
 
 
 # ---------------------------------------------------------------- message text

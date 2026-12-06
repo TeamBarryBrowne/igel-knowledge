@@ -368,6 +368,24 @@ for p in SITE.glob("*.html"):
         p.write_text(new, encoding="utf-8", newline="\n")
         material.append(p.name)
 
+# Cache busting: every local script and stylesheet link carries a hash of the file it points to,
+# so a browser that kept an older copy fetches the new one after each deploy.
+def stamp_assets(text):
+    def repl(m):
+        f = SITE / m.group(2)
+        if not f.is_file():
+            return m.group(0)
+        h = hashlib.sha256(f.read_bytes()).hexdigest()[:10]
+        return f'{m.group(1)}="{m.group(2)}?v={h}"'
+    return re.sub(r'\b(src|href)="([\w.-]+\.(?:js|css))(?:\?v=[0-9a-f]+)?"', repl, text)
+
+for p in SITE.glob("*.html"):
+    text = p.read_text(encoding="utf-8")
+    new = stamp_assets(text)
+    if new != text:
+        p.write_text(new, encoding="utf-8", newline="\n")
+        material.append(p.name)
+
 if os.environ.get("GITHUB_OUTPUT"):
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
         out.write(f"material={'true' if material else 'false'}\n")

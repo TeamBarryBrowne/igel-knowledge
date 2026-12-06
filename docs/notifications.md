@@ -72,22 +72,114 @@ Safeguards:
 - Each delivery is retried twice. After a real send the state advances even if one channel
   failed, so working channels never get duplicates.
 
+## Sign-ups from the site
+
+The setup wizard has an **Alerts** step where people choose **email**, **text message (SMS)**
+or both. Each channel has a **Send a test** button, and they pick what to receive:
+security notices only, or security notices and new builds. Alerts cover only the products
+they track.
+
+These requests go to `scripts/alerts_api.py`, a small standard-library service that runs
+next to nginx in the container. nginx forwards `/api/alerts/` to it.
+
+| Endpoint                         | Body                                                     | Does                                          |
+|----------------------------------|----------------------------------------------------------|-----------------------------------------------|
+| `GET /api/alerts/status`         |                                                          | `{"email": bool, "sms": bool}`: which channels can send |
+| `POST /api/alerts/test`          | `{"channel": "email"\|"sms", "to": "..."}`               | sends one fixed test message to that address  |
+| `POST /api/alerts/subscribe`     | `{"email", "sms", "what": "all"\|"security", "products": []}` | saves or replaces the sign-up            |
+| `POST /api/alerts/unsubscribe`   | `{"email", "sms"}`                                       | removes any sign-up with these addresses      |
+
+### Where the email and SMS settings come from
+
+The service sends nothing of its own. It reuses the **SMTP server** and the **Twilio SMS
+account** of the channels in the notifier config, and replaces only `to` with the
+person's address. By default it uses the first `email` channel and the first `sms` channel.
+To use specific channels, name them:
+
+```json
+{
+  "alerts": { "email": "ops-email", "sms": "oncall-sms" },
+  "channels": {
+    "ops-email":  { "type": "email", "host": "smtp.example.com", "port": 587,
+                    "username": "${SMTP_USER}", "password": "${SMTP_PASSWORD}",
+                    "from": "IGEL Knowledge <igel-alerts@example.com>", "to": ["euc-team@example.com"] },
+    "oncall-sms": { "type": "sms", "accountSid": "${TWILIO_ACCOUNT_SID}", "authToken": "${TWILIO_AUTH_TOKEN}",
+                    "from": "+15005550006", "to": ["+15005550001"] }
+  },
+  "subscriptions": []
+}
+```
+
+If a channel is not set up, or its secrets are empty, `status` reports it as off. The
+wizard then says that alerts of that kind are not switched on for this site yet. It keeps
+the person's choice in their browser and disables the test button. On a static copy of
+the site, such as GitHub Pages, there is no service, so both channels show as off.
+
+### Sign-ups and the notifier
+
+Sign-ups are written to `ALERTS_SUBSCRIBERS` (in the container, `/data/subscribers.json`).
+This file is git-ignored because it holds personal contact details. On every run,
+`notify.py` merges it into its config: each sign-up becomes a channel cloned from the
+template, with the person's address, plus a subscription filtered by:
+
+- what they chose: `isn` and `isn-update` for security notices only, otherwise every event
+- the products they track
+
+### Abuse limits
+
+The message text is fixed; only the address comes from the request. Requests must be JSON
+of at most 2 KB, from the same origin (a different `Origin` is refused). Phone numbers must
+include their country code.
+
+| Limit                         | Default              |
+|-------------------------------|----------------------|
+| test messages per client      | 3 per 10 minutes     |
+| test messages per address     | 2 per hour           |
+| test messages across the site | 50 per day           |
+| sign-up changes per client    | 10 per hour          |
+
+Addresses are not written to the service log.
+
 ## Where it runs
 
-The `Send notifications` step in `.github/workflows/pages.yml` runs after the build on
-`main`. It does nothing until the `NOTIFY_CONFIG_JSON` secret exists. The updated
-`json/notify-state.json` is committed with the rest of the data.
+**GitHub Actions.** The `Send notifications` step in `.github/workflows/pages.yml` runs
+after the build on `main`. It does nothing until the `NOTIFY_CONFIG_JSON` secret exists.
+The updated `json/notify-state.json` is committed with the rest of the data. Sign-ups made
+on a self-hosted copy are not visible there.
 
-The Unraid container only serves the static site, so it has no scheduler. To send from
-Unraid instead, run the same script on a schedule (User Scripts plugin or cron) in the
-source folder after the scrapers and `scripts/build.py`.
+**The container.** The image runs nginx and `alerts_api.py`. With
+`ALERTS_INTERVAL` set (default `3600` seconds, minimum 300), the service runs the notifier
+on that schedule, against the catalog baked into the image. A rebuilt image with new
+releases or notices is picked up on the next run. Everything it writes lives in `/data`:
+
+| Path                        | Holds                                       |
+|-----------------------------|---------------------------------------------|
+| `/data/notify.json`         | the config, unless `NOTIFY_CONFIG_JSON` is set |
+| `/data/subscribers.json`    | sign-ups from the site                      |
+| `/data/notify-state.json`   | what has already been announced             |
+| `/data/notify-outbox.json`  | the last run's deliveries, for checking     |
+
+Mount a volume on `/data` so sign-ups survive a rebuild, and pass the secrets as
+environment variables:
+
+```bash
+docker run -d --name igel-knowledge --restart unless-stopped -p 8080:8080 \
+  -v /path/to/igel-knowledge-data:/data \
+  -e SMTP_USER=... -e SMTP_PASSWORD=... \
+  -e TWILIO_ACCOUNT_SID=... -e TWILIO_AUTH_TOKEN=... \
+  ghcr.io/erikgraa/igel-knowledge:stable
+```
+
+The host folder must be writable by the container user (uid 101):
+`chown 101:101 /path/to/igel-knowledge-data`. The first run records a baseline
+and sends nothing.
 
 ## Not built yet
 
-- Self-service sign-up on the site. The static site has no backend, so subscriptions live
-  in the config. A sign-up form would need a small API with double opt-in and unsubscribe
-  links, plus consent records for SMS and WhatsApp.
-- Per-user "my builds" alerts ("a notice affects the build I track"). The event already
-  carries the notice's products and fix builds; matching them to a tracked build would reuse
-  `noticeStatus` from `site/builds.js`, ported to Python.
+- Confirming an address before alerts start (double opt-in), an unsubscribe link in each
+  message, and consent records for SMS. Today anyone who can reach the site can sign up any
+  address. That is fine on a private network, but not on a public site.
+- Per-build alerts ("a notice affects the build I track"). Today alerts filter by product.
+  The event already carries the notice's products and fix builds; matching them to a
+  tracked build would mean porting `noticeStatus` from `site/builds.js` to Python.
 - Digest mode (daily or weekly summary) and quiet hours.

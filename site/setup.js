@@ -12,13 +12,9 @@
     imc: 'App for running containers on IGEL OS.',
     dualboot: 'IGEL OS next to Windows on one device.',
   };
-  const CHANNELS = {
-    email: ['Email', 'name@example.com'], sms: ['SMS', '+44 7700 900123'], whatsapp: ['WhatsApp', '+44 7700 900123'],
-    teams: ['Microsoft Teams', 'Teams workflow URL'], slack: ['Slack', 'Slack webhook URL'], discord: ['Discord', 'Discord webhook URL'],
-    telegram: ['Telegram', 'Chat ID'], ntfy: ['ntfy push', 'Topic name'], pushover: ['Pushover', 'User key'], webhook: ['Webhook (ITSM, SIEM)', 'https://…'],
-  };
-
-  let dlg, step = 0, chosen = new Set(), picks = {}, alert = {events:['release', 'app', 'isn'], sev:'high', channel:'email', to:''};
+  let dlg, step = 0, chosen = new Set(), picks = {};
+  const ALERTS = 'igel-knowledge.alerts';
+  const getAlerts = () => { try { return JSON.parse(localStorage.getItem(ALERTS)) || {}; } catch { return {}; } };
   const STEPS = ['Welcome', 'Products', 'Builds', 'Alerts', 'Keep it', 'Done'];
 
   function initial(prefill) {
@@ -147,76 +143,77 @@
     document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   }
 
-  function ics() {
-    const {support} = window.IGEL, mine = B.tracked();
-    const events = new Map();
-    for (const b of mine) {
-      const L = support.lines.find(l => l.product === b.product && l.line === b.support?.line);
-      const end = b.support?.eos || L?.eos;
-      if (end) events.set(`${b.product}-${b.support.line}`, {date:end, title:`${B.NAME[B.trackOf(b)]} ${b.support.line}: estimated end of support`});
-    }
-    for (const g of support.generations) if (g.end && mine.some(b => b.product === g.product)) events.set(g.name, {date:g.end, title:`${g.name}: end of maintenance`});
-    const stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
-    const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//IGEL Knowledge//Lifecycle//EN', 'CALSCALE:GREGORIAN'];
-    for (const [k, e] of events) {
-      const d = e.date.replace(/-/g, '');
-      lines.push('BEGIN:VEVENT', `UID:${k}-${d}@igel-knowledge`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${d}`, `SUMMARY:${e.title}`,
-        'DESCRIPTION:From IGEL\'s published lifecycle. Check the IGEL Product Lifecycle page for changes.', 'END:VEVENT');
-    }
-    lines.push('END:VCALENDAR');
-    return {count:events.size, text:lines.join('\r\n')};
-  }
+  // Alerts: email and SMS, sent by the site's alerts service (scripts/alerts_api.py).
+  // Without that service (e.g. a static copy of the site) the step says so and only remembers the choice.
+  const api = (path, body) => fetch(`api/alerts/${path}`, body ? {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)} : {})
+    .then(async r => { const j = await r.json().catch(() => ({})); if (!r.ok) throw Error(j.error || `HTTP ${r.status}`); return j; });
+  let status = null;
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/, PHONE = /^\+[1-9]\d{6,14}$/;
+  const cleanPhone = v => v.replace(/[\s().-]/g, '');
 
   function alerts(body) {
-    body.append(el('h2', 'How do you want to hear about changes?', '', ), el('p', 'Pick any. You can come back to this later.', 'muted'));
-    const base = window.IGEL.base || location.origin + '/';
-
-    const visit = el('section', '', 'wz-opt');
-    visit.append(el('h3', 'When you come back'), el('p', 'My estate lists new builds and notices since your last visit. This is always on.', 'muted'));
-
-    const feed = el('section', '', 'wz-opt');
-    feed.append(el('h3', 'Feed reader'), el('p', 'Every new build, in RSS or JSON Feed format. Works with Outlook, Feedly and most chat tools.', 'muted'));
-    for (const [label, path] of [['RSS', 'feed.xml'], ['JSON Feed', 'feed.json']]) {
-      const row = el('div', '', 'wz-row'), u = new URL(path, location.href).href;
-      row.append(el('code', u), copyBtn(u)); feed.append(row);
+    const prefs = getAlerts();
+    body.append(el('h2', 'Get alerts'),
+      el('p', 'A short message when IGEL releases a new build or publishes a security notice for the products you track.', 'muted'));
+    const note = el('p', '', 'muted small'); note.hidden = true;
+    const channel = (key, label, type, placeholder, autocomplete, check, hint) => {
+      const wrap = el('div', '', 'wz-alert'), lab = el('label'), cb = el('input'), inp = el('input');
+      cb.type = 'checkbox'; cb.checked = !!prefs[key];
+      inp.type = type; inp.placeholder = placeholder; inp.autocomplete = autocomplete; inp.value = prefs[key] || '';
+      inp.setAttribute('aria-label', `${label} address`);
+      const test = el('button', 'Send a test', 'btn sm'); test.type = 'button';
+      const msg = el('p', '', 'wz-msg'); msg.setAttribute('aria-live', 'polite');
+      const sync = () => { inp.disabled = !cb.checked; test.disabled = !cb.checked || !status?.[key]; };
+      cb.onchange = () => { sync(); if (cb.checked) inp.focus(); };
+      test.onclick = async () => {
+        const to = key === 'sms' ? cleanPhone(inp.value) : inp.value.trim();
+        if (!check(to)) { msg.className = 'wz-msg bad'; msg.textContent = hint; return; }
+        test.disabled = true; msg.className = 'wz-msg'; msg.textContent = 'Sending…';
+        try { const r = await api('test', {channel:key, to}); msg.className = 'wz-msg ok'; msg.textContent = `${r.message} It can take a minute to arrive.`; }
+        catch (e) { msg.className = 'wz-msg bad'; msg.textContent = e.message; }
+        finally { sync(); }
+      };
+      lab.append(cb, el('b', label)); wrap.append(lab, inp, test, msg);
+      sync();
+      return {wrap, cb, inp, sync};
+    };
+    const email = channel('email', 'Email', 'email', 'name@company.com', 'email', v => EMAIL.test(v), 'Enter a valid email address.');
+    const sms = channel('sms', 'Text message (SMS)', 'tel', '+44 7700 900123', 'tel', v => PHONE.test(v), 'Enter a mobile number with its country code, e.g. +44 7700 900123.');
+    const what = el('fieldset', '', 'wz-what'); what.append(el('legend', 'What to send'));
+    for (const [v, t] of [['all', 'Security notices and new builds'], ['security', 'Security notices only']]) {
+      const l = el('label'), r = el('input'); r.type = 'radio'; r.name = 'wzWhat'; r.value = v; r.checked = (prefs.what || 'all') === v;
+      l.append(r, t); what.append(l);
     }
+    body.append(email.wrap, sms.wrap, what, note);
+    const err = el('p', '', 'wz-err'); err.hidden = true; body.append(err);
 
-    const cal = el('section', '', 'wz-opt');
-    const c = ics();
-    cal.append(el('h3', 'Calendar'), el('p', c.count ? `Add ${c.count} end-of-support date${c.count === 1 ? '' : 's'} for the lines you run to your calendar.` : 'None of your builds has a published end-of-support date yet.', 'muted'));
-    if (c.count) { const b = el('button', 'Download calendar file (.ics)', 'btn'); b.type = 'button'; b.onclick = () => download('igel-lifecycle.ics', 'text/calendar', ics().text); cal.append(b); }
+    (status ? Promise.resolve(status) : api('status')).then(s => { status = s; }).catch(() => { status = {email:false, sms:false}; }).then(() => {
+      email.sync(); sms.sync();
+      const off = ['email', 'sms'].filter(k => !status[k]).map(k => k === 'email' ? 'Email' : 'SMS');
+      if (off.length) { note.hidden = false; note.textContent = `${off.join(' and ')} alerts are not switched on for this site yet. Your choice is kept in this browser and can be sent once they are.`; }
+    });
 
-    const push = el('section', '', 'wz-opt');
-    push.append(el('h3', 'Email, SMS, WhatsApp, Teams, Slack and more'),
-      el('p', 'Alerts are sent by the notification service that whoever runs this site has set up. Choose what you want, then send the request below to them. Your contact details stay in this browser until you share them.', 'muted'));
-    const form = el('div', '', 'wz-form');
-    const evs = el('fieldset'); evs.append(el('legend', 'Tell me about'));
-    for (const [k, t] of [['release', 'New builds of my products'], ['app', 'New app builds (Hypervisor, Containers, Dual Boot)'], ['isn', 'New security notices'], ['isn-update', 'Updated security notices']]) {
-      const l = el('label'), cb = el('input'); cb.type = 'checkbox'; cb.checked = alert.events.includes(k);
-      cb.onchange = () => { alert.events = cb.checked ? [...alert.events, k] : alert.events.filter(x => x !== k); out(); };
-      l.append(cb, t); evs.append(l);
-    }
-    const sev = el('select'); for (const [v, t] of [['', 'Any severity'], ['medium', 'Medium and above'], ['high', 'High and above'], ['critical', 'Critical only']]) sev.append(new Option(t, v, false, v === alert.sev));
-    sev.onchange = () => { alert.sev = sev.value; out(); };
-    const ch = el('select'); for (const [k, [t]] of Object.entries(CHANNELS)) ch.append(new Option(t, k, false, k === alert.channel));
-    const to = el('input'); to.type = 'text'; to.value = alert.to; to.placeholder = CHANNELS[alert.channel][1];
-    ch.onchange = () => { alert.channel = ch.value; to.placeholder = CHANNELS[ch.value][1]; out(); };
-    to.oninput = () => { alert.to = to.value; out(); };
-    const lab = (t, x) => { const l = el('label', '', 'wz-field'); l.append(el('span', t), x); return l; };
-    form.append(evs, lab('Security notices', sev), lab('Send to', ch), lab('Address', to));
-    const pre = el('pre', '', 'wz-snippet');
-    const products = () => [...new Set(B.tracked().map(B.trackOf))];
-    const snippet = () => JSON.stringify({
-      name: `${alert.to || 'me'}: IGEL alerts`,
-      filter: {events: alert.events, products: products(), ...(alert.sev ? {minSeverity: alert.sev} : {})},
-      channel: {type: alert.channel, to: alert.to || CHANNELS[alert.channel][1]},
-    }, null, 2);
-    function out() { pre.textContent = snippet(); }
-    out();
-    const row = el('div', '', 'wz-row'); row.append(el('span', 'Request for the site administrator', 'muted'), copyBtn(snippet));
-    push.append(form, row, pre);
-
-    body.append(visit, feed, cal, push, nav(true, 'Next', null));
+    body.append(nav(true, 'Save and continue', async () => {
+      const e = email.cb.checked ? email.inp.value.trim() : '', p = sms.cb.checked ? cleanPhone(sms.inp.value) : '';
+      const bad = email.cb.checked && !EMAIL.test(e) ? 'Enter a valid email address.' :
+        sms.cb.checked && !PHONE.test(p) ? 'Enter a mobile number with its country code, e.g. +44 7700 900123.' : '';
+      if (bad) { err.textContent = bad; err.hidden = false; return; }
+      const w = body.querySelector('input[name=wzWhat]:checked').value;
+      const products = [...new Set(B.tracked().map(B.trackOf))];
+      try {
+        if (e || p) {
+          if (status?.email || status?.sms) await api('subscribe', {email:status.email ? e : '', sms:status.sms ? p : '', what:w, products});
+        } else if ((prefs.email || prefs.sms) && (status?.email || status?.sms)) {
+          await api('unsubscribe', {email:prefs.email || '', sms:prefs.sms || ''});
+        }
+      } catch (x) { err.textContent = `Could not save your alerts: ${x.message}`; err.hidden = false; return; }
+      try {
+        if (e || p) localStorage.setItem(ALERTS, JSON.stringify({email:e, sms:p, what:w, products, saved:new Date().toISOString(),
+          active:!!((e && status?.email) || (p && status?.sms))}));
+        else localStorage.removeItem(ALERTS);
+      } catch {}
+      step++; draw();
+    }, 'Skip'));
   }
 
   function keep(body) {
@@ -252,10 +249,13 @@
     body.append(el('h2', 'You are set up'));
     const p = el('p', `Tracking ${list.length} build${list.length === 1 ? '' : 's'}: ${list.map(B.fullLabel).join(', ')}.`);
     body.append(p);
+    const al = getAlerts(), to = [al.email, al.sms].filter(Boolean);
+    if (to.length) body.append(el('p', al.active ? `Alerts (${al.what === 'security' ? 'security notices only' : 'security notices and new builds'}) will go to ${to.join(' and ')}.` : `Your alert choices for ${to.join(' and ')} are saved in this browser. Alerts are not switched on for this site yet.`));
     try {
       const notices = await B.load('advisories');
       const open = list.reduce((n, b) => n + B.summary(b, notices).open.length, 0);
-      p.append(open ? ` ${open} security notice${open === 1 ? ' is' : 's are'} open on them.` : ' No security notice is open on them.');
+      const them = list.length === 1 ? 'it' : 'them';
+      p.append(open ? ` ${open} security notice${open === 1 ? ' is' : 's are'} open on ${them}.` : ` No security notice is open on ${them}.`);
     } catch {}
     const ul = el('ul', '', 'wz-areas');
     for (const [h, t, href] of [['My estate', 'Each build, what is open, what to upgrade to.', 'index.html'], ['Releases', 'Filter to products you track; open any build.', 'releases.html?mine=1'],
