@@ -4,7 +4,7 @@
   const {releases, featured, support} = window.IGEL;
   const STATUS = {current: 'Current', lts: 'LTS', maintained: 'Maintained', superseded: 'Superseded', supported: 'Supported', ending: 'Ending', ended: 'Ended'};
   const fmt = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'});
-  const NAME = {os: 'IGEL OS', ums: 'IGEL UMS', icg: 'IGEL Cloud Gateway', imh: 'IGEL Managed Hypervisor', imc: 'IGEL Managed Containers', dualboot: 'IGEL OS Dual Boot'};
+  const NAME = {os: 'IGEL OS 12', ums: 'UMS 12', icg: 'Cloud Gateway', imh: 'Managed Hypervisor', imc: 'Managed Containers', dualboot: 'OS Dual Boot'};
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const NOT_KEYS = /\.(com|net|org|dev|io|json|xml|html|txt|sh|exe|msi|ps1|zip|tar|gz|deb|conf|cfg|log|pem|crt)$/i;
   // Dotted registry keys such as userinterface.sound.default_output.rules%.priority
@@ -54,9 +54,9 @@
   box.className = 'search';
   box.hidden = true;
   box.innerHTML = `<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search IGEL Knowledge">
-    <div class="search-in"><span aria-hidden="true">🔎</span><input id="q" type="search" autocomplete="off" spellcheck="false"
+    <div class="search-in"><input id="q" type="search" autocomplete="off" spellcheck="false"
       placeholder="Search issues, releases, features, registry keys…" aria-controls="qres" aria-autocomplete="list"><kbd>Esc</kbd></div>
-    <div class="search-help"><button class="chip" id="qsecurity" aria-pressed="false"><span aria-hidden="true">🛡️</span> Include security fixes</button></div>
+    <div class="search-help"><button class="chip" id="qsecurity" aria-pressed="false">Include security fixes</button></div>
     <ul id="qres" class="search-res" role="listbox"></ul>
     <div class="search-help"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span><span><kbd>/</kbd> or <kbd>Ctrl</kbd>/<kbd>⌘</kbd><kbd>K</kbd> search</span></div>
   </div>`;

@@ -3,16 +3,16 @@
   const byId = new Map([...releases,...cloudReleases].map(r=>[r.id,r]));
   const newestGateway = cloudReleases.filter(r=>r.date).sort((a,b)=>b.date.localeCompare(a.date))[0];
   const tracks = new Map([[latest.os,'Stable'],[latest.osLts,'LTS'],[latest.ums,'UMS'],[newestGateway?.id,'Cloud Gateway']].filter(([id])=>byId.has(id)));
-  const names = {all: 'All products', os: 'IGEL OS', ums: 'UMS', icg: 'IGEL Cloud Gateway', imh: 'IGEL Managed Hypervisor', imc: 'IGEL Managed Containers', dualboot: 'IGEL OS Dual Boot'};
-  const productIcons = {all:'🌐', os:'🖥️', ums:'🗂️', icg:'☁️', imh:'🧰', imc:'📦', dualboot:'🔁'};
+  const names = {all: 'All products', os: 'IGEL OS 12', ums: 'UMS 12', icg: 'Cloud Gateway', imh: 'Managed Hypervisor', imc: 'Managed Containers', dualboot: 'OS Dual Boot'};
+  const productIcons = {all:'', os:'', ums:'', icg:'', imh:'', imc:'', dualboot:''};
   const themes = [
-    ['platform','Platform & compatibility','🧱',/supported environment|platform|installer|postgresql/i],
-    ['resilience','Recovery & continuity','🛟',/emergency mode|bc&dr|disaster recovery/i],
-    ['network','Networking & connectivity','📶',/network|wifi|bluetooth|app proxy/i],
-    ['security','Security & identity','🔐',/security|smartcard|secure boot|login|certificat|cloud idp|permission|password|encrypt/i],
-    ['desktop','Desktop & peripherals','🖥️',/audio|accessibility|desktop|power/i],
-    ['apps','Apps & updates','📦',/app management|app portal|update on shutdown|containers|hypervisor/i],
-    ['management','Management & automation','⚙️',/.*/]
+    ['platform','Platform & compatibility','',/supported environment|platform|installer|postgresql/i],
+    ['resilience','Recovery & continuity','',/emergency mode|bc&dr|disaster recovery/i],
+    ['network','Networking & connectivity','',/network|wifi|bluetooth|app proxy/i],
+    ['security','Security & identity','',/security|smartcard|secure boot|login|certificat|cloud idp|permission|password|encrypt/i],
+    ['desktop','Desktop & peripherals','',/audio|accessibility|desktop|power/i],
+    ['apps','Apps & updates','',/app management|app portal|update on shutdown|containers|hypervisor/i],
+    ['management','Management & automation','',/.*/]
   ];
   const themeOf = s => themes.find(t => t[3].test(`${s.area} ${s.title}`));
   function icon(symbol) {
@@ -38,7 +38,7 @@
   const name = f => byId.get(f.id).name;
   document.getElementById('rundown').textContent = ids.length === 1 ? `${name(selectedDecks[0])} feature rundown` :
     ids.length > 1 ? 'Selected releases' :
-    product === 'all' ? 'All features' : `${names[product]}${['os','ums'].includes(product) ? ' 12' : ''} feature rundown`;
+    product === 'all' ? 'All features' : `${names[product]} feature highlights`;
   function filterLink(parent, symbol, text, p, releaseIds, topic, selected) {
     const query = new URLSearchParams();
     if (p !== 'all') query.set('product', p);
@@ -48,7 +48,7 @@
     a.href = 'features.html' + (query.size ? '?' + query : '');
     a.className = selected ? 'chip active' : 'chip';
     if (selected) a.setAttribute('aria-current', 'true');
-    a.append(icon(symbol), ` ${text}`);
+    a.append(text);
     parent.append(a);
     return a;
   }
@@ -69,14 +69,14 @@
     for (const f of available) {
       const selected = ids.includes(f.id);
       const label = byId.get(f.id).label || f.version;
-      const a = filterLink(row, selected ? '✓' : '🏷️', tracks.get(f.id)==='Stable'?`${label} · Stable`:label, product, selected ? ids.filter(id => id !== f.id) : [...ids,f.id], theme, selected);
+      const a = filterLink(row, selected ? '' : '', tracks.get(f.id)==='Stable'?`${label} · Stable`:label, product, selected ? ids.filter(id => id !== f.id) : [...ids,f.id], theme, selected);
       if (!selected && !tracks.has(f.id)) older.push(a);
     }
     group.append(legend,row); versions.append(group);
   }
   const actions = document.createElement('div');
   actions.className = 'filters';
-  filterLink(actions, '🗓️', 'Latest releases', product, [], theme, !ids.length);
+  filterLink(actions, '', 'Latest releases', product, [], theme, !ids.length);
   if (older.length) {
     const toggle = document.createElement('button');
     toggle.type = 'button'; toggle.className = 'chip';
@@ -91,7 +91,7 @@
     actions.append(toggle); setExpanded(false);
   }
   versions.append(actions);
-  filterLink(topics, '✨', 'All themes', product, ids, '', !theme);
+  filterLink(topics, '', 'All themes', product, ids, '', !theme);
   for (const [key,label,symbol] of themes) {
     if (key === theme || visible.some(f => highlightsFor(f).some(s => highlightTheme(s)[0] === key)))
       filterLink(topics, symbol, label, product, ids, key, theme === key);
@@ -118,7 +118,7 @@
     field('Documented versions', versionBox(first), ...changes.map(h => versionBox(h.r,h.change)));
     field('First seen in release notes', first.date);
     if (changes.length) field('Latest documented change', changes.at(-1).r.date);
-    field('Theme', icon(highlightTheme(s)[2]), ` ${label}`);
+    field('Theme', label);
     if (s.area.toLowerCase() !== label.toLowerCase()) field('Topic', s.area);
     document.getElementById('featureTitle').textContent = s.title;
     const body = document.getElementById('featureBody');
@@ -175,7 +175,7 @@
       badge.type = 'button';
       badge.setAttribute('aria-haspopup', 'dialog');
       badge.onclick = () => openFeature(f,s,i,label);
-      heading.append(icon(symbol), ` ${s.title}`);
+      heading.append(s.title);
       const category = document.createElement('small');
       category.textContent = label;
       const summary = document.createElement('span');

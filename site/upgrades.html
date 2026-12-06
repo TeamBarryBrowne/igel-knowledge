@@ -26,11 +26,12 @@
 </head>
 <body>
 <header class="site-header">
-  <a href="index.html" class="brand" aria-label="IGEL Knowledge home"><span class="brand-tile"><img src="hedgehog.svg" alt=""></span><span class="brand-name"><b>IGEL<span>KNOWLEDGE</span></b><small>// release intelligence</small></span></a>
-  <nav class="site-nav" aria-label="Main"><a href="index.html">My estate</a><a href="releases.html">Releases</a><a href="advisories.html">Security</a><a href="issues.html">Issues</a></nav>
-  <div class="site-tools"><a class="mybuild" id="myBuild" href="index.html#estate">Track my builds</a><button class="search-btn" id="searchBtn" aria-label="Search (press /)">⌕ <kbd>/</kbd></button><button class="theme-btn" id="themeBtn" aria-label="Switch colour theme">☀️</button></div>
+  <a href="index.html" class="brand"><img src="hedgehog.svg" alt="" width="26" height="26"><span>IGEL Knowledge</span></a>
+  <nav class="site-nav" aria-label="Main"><a href="index.html">My estate</a><a href="releases.html" aria-current="page">Releases</a><a href="advisories.html">Security</a><a href="issues.html">Issues</a></nav>
+  <div class="site-tools"><a class="mybuild" id="myBuild" href="index.html#setup">Set up my builds</a><button class="search-btn" id="searchBtn" aria-label="Search (press /)">Search <kbd>/</kbd></button><button class="theme-btn" id="themeBtn" aria-label="Switch colour theme">◐</button></div>
 </header>
-<div class="page-head"><p class="prompt">$ igel upgrade notes <span class="flag">--from &lt;build&gt;</span></p><h1>Upgrade notes</h1><p>What IGEL specifically calls out before an upgrade, after installation, or when rolling back.</p></div>
+<nav class="subnav" aria-label="Releases"><a href="releases.html">All builds</a><a href="timeline.html">Timeline</a><a href="support.html">Lifecycle</a><a href="features.html">Feature highlights</a><a href="upgrades.html" aria-current="page">Upgrade notes</a></nav>
+<div class="page-head"><h1>Upgrade notes</h1><p>What IGEL specifically calls out before an upgrade, after installation, or when rolling back.</p></div>
 <main class="wrap">
   <nav class="subpages kb-chips" data-section="upgrades" aria-label="Upgrade pages">
     <a class="chip" href="upgrades.html">From my build to latest</a>
@@ -44,8 +45,8 @@
     </div>
     <fieldset class="compare-picker"><legend>Installed build</legend>
       <div class="kb-chips compare-products" id="compareProducts" role="group" aria-label="Product to compare">
-        <button type="button" class="chip product-os" value="os" aria-pressed="true"><span aria-hidden="true">🖥️</span> IGEL OS</button>
-        <button type="button" class="chip product-ums" value="ums" aria-pressed="false"><span aria-hidden="true">🗄️</span> UMS</button>
+        <button type="button" class="chip product-os" value="os" aria-pressed="true">IGEL OS 12</button>
+        <button type="button" class="chip product-ums" value="ums" aria-pressed="false">UMS 12</button>
       </div>
       <div id="compareTrackPicker" class="kb-chips" role="group" aria-label="OS track">OS track
         <button type="button" class="chip product-os" value="stable" aria-pressed="true">Stable</button>
@@ -64,11 +65,11 @@
     <p class="compare-note">Release notes, not a supported upgrade path or a device assessment. <a href="api.html#update-urgency">How ratings work</a></p>
   </section>
   <section data-views="notes" class="panel upgrade-library" aria-labelledby="upgradeLibraryTitle">
-    <h3 id="upgradeLibraryTitle"><span aria-hidden="true">📋</span> Upgrade notes by release</h3>
+    <h3 id="upgradeLibraryTitle">Upgrade notes by release</h3>
     <fieldset class="compare-picker"><legend>Release build</legend>
     <div id="upgradeProducts" class="kb-chips compare-products" role="group" aria-label="Product for release notes">
-      <button type="button" class="chip product-os" value="os" aria-pressed="true"><span aria-hidden="true">🖥️</span> IGEL OS</button>
-      <button type="button" class="chip product-ums" value="ums" aria-pressed="false"><span aria-hidden="true">🗄️</span> IGEL UMS</button>
+      <button type="button" class="chip product-os" value="os" aria-pressed="true">IGEL OS 12</button>
+      <button type="button" class="chip product-ums" value="ums" aria-pressed="false">UMS 12</button>
     </div>
     <div id="notesTrackPicker" class="kb-chips" role="group" aria-label="OS track">OS track
       <button type="button" class="chip product-os" value="stable" aria-pressed="true">Stable</button>
@@ -79,9 +80,9 @@
     <select id="upgradeVersion" aria-label="Older builds for upgrade notes"><option value="">Older builds…</option></select>
   </div>
   </fieldset>
-  <div class="kb-chips"><button type="button" class="chip" id="upgradeNotesOnly" aria-pressed="false"><span aria-hidden="true">📋</span> With upgrade notes only</button></div>
+  <div class="kb-chips"><button type="button" class="chip" id="upgradeNotesOnly" aria-pressed="false">With upgrade notes only</button></div>
   <aside class="panel upgrade-backup" id="umsBackup" aria-label="General UMS upgrade advice">
-    <strong><span aria-hidden="true">⚠️</span> Before updating UMS</strong>
+    <strong>Before updating UMS</strong>
     <p>Back up the UMS database and certificates, including their private keys, and verify that you can restore them. If UMS runs in a virtual machine and your platform supports it, take a snapshot for quick rollback. A snapshot does not replace the backups or capture a database hosted on another server.</p>
   </aside>
   <p id="upgradeCount" role="status"></p>
@@ -90,8 +91,8 @@
   <noscript>Enable JavaScript or open the <a href="api/featured.json">featured release data</a>.</noscript>
   </section>
 </main>
-<footer><p class="footer-more"><a href="timeline.html">Timeline</a><a href="upgrades.html">Upgrade notes</a><a href="support.html">Lifecycle</a><a href="features.html">Features</a><a href="api.html">API</a><a href="feed.xml">RSS</a><a href="feed.json">JSON Feed</a><a href="trivia.html">Trivia</a></p>Not affiliated with IGEL Technology. <a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md" target="_blank" rel="noopener">IGEL Knowledge v0.7.0</a> · <a class="repo-source" href="https://github.com/erikgraa/igel-knowledge" target="_blank" rel="noopener">https://github.com/erikgraa/igel-knowledge</a>
-<nav class="footer-tools" aria-label="Resources"><span class="footer-blog"><span aria-hidden="true">&#9997;</span><a class="blog-link" href="https://blog.graa.dev" target="_blank" rel="noopener" title="Erik's blog">blog.graa.dev</a></span></nav></footer>
+<footer><p class="footer-more"><a href="api.html">API</a><a href="feed.xml">RSS</a><a href="feed.json">JSON Feed</a><a href="trivia.html">Trivia</a></p>Not affiliated with IGEL Technology. <a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md" target="_blank" rel="noopener">IGEL Knowledge v0.7.0</a> · <a class="repo-source" href="https://github.com/erikgraa/igel-knowledge" target="_blank" rel="noopener">https://github.com/erikgraa/igel-knowledge</a>
+<nav class="footer-tools" aria-label="Resources"><span class="footer-blog"><a class="blog-link" href="https://blog.graa.dev" target="_blank" rel="noopener" title="Erik's blog">blog.graa.dev</a></span></nav></footer>
 <script src="data.js"></script>
 <script src="builds.js"></script>
 <script src="search.js"></script>

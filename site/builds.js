@@ -1,7 +1,7 @@
 (() => {
   const {releases, cloudReleases = [], announcedFixes = [], latest} = window.IGEL;
-  const NAME = {os:'IGEL OS 12',lts:'IGEL OS 12 LTS',ums:'UMS 12',icg:'Cloud Gateway',imh:'Managed Hypervisor',imc:'Managed Containers',dualboot:'OS Dual Boot'};
-  const ICON = {os:'🖥️',lts:'🖥️',ums:'🗄️',icg:'☁️',imh:'🧰',imc:'📦',dualboot:'🔁'};
+  const NAME = {os:'IGEL OS 12',lts:'IGEL OS 12 LTS',ums:'UMS 12',icg:'Cloud Gateway',imh:'Managed Hypervisor',imc:'Managed Containers',dualboot:'OS Dual Boot',bcdr:'BC&DR'};
+  const ICON = {};
   const KIND = {major:'Feature release',patch:'Maintenance release',hotfix:'Hotfix build'};
   const TRACKS = ['os','lts','ums','icg','imh','imc','dualboot'];
   const SEVERITY = {Critical:4,High:3,Medium:2,Low:1};
@@ -109,6 +109,23 @@
     const s = el('span', SHORT[t] || t, `tile-ico product-${t}`); s.setAttribute('aria-hidden', 'true'); return s;
   }
 
+  // One vocabulary for where a notice stands on a build, used on every page.
+  const STATUS = {
+    open:     {word:'Open',         cls:'st-open',    help:'IGEL names a fix in a newer build than this one.'},
+    fixed:    {word:'Fixed',        cls:'st-fixed',   help:'This build, or an earlier one on its line, contains the fix IGEL names.'},
+    unnamed:  {word:'No fix yet',   cls:'st-unnamed', help:'The notice is newer than this build and names no fix build for its product or track yet.'},
+    none:     {word:'Not affected', cls:'st-none',    help:'The notice does not cover this product, or predates the build.'},
+  };
+  function statusTag(s) {
+    const k = s ? s.status : 'none', d = STATUS[k];
+    const t = el('span', d.word, `st ${d.cls}`);
+    t.title = s?.note ? `${d.help} ${s.note}.` : s?.status === 'open' && s.fix ? `${d.help} Fixed in ${s.fix.label}.` : d.help;
+    return t;
+  }
+  const LINE_STATUS = {current:'Current line', lts:'LTS line', maintained:'Maintained', superseded:'Superseded'};
+  // Name a build unambiguously: UMS and Cloud Gateway share version numbers.
+  const fullLabel = b => `${['os', 'lts'].includes(trackOf(b)) ? 'OS ' : SHORT[trackOf(b)] + ' '}${label(b)}`;
+
   window.IGELBuilds = {all, byId, NAME, ICON, KIND, TRACKS, SHORT, cmp, trackOf, label, onTrack, latestOn, noticeStatus, statusFor, load, el, buildChip, severity, announcedFixes,
-    tracked, setTracked, track, untrack, summary, tileIcon};
+    tracked, setTracked, track, untrack, summary, tileIcon, STATUS, statusTag, LINE_STATUS, fullLabel};
 })();

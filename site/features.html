@@ -26,11 +26,12 @@
 </head>
 <body>
 <header class="site-header">
-  <a href="index.html" class="brand" aria-label="IGEL Knowledge home"><span class="brand-tile"><img src="hedgehog.svg" alt=""></span><span class="brand-name"><b>IGEL<span>KNOWLEDGE</span></b><small>// release intelligence</small></span></a>
-  <nav class="site-nav" aria-label="Main"><a href="index.html">My estate</a><a href="releases.html">Releases</a><a href="advisories.html">Security</a><a href="issues.html">Issues</a></nav>
-  <div class="site-tools"><a class="mybuild" id="myBuild" href="index.html#estate">Track my builds</a><button class="search-btn" id="searchBtn" aria-label="Search (press /)">⌕ <kbd>/</kbd></button><button class="theme-btn" id="themeBtn" aria-label="Switch colour theme">☀️</button></div>
+  <a href="index.html" class="brand"><img src="hedgehog.svg" alt="" width="26" height="26"><span>IGEL Knowledge</span></a>
+  <nav class="site-nav" aria-label="Main"><a href="index.html">My estate</a><a href="releases.html" aria-current="page">Releases</a><a href="advisories.html">Security</a><a href="issues.html">Issues</a></nav>
+  <div class="site-tools"><a class="mybuild" id="myBuild" href="index.html#setup">Set up my builds</a><button class="search-btn" id="searchBtn" aria-label="Search (press /)">Search <kbd>/</kbd></button><button class="theme-btn" id="themeBtn" aria-label="Switch colour theme">◐</button></div>
 </header>
-<div class="page-head"><p class="prompt">$ igel features list <span class="flag">--featured</span></p><h1><span id="rundown">All features</span></h1><p>Read what changed across featured releases, newest first. Versions without curated highlights are listed in the <a href="timeline.html">release timeline</a>.</p></div>
+<nav class="subnav" aria-label="Releases"><a href="releases.html">All builds</a><a href="timeline.html">Timeline</a><a href="support.html">Lifecycle</a><a href="features.html" aria-current="page">Feature highlights</a><a href="upgrades.html">Upgrade notes</a></nav>
+<div class="page-head"><h1><span id="rundown">All features</span></h1><p>Read what changed across featured releases, newest first. Versions without curated highlights are listed in the <a href="timeline.html">release timeline</a>.</p></div>
 <main class="wrap feature-catalog">
   <h2>Product</h2><nav id="products" class="filters" aria-label="Filter by product"></nav>
   <h2>Release versions</h2>
@@ -42,12 +43,12 @@
   <noscript>Enable JavaScript to browse highlights, or open the <a href="api/featured.json">featured release data</a>.</noscript>
 </main>
 <dialog id="featureDetail" aria-labelledby="featureTitle">
-  <div class="detail-top"><b>Highlight details</b><form method="dialog"><button class="chip" autofocus>✕ Close</button></form></div>
+  <div class="detail-top"><b>Highlight details</b><form method="dialog"><button class="chip" autofocus>Close</button></form></div>
   <dl class="feature-meta" id="featureRelease"></dl>
   <h2 id="featureTitle"></h2><div id="featureBody"></div>
 </dialog>
-<footer><p class="footer-more"><a href="timeline.html">Timeline</a><a href="upgrades.html">Upgrade notes</a><a href="support.html">Lifecycle</a><a href="features.html">Features</a><a href="api.html">API</a><a href="feed.xml">RSS</a><a href="feed.json">JSON Feed</a><a href="trivia.html">Trivia</a></p>Not affiliated with IGEL Technology. <a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md" target="_blank" rel="noopener">IGEL Knowledge v0.7.0</a> · <a class="repo-source" href="https://github.com/erikgraa/igel-knowledge" target="_blank" rel="noopener">https://github.com/erikgraa/igel-knowledge</a>
-<nav class="footer-tools" aria-label="Resources"><span class="footer-blog"><span aria-hidden="true">&#9997;</span><a class="blog-link" href="https://blog.graa.dev" target="_blank" rel="noopener" title="Erik's blog">blog.graa.dev</a></span></nav></footer>
+<footer><p class="footer-more"><a href="api.html">API</a><a href="feed.xml">RSS</a><a href="feed.json">JSON Feed</a><a href="trivia.html">Trivia</a></p>Not affiliated with IGEL Technology. <a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md" target="_blank" rel="noopener">IGEL Knowledge v0.7.0</a> · <a class="repo-source" href="https://github.com/erikgraa/igel-knowledge" target="_blank" rel="noopener">https://github.com/erikgraa/igel-knowledge</a>
+<nav class="footer-tools" aria-label="Resources"><span class="footer-blog"><a class="blog-link" href="https://blog.graa.dev" target="_blank" rel="noopener" title="Erik's blog">blog.graa.dev</a></span></nav></footer>
 <script src="data.js"></script>
 <script src="builds.js"></script>
 <script src="search.js"></script>

@@ -37,22 +37,12 @@
     else localStorage.setItem('igel-knowledge.visit', JSON.stringify({prev:null, cur:today}));
   } catch {}
 
-  // Search box and product chips
-  const openSearch = () => $('searchBtn')?.click();
-  $('heroSearch').onclick = openSearch; $('heroGo').onclick = openSearch;
-  for (const t of B.TRACKS) {
-    const n = B.onTrack(t).length; if (!n) continue;
-    const a = el('a', '', 'pchip'); a.href = `releases.html?product=${t}`;
-    a.append(B.tileIcon(t), B.NAME[t], el('span', String(n), 'n'));
-    $('pchips').append(a);
-  }
-
   // End-of-maintenance alerts and latest releases (unchanged data, new look)
   const dd = d => Math.round((Date.parse(d) - Date.parse(support.asOf)) / 864e5);
   $('eosAlerts').innerHTML = '';
   for (const g of support.generations.filter(g => g.end && dd(g.end) >= 0 && dd(g.end) < 365 && g.status !== 'ended')) {
     const a = el('a', '', 'eos-alert ending'); a.href = `support.html#${g.product}`;
-    a.append('⏳ ', el('b', g.name), ` maintenance ends ${fmt(g.end)} (in ${dd(g.end)} days) `, el('span', 'Support dates →'));
+    a.append(el('b', g.name), ` maintenance ends ${fmt(g.end)} (in ${dd(g.end)} days) `, el('span', 'Support dates →'));
     $('eosAlerts').append(a);
   }
   for (const [k, t] of [['os', 'os'], ['osLts', 'lts'], ['ums', 'ums'], [null, 'icg']]) {
@@ -75,22 +65,27 @@
   }
 
   function renderHero(sums) {
-    const open = sums.reduce((n, s) => n + s.open.length, 0), unnamed = sums.reduce((n, s) => n + s.unnamed.length, 0);
-    const closes = sums.reduce((n, s) => n + s.closed.length, 0);
+    const acts = $('estActs'); acts.replaceChildren();
+    const btn = (text, cls, fn) => { const b = el('button', text, `btn ${cls}`); b.type = 'button'; b.onclick = fn; acts.append(b); };
     if (!sums.length) {
-      $('estPrompt').innerHTML = '$ igel estate init <span class="flag">--track &lt;build&gt;</span>';
+      $('estTitle').textContent = 'See what is open on the IGEL builds you run';
+      $('estLead').textContent = 'Tell the site which OS, UMS, Cloud Gateway and app builds you have. For each one it shows the security notices still open, what an upgrade would close, and what changed since your last visit.';
+      btn('Set up my estate', 'primary lg', () => window.IGELSetup.open(0));
+      const a = el('a', 'Browse all releases', 'btn lg'); a.href = 'releases.html'; acts.append(a);
       return;
     }
-    $('estPrompt').replaceChildren('$ igel estate check ', el('span', `--builds ${sums.length} --catalog ${window.IGEL.generated?.slice(0, 10) || today}`, 'flag'));
-    const nb = sums.length === 1 ? 'IGEL build' : `${sums.length} IGEL builds`;
-    $('estTitle').textContent = open ? `${open} open security notice${open === 1 ? '' : 's'} across your ${nb}.` :
-      unnamed ? `No open notices with a named fix on your ${nb}.` : `Your ${nb} ${sums.length === 1 ? 'has' : 'have'} no open security notices.`;
+    const open = sums.reduce((n, s) => n + s.open.length, 0), unnamed = sums.reduce((n, s) => n + s.unnamed.length, 0);
+    const closes = sums.reduce((n, s) => n + s.closed.length, 0);
+    const nb = sums.length === 1 ? 'your IGEL build' : `your ${sums.length} IGEL builds`;
+    $('estTitle').textContent = open ? `${open} open security notice${open === 1 ? '' : 's'} on ${nb}` :
+      unnamed ? `Nothing open with a named fix on ${nb}` : `Nothing open on ${nb}`;
     const ups = sums.filter(s => s.closed.length);
     const parts = [];
-    if (ups.length) parts.push(`Upgrading ${ups.map(s => `${B.SHORT[s.track]} to ${B.label(s.target)}`).join(', ')} closes ${closes} of ${open}.`);
-    if (open > closes) parts.push(`${open - closes} need${open - closes === 1 ? 's' : ''} a build IGEL has announced but not shipped.`);
-    if (unnamed) parts.push(`${unnamed} newer notice${unnamed === 1 ? '' : 's'} name no fix for your track${unnamed === 1 ? '' : 's'}.`);
-    $('estLead').textContent = parts.join(' ') || 'Every tracked build is on the latest build of its track, or no notice names a newer fix.';
+    if (ups.length) parts.push(`Upgrading ${ups.map(s => `${B.fullLabel(s.build)} to ${B.label(s.target)}`).join(', ')} closes ${closes} of them.`);
+    if (open > closes) parts.push(`${open - closes} need${open - closes === 1 ? 's' : ''} a build IGEL has announced but not released yet.`);
+    if (unnamed) parts.push(`${unnamed} newer notice${unnamed === 1 ? ' has' : 's have'} no fix yet for your product${unnamed === 1 ? '' : 's'}.`);
+    $('estLead').textContent = parts.join(' ') || 'Every build you track is the latest on its line, or no notice names a newer fix.';
+    btn('Change my builds', '', () => window.IGELSetup.open(1));
   }
 
   function renderTiles(sums) {
@@ -101,7 +96,7 @@
       t.setAttribute('aria-label', `${B.NAME[s.track]} ${B.label(b)}: show detail`);
       const top = el('div', '', 'top'), name = el('span', '', 'prod');
       name.append(B.tileIcon(s.track), B.NAME[s.track]);
-      top.append(name, s.open.length ? el('span', `${s.open.length} open`, 'count bad') : s.unnamed.length ? el('span', `${s.unnamed.length} no fix`, 'count warn') : el('span', 'clear', 'count ok'));
+      top.append(name, s.open.length ? el('span', `${s.open.length} open`, 'count bad') : s.unnamed.length ? el('span', `${s.unnamed.length} no fix yet`, 'count warn') : el('span', 'none open', 'count ok'));
       const line = el('div', '', 'line');
       line.append(el('span', `${fmt(b.date)}${s.track === 'lts' ? ' · LTS' : ''}`), el('span', s.behind ? `${s.behind} behind` : 'latest'));
       const next = el('div', '', 'next');
@@ -109,10 +104,10 @@
         const chip = B.buildChip(s.target, s.track); chip.classList.add(`product-${s.track}`);
         next.append('Upgrade to ', chip, el('span', s.open.length ? `closes ${s.closed.length} of ${s.open.length}` : 'no notice names a fix in between', 'sub'));
       } else if (s.unnamed.length) {
-        next.append(el('b', `${s.unnamed.length} newer notice${s.unnamed.length === 1 ? '' : 's'}`), ' name no fix for this track',
+        next.append(el('b', `${s.unnamed.length} newer notice${s.unnamed.length === 1 ? '' : 's'}`), ' have no fix yet for this product',
           el('span', s.unnamed.slice(0, 2).map(u => `${u.notice.id} ${u.notice.severity || ''}`.trim()).join(' · '), 'sub'));
       } else next.append('Latest build on this track', el('span', s.open.length ? 'fix announced, not yet shipped' : 'nothing open', 'sub'));
-      const rm = el('button', 'remove', 'rm'); rm.type = 'button'; rm.title = `Stop tracking ${B.label(b)}`;
+      const rm = el('button', 'remove', 'rm'); rm.type = 'button'; rm.title = `Stop tracking ${B.fullLabel(b)}`;
       rm.onclick = e => { e.stopPropagation(); B.untrack(b); };
       t.append(top, el('span', B.label(b), 'v'), line, next, rm);
       const pick = () => { selected = b; render(); $('check').scrollIntoView({behavior:'smooth', block:'start'}); };
@@ -123,19 +118,9 @@
   }
 
   function addTile(have) {
-    const t = el('div', '', 'add-tile');
-    const sel = el('select'); sel.setAttribute('aria-label', 'Build to track');
-    sel.append(new Option(have.length ? 'Add another build…' : 'Choose a build you run…', ''));
-    const groups = [['os', 'IGEL OS 12 · stable'], ['lts', 'IGEL OS 12 · LTS'], ['ums', 'UMS 12'], ['icg', 'Cloud Gateway'], ['imh', 'Managed Hypervisor'], ['imc', 'Managed Containers'], ['dualboot', 'OS Dual Boot']];
-    for (const [tr, name] of groups) {
-      const builds = B.onTrack(tr).slice().sort((a, b) => B.cmp(b, a)); if (!builds.length) continue;
-      const g = document.createElement('optgroup'); g.label = name;
-      for (const x of builds) { const o = new Option(`${B.label(x)}${x.date ? '  ·  ' + x.date : ''}`, x.id); o.disabled = have.includes(x); g.append(o); }
-      sel.append(g);
-    }
-    sel.onchange = () => { const b = B.byId.get(sel.value); if (b) { selected = b; B.track(b); } };
-    t.append(el('span', have.length ? '+ Track a build' : 'Start here', 'lbl'), sel,
-      el('span', have.length ? 'Stored in this browser only.' : 'Pick each OS, UMS, ICG or app build in your estate. Stored in this browser only.', 'faint'));
+    const t = el('button', '', 'add-tile'); t.type = 'button';
+    t.append(el('b', have.length ? 'Add or change builds' : 'Add your first build'), el('span', 'Opens the setup', 'muted'));
+    t.onclick = () => window.IGELSetup.open(have.length ? 1 : 0);
     return t;
   }
 
@@ -163,7 +148,7 @@
       for (const {s, st} of hits) if (st.fix) fixes.set(st.fix.build || st.fix.label, [st.fix, s.track]);
       for (const [f, tr2] of fixes.values()) c4.append(chip(f, tr2), ' ');
       const unnamed = hits.filter(h => h.st.status === 'unnamed');
-      if (unnamed.length) c4.append(el('span', unnamed.map(h => `${h.st.note} (${B.SHORT[h.s.track]})`).join(' · '), 'sub'));
+      if (unnamed.length) c4.append(el('span', `No fix yet: ${unnamed.map(h => h.st.note).filter((x, i, a) => a.indexOf(x) === i).join(' · ')}`, 'sub'));
       tr.append(c1, c2, c3, c4); tb.append(tr);
     }
     table.append(tb); box.replaceChildren(table);
@@ -208,7 +193,7 @@
     const box = $('check');
     if (!selected) { box.hidden = true; return; }
     box.hidden = false;
-    $('detailTitle').textContent = `Build detail · ${B.NAME[B.trackOf(selected)]} ${B.label(selected)}`;
+    $('detailTitle').textContent = `${B.NAME[B.trackOf(selected)]} ${B.label(selected)} in detail`;
     const mine = ++token;
     $('checkAnswer').replaceChildren(el('p', 'Checking…', 'callout'));
     try {

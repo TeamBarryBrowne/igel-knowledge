@@ -18,12 +18,12 @@
       const c1 = el('td'); const a = el('a', n.title); a.href = n.url; a.target = '_blank'; a.rel = 'noopener';
       c1.append(el('span', n.id.replace('ISN ', ''), 'id'), a);
       const c2 = el('td'); c2.append(B.severity(n));
-      const c3 = el('td'); c3.append(s.fix ? B.buildChip(s.fix, build.product) : el('span', s.note, 'st-unnamed'));
+      const c3 = el('td'); c3.append(s.fix ? B.buildChip(s.fix, build.product) : el('span', s.note, 'muted'));
       row.append(c1, c2, c3);
       if (target) {
         const t = B.noticeStatus(target, n);
         const c4 = el('td');
-        c4.append(t?.status === 'fixed' ? el('span', 'Fixed', 'st-fixed') : el('span', t?.status === 'open' ? 'Still open' : 'Not named', t?.status === 'open' ? 'st-open' : 'st-unnamed'));
+        c4.append(B.statusTag(t));
         row.append(c4);
       }
       tb.append(row);
@@ -54,7 +54,7 @@
       strong.textContent = `${B.label(build)} is the latest ${B.NAME[track]} build in the catalog.`;
       verdict.append(strong);
       if (open.length) verdict.append(` ${open.length} notice${open.length === 1 ? ' names a fix' : 's name fixes'} not yet in the catalog.`);
-      if (unnamed.length) verdict.append(` ${unnamed.length} newer notice${unnamed.length === 1 ? ' names' : 's name'} no fix build for this track.`);
+      if (unnamed.length) verdict.append(` ${unnamed.length} newer notice${unnamed.length === 1 ? ' has' : 's have'} no fix yet for this product.`);
     } else {
       strong.textContent = open.length ? `${open.length} security notice${open.length === 1 ? ' is' : 's are'} not fixed in ${B.label(build)}.` :
         `No security notice names a fix newer than ${B.label(build)}.`;
@@ -74,7 +74,7 @@
     if (unnamed.length) {
       const d = el('details', '', 'earlier');
       d.open = !open.length;
-      d.append(el('summary', `Newer notices with no fix build named (${unnamed.length})`), noticeRows(build, unnamed));
+      d.append(el('summary', `No fix yet (${unnamed.length})`), noticeRows(build, unnamed));
       out.append(d);
     }
     if (notes.length) {
@@ -84,9 +84,9 @@
       out.append(ul);
     }
     const actions = el('div', '', 'ractions');
-    if (!upToDate) { const a = releaseLink(target, `Open ${B.label(target)} →`); a.className = 'primary'; actions.append(a); }
-    actions.append(releaseLink(build, `Release page: ${B.label(build)}`));
-    if (['os', 'ums'].includes(build.product)) { const a = el('a', 'Upgrade notes'); a.href = 'upgrades.html'; actions.append(a); }
+    if (!upToDate) { const a = releaseLink(target, `Open ${B.label(target)}`); a.className = 'btn primary'; actions.append(a); }
+    const own = releaseLink(build, `Open ${B.label(build)}`); own.className = 'btn'; actions.append(own);
+    
     out.append(actions);
     out.append(el('p', 'Based on the fix builds IGEL names in its security notices and the indexed release notes. Not a device assessment.', 'callout'));
     return out;

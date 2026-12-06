@@ -26,42 +26,42 @@
 </head>
 <body>
 <header class="site-header">
-  <a href="index.html" class="brand" aria-label="IGEL Knowledge home"><span class="brand-tile"><img src="hedgehog.svg" alt=""></span><span class="brand-name"><b>IGEL<span>KNOWLEDGE</span></b><small>// release intelligence</small></span></a>
+  <a href="index.html" class="brand"><img src="hedgehog.svg" alt="" width="26" height="26"><span>IGEL Knowledge</span></a>
   <nav class="site-nav" aria-label="Main"><a href="index.html">My estate</a><a href="releases.html">Releases</a><a href="advisories.html">Security</a><a href="issues.html" aria-current="page">Issues</a></nav>
-  <div class="site-tools"><a class="mybuild" id="myBuild" href="index.html#estate">Track my builds</a><button class="search-btn" id="searchBtn" aria-label="Search (press /)">⌕ <kbd>/</kbd></button><button class="theme-btn" id="themeBtn" aria-label="Switch colour theme">☀️</button></div>
+  <div class="site-tools"><a class="mybuild" id="myBuild" href="index.html#setup">Set up my builds</a><button class="search-btn" id="searchBtn" aria-label="Search (press /)">Search <kbd>/</kbd></button><button class="theme-btn" id="themeBtn" aria-label="Switch colour theme">◐</button></div>
 </header>
-<div class="page-head"><p class="prompt">$ igel issues search <span class="flag">"&lt;symptom&gt;"</span></p><h1>Issue search</h1><p>Find a symptom or fix in IGEL OS, UMS and Cloud Gateway release notes.</p></div>
+<div class="page-head"><h1>Issue search</h1><p>Find a symptom or fix in IGEL OS, UMS and Cloud Gateway release notes.</p></div>
 <main class="wrap kb">
   <div class="panel kb-controls" role="search">
-    <label>Search the notes<input type="search" id="query" placeholder="Symptom, component, error or CVE"></label>
+    <label>Filter issues<input type="search" id="query" placeholder="Symptom, component, error or CVE"></label>
     <fieldset><legend>Documentation</legend><div class="kb-chips" id="kind">
-      <button class="chip" value=""><span aria-hidden="true">📚</span> All entries</button>
-      <button class="chip" value="known"><span aria-hidden="true">🐛</span> Known issues</button>
-      <button class="chip" value="limitation"><span aria-hidden="true">⚠️</span> Known limitations</button>
-      <button class="chip" value="fixed"><span aria-hidden="true">🔧</span> Documented fixes</button>
+      <button class="chip" value="">All entries</button>
+      <button class="chip" value="known">Known issues</button>
+      <button class="chip" value="limitation">Known limitations</button>
+      <button class="chip" value="fixed">Documented fixes</button>
     </div></fieldset>
     <fieldset><legend>Product</legend><div class="kb-chips" id="product">
-      <button class="chip" value=""><span aria-hidden="true">🗂️</span> All products</button>
-      <button class="chip" value="os"><span aria-hidden="true">🖥️</span> IGEL OS</button>
-      <button class="chip" value="ums"><span aria-hidden="true">🗄️</span> IGEL UMS</button>
-      <button class="chip" value="icg"><span aria-hidden="true">☁️</span> Cloud Gateway</button>
-      <button class="chip" value="imh"><span aria-hidden="true">🧰</span> Managed Hypervisor</button>
-      <button class="chip" value="imc"><span aria-hidden="true">📦</span> Managed Containers</button>
-      <button class="chip" value="dualboot"><span aria-hidden="true">🔁</span> Dual Boot</button>
+      <button class="chip" value="">All products</button>
+      <button class="chip" value="os">IGEL OS 12</button>
+      <button class="chip" value="ums">UMS 12</button>
+      <button class="chip" value="icg">Cloud Gateway</button>
+      <button class="chip" value="imh">Managed Hypervisor</button>
+      <button class="chip" value="imc">Managed Containers</button>
+      <button class="chip" value="dualboot">OS Dual Boot</button>
     </div></fieldset>
     <fieldset class="kb-options"><legend>Filters</legend><div class="kb-chips">
-      <button class="chip" id="releaseToggle" aria-expanded="false" aria-controls="releasePanel"><span aria-hidden="true">🏷️</span> Release: <span id="releaseName">All releases</span></button>
-      <button class="chip" id="security" aria-pressed="false"><span aria-hidden="true">🛡️</span> Include security fixes</button>
+      <button class="chip" id="releaseToggle" aria-expanded="false" aria-controls="releasePanel">Release: <span id="releaseName">All releases</span></button>
+      <button class="chip" id="security" aria-pressed="false">Include security fixes</button>
     </div>
     <div id="releasePanel" hidden>
       <p>Select one or more releases. Results match any selected release.</p>
-      <label>Find a release<input type="search" id="releaseQuery" placeholder="Version or build"></label>
+      <label>Filter releases<input type="search" id="releaseQuery" placeholder="Version or build"></label>
       <div class="kb-chips" id="release" role="group" aria-label="Release"></div>
       <p id="noReleases" hidden>No releases match this version.</p>
       <button class="chip" id="releaseDone">Done</button>
     </div></fieldset>
   </div>
-  <aside class="issue-callout caution" aria-label="Coverage warning"><span aria-hidden="true">⚠️</span><span><strong>Coverage:</strong> This index may be incomplete. Security fixes are hidden by default. Omission from later notes doesn’t confirm a fix.</span></aside>
+  <aside class="issue-callout caution" aria-label="Coverage warning"><span><strong>Coverage:</strong> This index may be incomplete. Security fixes are hidden by default. Omission from later notes doesn’t confirm a fix.</span></aside>
   <div class="issue-result-tools"><p id="count" role="status">Loading issue index…</p>
     <label>Sort by <select id="issueSort">
       <option value="newest">Release date · newest first</option>
@@ -75,12 +75,12 @@
   <noscript>Enable JavaScript to search or open the <a href="api/issues.json">issue index</a>.</noscript>
 </main>
 <dialog id="issueDetail" aria-labelledby="detailTitle">
-  <div class="detail-top"><span id="detailBadge" class="tag"></span><form method="dialog"><button class="chip" autofocus>✕ Close</button></form></div>
+  <div class="detail-top"><span id="detailBadge" class="tag"></span><form method="dialog"><button class="chip" autofocus>Close</button></form></div>
   <h2 id="detailTitle"></h2>
   <div id="detailBoxes"></div>
 </dialog>
-<footer><p class="footer-more"><a href="timeline.html">Timeline</a><a href="upgrades.html">Upgrade notes</a><a href="support.html">Lifecycle</a><a href="features.html">Features</a><a href="api.html">API</a><a href="feed.xml">RSS</a><a href="feed.json">JSON Feed</a><a href="trivia.html">Trivia</a></p>Unofficial community index. Confirm details in the linked IGEL notes.<br><a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md" target="_blank" rel="noopener">IGEL Knowledge v0.7.0</a> · <a class="repo-source" href="https://github.com/erikgraa/igel-knowledge" target="_blank" rel="noopener">https://github.com/erikgraa/igel-knowledge</a>
-<nav class="footer-tools" aria-label="Resources"><span class="footer-blog"><span aria-hidden="true">&#9997;</span><a class="blog-link" href="https://blog.graa.dev" target="_blank" rel="noopener" title="Erik's blog">blog.graa.dev</a></span></nav></footer>
+<footer><p class="footer-more"><a href="api.html">API</a><a href="feed.xml">RSS</a><a href="feed.json">JSON Feed</a><a href="trivia.html">Trivia</a></p>Unofficial community index. Confirm details in the linked IGEL notes.<br><a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md" target="_blank" rel="noopener">IGEL Knowledge v0.7.0</a> · <a class="repo-source" href="https://github.com/erikgraa/igel-knowledge" target="_blank" rel="noopener">https://github.com/erikgraa/igel-knowledge</a>
+<nav class="footer-tools" aria-label="Resources"><span class="footer-blog"><a class="blog-link" href="https://blog.graa.dev" target="_blank" rel="noopener" title="Erik's blog">blog.graa.dev</a></span></nav></footer>
 <script src="data.js"></script>
 <script src="builds.js"></script>
 <script src="search.js"></script>

@@ -97,7 +97,7 @@ function render(){
   $('rules').innerHTML = `<table class="rtable policy-table"><thead><tr><th>Product</th><th>IGEL's published policy</th><th>Release data (as of ${fmt(today)})</th></tr></thead><tbody>${
     rows.map(([k,policy,data]) => `<tr><td><strong>${k}</strong></td><td>${policy}</td><td>${data}</td></tr>`).join('')}</tbody></table>
     <p class="callout">IGEL publishes no per-version end-of-support dates for 12.x lines. A line's build span is the time between its first and latest build in the catalog; it measures release activity, not the support term.</p>`;
-  $('src').innerHTML = `<h4>📄 Source</h4><p><a href="${esc(P.source)}" target="_blank" rel="noopener">IGEL Product Lifecycle (KB)</a></p>
+  $('src').innerHTML = `<h4>Source</h4><p><a href="${esc(P.source)}" target="_blank" rel="noopener">IGEL Product Lifecycle (KB)</a></p>
     <p style="color:var(--muted)">Checked ${P.checked ? fmt(P.checked) : '<span class="warn">using cached copy (fetch failed)</span>'} · page hash <code>${esc(P.pageHash)}</code></p>
     <p><a href="api/support.json">api/support.json</a></p>`;
 }
