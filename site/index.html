@@ -47,6 +47,15 @@
     <a class="chip" href="index.html">Latest releases</a>
     <a class="chip" href="index.html?view=featured">Featured releases</a>
   </nav>
+  <section data-views="default" class="panel checker" id="check" aria-labelledby="checkTitle">
+    <div class="check-ask">
+      <h2 id="checkTitle">Check my build</h2>
+      <p>What am I missing on the build I run?</p>
+      <fieldset><legend>Product</legend><div class="kb-chips" id="checkTrack" role="group" aria-label="Product"></div></fieldset>
+      <label>Installed build<select id="checkBuild"></select></label>
+    </div>
+    <div class="check-answer" id="checkAnswer" aria-live="polite"></div>
+  </section>
   <div class="filters" id="filters">
     <button class="chip active" data-f="all">All releases</button>
     <button class="chip" data-f="os">IGEL OS 12</button>
@@ -102,5 +111,7 @@
 <script src="lesser-highlights.js"></script>
 <script src="subpages.js"></script>
 <script src="home.js"></script>
+<script src="builds.js"></script>
+<script src="checker.js"></script>
 </body>
 </html>

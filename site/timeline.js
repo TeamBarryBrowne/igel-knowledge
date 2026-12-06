@@ -84,7 +84,7 @@ function prs(r){
   if (!k.length) return '';
   const open = $('hotfix').checked || k.some(x => x.latest || x.latestLts);
   return `<details class="prs grp"${open?' open':''}><summary>+${k.length} hotfix build${k.length>1?'s':''}</summary>${k.map(x =>
-    `<div class="sub" id="${x.id}"><span class="d">${x.date}</span><span>${esc(x.label)} ${badges(x)}</span><span>${issueLink(x)} · <a href="${x.url}" target="_blank" rel="noopener">notes ↗</a></span>${window.IGELUrgency(x).outerHTML}${highlights(x)}</div>`).join('')}</details>`;
+    `<div class="sub" id="${x.id}"><span class="d">${x.date}</span><span><a href="release.html?id=${encodeURIComponent(x.id)}">${esc(x.label)}</a> ${badges(x)}</span><span>${issueLink(x)} · <a href="${x.url}" target="_blank" rel="noopener">notes ↗</a></span>${window.IGELUrgency(x).outerHTML}${highlights(x)}</div>`).join('')}</details>`;
 }
 
 function render(){
@@ -122,7 +122,7 @@ function render(){
       prods().map(p => {
         const rows = visible(p).filter(r => r.date.startsWith(y) && !folded(r));
         return `<div class="list ${p}"><h3>${LABEL[p]}</h3>${rows.length ? rows.map(r =>
-          `<div class="item ${r.kind}" id="${r.id}"><span class="d">${r.date}</span><span><span class="v">${esc(r.label)}</span>${
+          `<div class="item ${r.kind}" id="${r.id}"><span class="d">${r.date}</span><span><a class="v" href="release.html?id=${encodeURIComponent(r.id)}">${esc(r.label)}</a>${
             r.kind==='major'?'<span class="badge major">FEATURE</span>':''}${r.lts?'<span class="badge lts">LTS</span>':''}${badges(r)}${r.featured?`<a class="badge feat" href="${link(r)}" aria-label="Open slideshow for ${esc(r.name)}">SLIDESHOW</a>`:''}</span>${
             `<span>${issueLink(r)} · <a href="${link(r)}"${r.featured?'':' target="_blank" rel="noopener"'}>${r.featured?'slideshow →':'notes ↗'}</a></span>`}${window.IGELUrgency(r).outerHTML}${highlights(r)}${prs(r)}</div>`).join('')
           : '<div class="empty">No releases</div>'}</div>`;

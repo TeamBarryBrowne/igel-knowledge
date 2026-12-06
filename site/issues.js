@@ -189,6 +189,9 @@
         $('count').append(' · ', notes);
       }
       if (single) {
+        const page = node('a', 'Release page');
+        page.href = `release.html?id=${encodeURIComponent(single.id)}`;
+        $('count').append(' · ', page);
         const advisories = node('a', 'Security notices naming this release');
         advisories.href = `advisories.html?version=${encodeURIComponent(single.id)}`;
         $('count').append(' · ', advisories);

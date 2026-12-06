@@ -45,9 +45,7 @@ function renderLatest(){
     const estimatedEnd = k==='osLts' && lineOf(r)?.eos;
     const important = ['critical','recommended'].includes(r.urgency.level);
     const maintenance = p==='ums' && r.kind==='patch' && !important;
-    const deck = featured.find(f => f.id===r.id) || featured.find(f =>
-      f.product===p && (p!=='os' || byId[f.id].lts===r.lts));
-    const href = `index.html?view=featured&product=${p}${deck?'#'+deck.id:''}`;
+    const href = `release.html?id=${encodeURIComponent(r.id)}`;
     return `<a class="lcard ${p}" href="${esc(href)}">
       <span class="badge latest">${k==='osLts'?'LATEST LTS':'LATEST'}</span>
       <small>${title}</small><b>${esc(r.label)}</b>
@@ -146,7 +144,7 @@ function select(f, slide){
   lesser.querySelector('div').innerHTML = list;
   lesser.hidden = !list;
   renderSecurity();
-  $('source').innerHTML = `<a href="${esc(byId[f.id].url)}" target="_blank" rel="noopener">${esc(f.sourceLabel)} ↗</a><br><a href="issues.html?release=${encodeURIComponent(f.id)}">Known issues and fixes for this release</a><br><a href="advisories.html?version=${encodeURIComponent(f.id)}">Security notices naming this release</a><br><a href="trivia.html#${esc(f.id)}">Trivia for this release</a>`;
+  $('source').innerHTML = `<a href="release.html?id=${encodeURIComponent(f.id)}"><b>Release page: everything about this build →</b></a><br><a href="${esc(byId[f.id].url)}" target="_blank" rel="noopener">${esc(f.sourceLabel)} ↗</a><br><a href="issues.html?release=${encodeURIComponent(f.id)}">Known issues and fixes for this release</a><br><a href="advisories.html?version=${encodeURIComponent(f.id)}">Security notices naming this release</a><br><a href="trivia.html#${esc(f.id)}">Trivia for this release</a>`;
   if (f.upgradeNotes && !NO_TIMELINE.has(f.product)) $('source').insertAdjacentHTML('beforeend', `<br><a href="upgrades.html#${esc(f.id)}">Upgrade precautions for this release</a>`);
   renderGroups(); go(slide || 0);
 }

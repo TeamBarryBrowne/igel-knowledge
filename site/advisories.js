@@ -92,10 +92,9 @@
             targets.append(li); groups.set(status,li);
           }
           const li=groups.get(status);
-          const onTimeline = key==='os' || key==='ums';
           if (builds.has(t.build)) {
             const a=el('a',t.label,'build-badge product-'+key);
-            a.href = onTimeline ? `timeline.html#${encodeURIComponent(t.build)}` : `issues.html?release=${encodeURIComponent(t.build)}`;
+            a.href = `release.html?id=${encodeURIComponent(t.build)}`;
             li.append(a);
           } else if (t.announced) {
             li.append(el('em',t.label,`build-badge announced-build product-${key}`));

@@ -21,7 +21,7 @@
     items.push({type: r.product, title: r.name,
       badge: r.latest ? 'LATEST' : r.latestLts ? 'LATEST LTS' : '', status: r.support && r.support.status,
       sub: [r.date, r.kind === 'major' ? 'feature release' : r.kind, r.lts && 'LTS', r.featured && '✨ slideshow'].filter(Boolean).join(' · '),
-      href: r.featured ? `index.html#${r.id}` : `timeline.html#${r.id}`,
+      href: `release.html?id=${encodeURIComponent(r.id)}`,
       hay: `${r.name} ${r.label} ${r.version} ${r.date} ${r.product === 'ums' ? 'ums' : 'os'} ${r.lts ? 'lts' : ''} ${r.latest || r.latestLts ? 'latest newest current' : ''} ${r.support ? r.support.status + ' support' : ''}`.toLowerCase(), w: 1});
   }
   if (support) {

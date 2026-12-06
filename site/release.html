@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IGEL Knowledge: release</title>
+<meta name="description" content="Everything about one IGEL build: highlights, documented fixes, known issues, security notices and upgrade notes.">
+<!-- social -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IGEL Knowledge">
+<meta property="og:title" content="IGEL Knowledge: release">
+<meta property="og:description" content="Everything about one IGEL build: highlights, documented fixes, known issues, security notices and upgrade notes.">
+<meta property="og:url" content="https://igel.graa.dev/release.html">
+<meta property="og:image" content="https://igel.graa.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IGEL Knowledge: issue search and release notes for OS, UMS and Cloud Gateway">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IGEL Knowledge: release">
+<meta name="twitter:description" content="Everything about one IGEL build: highlights, documented fixes, known issues, security notices and upgrade notes.">
+<meta name="twitter:image" content="https://igel.graa.dev/og.png">
+<!-- /social -->
+<link rel="icon" href="hedgehog.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header>
+  <a href="index.html" class="logo"><img src="hedgehog.svg" alt="IGEL Knowledge home"></a>
+  <div><h1><span class="g">IGEL Knowledge</span>: release</h1>
+    <p>One build, everything IGEL documented about it.</p></div>
+  <div class="header-tools"><button class="search-btn" id="searchBtn" aria-label="Search (press /)">🔎 Search <kbd>/</kbd></button><button class="theme-btn" id="themeBtn">☀️ Light</button><nav class="header-resources" aria-label="Developer resources"><a href="feed.xml" title="RSS feed" aria-label="RSS feed"><svg aria-hidden="true"><use href="resource-icons.svg#rss"></use></svg></a><a href="feed.json" title="JSON Feed" aria-label="JSON Feed"><svg aria-hidden="true"><use href="resource-icons.svg#json"></use></svg></a><a href="api.html" title="API documentation" aria-label="API documentation"><svg aria-hidden="true"><use href="resource-icons.svg#api"></use></svg></a></nav></div>
+  <nav class="feeds">
+    <a href="issues.html">🔎 Issue search</a><a href="index.html">✨ Highlights</a><a href="features.html"><span aria-hidden="true">🧩</span> All features</a><a href="timeline.html">🗓️ Timeline</a><a href="support.html">🛟 Support</a>
+    <a href="upgrades.html">⬆️ Upgrades</a><a href="advisories.html">🛡️ Advisories</a><a href="trivia.html">🦔 Trivia &amp; quiz</a>
+  </nav>
+</header>
+<main class="wrap release-page">
+  <nav class="crumb" aria-label="Breadcrumb" id="crumb"><a href="timeline.html">Releases</a></nav>
+  <div id="releaseHead"></div>
+  <div class="rtabs" role="tablist" aria-label="Release sections" id="releaseTabs"></div>
+  <div class="rgrid">
+    <div id="releaseBody" role="tabpanel" aria-live="polite"></div>
+    <aside class="rside" id="releaseSide"></aside>
+  </div>
+  <noscript>Enable JavaScript, or use the <a href="api.html">JSON API</a>.</noscript>
+</main>
+<footer>Data from IGEL release notes, the IGEL App Portal and IGEL Security Notices. Not affiliated with IGEL Technology. <a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md" target="_blank" rel="noopener">IGEL Knowledge v0.7.0</a> · <a class="repo-source" href="https://github.com/erikgraa/igel-knowledge" target="_blank" rel="noopener">https://github.com/erikgraa/igel-knowledge</a></footer>
+<script src="data.js"></script>
+<script src="search.js"></script>
+<script src="urgency.js"></script>
+<script src="builds.js"></script>
+<script src="release.js"></script>
+</body>
+</html>
