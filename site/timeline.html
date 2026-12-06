@@ -93,20 +93,12 @@
 </style>
 </head>
 <body>
-<header>
-  <a href="index.html" class="logo" title="IGEL Knowledge home"><img src="hedgehog.svg" alt="IGEL Knowledge home"></a>
-  <div>
-    <h1><span class="g">IGEL Knowledge</span>: Release timeline</h1>
-    <p>Every IGEL OS 12 and UMS 12 release since late 2022, one year at a time. Glowing releases have a feature slideshow.</p>
-  </div>
-  <div class="header-tools"><button class="search-btn" id="searchBtn" aria-label="Search (press /)">🔎 Search <kbd>/</kbd></button><button class="theme-btn" id="themeBtn">☀️ Light</button><nav class="header-resources" aria-label="Developer resources"><a href="feed.xml" title="RSS feed" aria-label="RSS feed"><svg aria-hidden="true"><use href="resource-icons.svg#rss"></use></svg></a><a href="feed.json" title="JSON Feed" aria-label="JSON Feed"><svg aria-hidden="true"><use href="resource-icons.svg#json"></use></svg></a><a href="api.html" title="API documentation" aria-label="API documentation"><svg aria-hidden="true"><use href="resource-icons.svg#api"></use></svg></a></nav></div>
-  <nav class="feeds">
-    <a href="issues.html"><span aria-hidden="true">🔎</span> Issue search</a>
-    <a href="index.html">✨ Highlights</a><a href="features.html"><span aria-hidden="true">🧩</span> All features</a><a href="timeline.html" class="here">🗓️ Timeline</a><a href="support.html">🛟 Support</a>
-    <a href="upgrades.html">⬆️ Upgrades</a><a href="advisories.html">🛡️ Advisories</a>
-    <a href="trivia.html">🦔 Trivia &amp; quiz</a>
-  </nav>
+<header class="site-header">
+  <a href="index.html" class="brand"><img src="hedgehog.svg" alt="">IGEL Knowledge</a>
+  <nav class="site-nav" aria-label="Main"><a href="index.html">Home</a><a href="timeline.html" aria-current="page">Releases</a><a href="issues.html">Issues</a><a href="advisories.html">Security</a><a href="upgrades.html">Upgrades</a><a href="support.html">Lifecycle</a><a href="features.html">Features</a></nav>
+  <div class="site-tools"><a class="mybuild" id="myBuild" href="index.html#check">Choose my build</a><button class="search-btn" id="searchBtn" aria-label="Search (press /)">🔎 Search <kbd>/</kbd></button><button class="theme-btn" id="themeBtn" aria-label="Switch colour theme">☀️</button></div>
 </header>
+<div class="page-head"><h1>Release timeline</h1><p>Every IGEL OS 12 and UMS 12 release since late 2022, one year at a time. Glowing releases have a feature slideshow.</p></div>
 
 <div class="wrap">
   <nav class="subpages kb-chips" data-section="timeline" aria-label="Timeline pages">
@@ -149,9 +141,10 @@
   <div data-views="default" id="years"></div>
 </div>
 <footer>OS dates are App Portal build dates. UMS dates are from the IGEL KB, with 12.06.120 corrected from 2024-01-16 to 2025-01-16. Not affiliated with IGEL Technology. Press / to search.<br><a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md" target="_blank" rel="noopener">IGEL Knowledge v0.7.0</a> · <span id="gen"></span> · <a class="repo-source" href="https://github.com/erikgraa/igel-knowledge" target="_blank" rel="noopener">https://github.com/erikgraa/igel-knowledge</a>
-<nav class="footer-tools" aria-label="Resources"><span class="footer-blog"><span aria-hidden="true">&#9997;</span><a class="blog-link" href="https://blog.graa.dev" target="_blank" rel="noopener" title="Erik's blog">blog.graa.dev</a></span></nav></footer>
+<nav class="footer-tools" aria-label="Resources"><span class="footer-blog"><span aria-hidden="true">&#9997;</span><a class="blog-link" href="https://blog.graa.dev" target="_blank" rel="noopener" title="Erik's blog">blog.graa.dev</a></span></nav><p class="footer-links"><a href="feed.xml">RSS</a> · <a href="feed.json">JSON Feed</a> · <a href="api.html">API</a> · <a href="trivia.html">Trivia &amp; quiz</a></p></footer>
 
 <script src="data.js"></script>
+<script src="builds.js"></script>
 <script src="freshness.js"></script>
 <script src="search.js"></script>
 <script src="urgency.js"></script>
@@ -159,5 +152,6 @@
 <script src="subpages.js"></script>
 <script src="fix-badge.js"></script>
 <script src="timeline.js"></script>
+<script src="mybuild.js"></script>
 </body>
 </html>

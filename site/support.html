@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IGEL Knowledge: IGEL OS &amp; UMS support and end of life</title>
-<meta name="description" content="Which IGEL OS and IGEL UMS versions are still supported, which are on their way out, and what IGEL's lifecycle policy promises.">
+<meta name="description" content="Which IGEL OS and IGEL UMS versions are still supported, which are on their way out, and how IGEL's published lifecycle policy compares with actual release data.">
 <!-- social -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="IGEL Knowledge">
 <meta property="og:title" content="IGEL Knowledge: IGEL OS &amp; UMS support and end of life">
-<meta property="og:description" content="Which IGEL OS and IGEL UMS versions are still supported, which are on their way out, and what IGEL's lifecycle policy promises.">
+<meta property="og:description" content="Which IGEL OS and IGEL UMS versions are still supported, which are on their way out, and how IGEL's published lifecycle policy compares with actual release data.">
 <meta property="og:url" content="https://igel.graa.dev/support.html">
 <meta property="og:image" content="https://igel.graa.dev/og.png">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="IGEL Knowledge: issue search and release notes for OS, UMS and Cloud Gateway">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="IGEL Knowledge: IGEL OS &amp; UMS support and end of life">
-<meta name="twitter:description" content="Which IGEL OS and IGEL UMS versions are still supported, which are on their way out, and what IGEL's lifecycle policy promises.">
+<meta name="twitter:description" content="Which IGEL OS and IGEL UMS versions are still supported, which are on their way out, and how IGEL's published lifecycle policy compares with actual release data.">
 <meta name="twitter:image" content="https://igel.graa.dev/og.png">
 <!-- /social -->
 <link rel="icon" href="hedgehog.svg" type="image/svg+xml">
@@ -57,20 +57,12 @@
 </style>
 </head>
 <body>
-<header>
-  <a href="index.html" class="logo" title="IGEL Knowledge home"><img src="hedgehog.svg" alt="IGEL Knowledge home"></a>
-  <div>
-    <h1><span class="g">IGEL Knowledge</span>: support &amp; end of life</h1>
-    <p>Which IGEL OS and UMS versions are still supported, which are on their way out, and what IGEL actually promises.</p>
-  </div>
-  <div class="header-tools"><button class="search-btn" id="searchBtn" aria-label="Search (press /)">🔎 Search <kbd>/</kbd></button><button class="theme-btn" id="themeBtn">☀️ Light</button><nav class="header-resources" aria-label="Developer resources"><a href="feed.xml" title="RSS feed" aria-label="RSS feed"><svg aria-hidden="true"><use href="resource-icons.svg#rss"></use></svg></a><a href="feed.json" title="JSON Feed" aria-label="JSON Feed"><svg aria-hidden="true"><use href="resource-icons.svg#json"></use></svg></a><a href="api.html" title="API documentation" aria-label="API documentation"><svg aria-hidden="true"><use href="resource-icons.svg#api"></use></svg></a></nav></div>
-  <nav class="feeds">
-    <a href="issues.html"><span aria-hidden="true">🔎</span> Issue search</a>
-    <a href="index.html">✨ Highlights</a><a href="features.html"><span aria-hidden="true">🧩</span> All features</a><a href="timeline.html">🗓️ Timeline</a><a href="support.html" class="here">🛟 Support</a>
-    <a href="upgrades.html">⬆️ Upgrades</a><a href="advisories.html">🛡️ Advisories</a>
-    <a href="trivia.html">🦔 Trivia &amp; quiz</a>
-  </nav>
+<header class="site-header">
+  <a href="index.html" class="brand"><img src="hedgehog.svg" alt="">IGEL Knowledge</a>
+  <nav class="site-nav" aria-label="Main"><a href="index.html">Home</a><a href="timeline.html">Releases</a><a href="issues.html">Issues</a><a href="advisories.html">Security</a><a href="upgrades.html">Upgrades</a><a href="support.html" aria-current="page">Lifecycle</a><a href="features.html">Features</a></nav>
+  <div class="site-tools"><a class="mybuild" id="myBuild" href="index.html#check">Choose my build</a><button class="search-btn" id="searchBtn" aria-label="Search (press /)">🔎 Search <kbd>/</kbd></button><button class="theme-btn" id="themeBtn" aria-label="Switch colour theme">☀️</button></div>
 </header>
+<div class="page-head"><h1>Support &amp; end of life</h1><p>Which IGEL OS and UMS versions are still supported, which are on their way out, and how IGEL's published lifecycle policy compares with the release data.</p></div>
 
 <div class="wrap">
   <nav class="subpages kb-chips" data-section="support" aria-label="Support pages">
@@ -103,9 +95,9 @@
   <button class="chip" type="button" id="olderLines" aria-expanded="false" aria-controls="lines" hidden>Show older release lines</button>
 
   </div>
-  <div data-views="default" class="sect">What IGEL promises</div>
+  <div data-views="default" class="sect">Lifecycle policy vs. release data</div>
   <div data-views="default" class="policy">
-    <div class="panel"><ul id="rules"></ul></div>
+    <div id="rules"></div>
     <div class="panel" id="src" style="font-size:13px"></div>
   </div>
   <section data-views="lines" id="compatibility" hidden><h2 class="sect">Platform compatibility changes</h2>
@@ -114,12 +106,14 @@
   </section>
 </div>
 <footer>Policy and dates are parsed daily from IGEL's lifecycle page. Statuses for 12.x release lines are derived by IGEL Knowledge from release activity, not published by IGEL. Not affiliated with IGEL Technology. Press / to search.<br><a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md" target="_blank" rel="noopener">IGEL Knowledge v0.7.0</a> · <span id="gen"></span> · <a class="repo-source" href="https://github.com/erikgraa/igel-knowledge" target="_blank" rel="noopener">https://github.com/erikgraa/igel-knowledge</a>
-<nav class="footer-tools" aria-label="Resources"><span class="footer-blog"><span aria-hidden="true">&#9997;</span><a class="blog-link" href="https://blog.graa.dev" target="_blank" rel="noopener" title="Erik's blog">blog.graa.dev</a></span></nav></footer>
+<nav class="footer-tools" aria-label="Resources"><span class="footer-blog"><span aria-hidden="true">&#9997;</span><a class="blog-link" href="https://blog.graa.dev" target="_blank" rel="noopener" title="Erik's blog">blog.graa.dev</a></span></nav><p class="footer-links"><a href="feed.xml">RSS</a> · <a href="feed.json">JSON Feed</a> · <a href="api.html">API</a> · <a href="trivia.html">Trivia &amp; quiz</a></p></footer>
 
 <script src="data.js"></script>
+<script src="builds.js"></script>
 <script src="freshness.js"></script>
 <script src="search.js"></script>
 <script src="subpages.js"></script>
 <script src="support.js"></script>
+<script src="mybuild.js"></script>
 </body>
 </html>

@@ -37,6 +37,7 @@
     if (build) url.searchParams.set('build', build.id); else url.searchParams.delete('build');
     history.replaceState(null, '', url);
     try { build ? localStorage.setItem(STORE, build.id) : localStorage.removeItem(STORE); } catch {}
+    window.IGELMyBuild?.refresh();
   }
 
   function noticeRows(rows, target) {
@@ -75,9 +76,13 @@
     if (chosen) remember();
     const mine = ++token;
     if (!build) {
-      answer.replaceChildren(el('p', 'Pick your product and installed build. The answer lists security notices still open on it, what was fixed since, and what to read before upgrading.', 'callout'));
+      answer.replaceChildren();
+      answer.hidden = true;
+      box.classList.remove('answered');
       return;
     }
+    answer.hidden = false;
+    box.classList.add('answered');
     answer.replaceChildren(el('p', 'Checking…', 'callout'));
     let idx, notices;
     try { [idx, notices] = await Promise.all([B.load('issues'), B.load('advisories')]); }
