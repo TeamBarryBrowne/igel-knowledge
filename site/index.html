@@ -28,43 +28,49 @@
 </head>
 <body>
 <header class="site-header">
-  <a href="index.html" class="brand"><img src="hedgehog.svg" alt="">IGEL Knowledge</a>
-  <nav class="site-nav" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="timeline.html">Releases</a><a href="issues.html">Issues</a><a href="advisories.html">Security</a><a href="upgrades.html">Upgrades</a><a href="support.html">Lifecycle</a><a href="features.html">Features</a></nav>
-  <div class="site-tools"><a class="mybuild" id="myBuild" href="index.html#check">Choose my build</a><button class="search-btn" id="searchBtn" aria-label="Search (press /)">🔎 Search <kbd>/</kbd></button><button class="theme-btn" id="themeBtn" aria-label="Switch colour theme">☀️</button></div>
+  <a href="index.html" class="brand" aria-label="IGEL Knowledge home"><span class="brand-tile"><img src="hedgehog.svg" alt=""></span><span class="brand-name"><b>IGEL<span>KNOWLEDGE</span></b><small>// release intelligence</small></span></a>
+  <nav class="site-nav" aria-label="Main"><a href="index.html" aria-current="page">My estate</a><a href="releases.html">Releases</a><a href="advisories.html">Security</a><a href="issues.html">Issues</a></nav>
+  <div class="site-tools"><a class="mybuild" id="myBuild" href="index.html#estate">Track my builds</a><button class="search-btn" id="searchBtn" aria-label="Search (press /)">⌕ <kbd>/</kbd></button><button class="theme-btn" id="themeBtn" aria-label="Switch colour theme">☀️</button></div>
 </header>
 
-<div class="wrap">
-  <section class="checker" id="check" aria-labelledby="checkTitle">
-    <div class="check-ask">
-      <div class="check-intro"><h1 id="checkTitle">What am I missing on my build?</h1>
-        <p>Pick your product and the build you run. See which security notices are still open on it, what was fixed since, and what to read before upgrading.</p></div>
-      <div class="check-controls">
-        <div class="kb-chips" id="checkTrack" role="group" aria-label="Product"></div>
-        <label class="check-select"><span>Installed build</span><select id="checkBuild"></select></label>
-      </div>
-    </div>
-    <div class="check-answer" id="checkAnswer" aria-live="polite" hidden></div>
-  </section>
-  <div class="filters" id="filters">
-    <button class="chip active" data-f="all">All releases</button>
-    <button class="chip" data-f="os">IGEL OS 12</button>
-    <button class="chip" data-f="ums">UMS 12</button>
+<section class="hero" aria-labelledby="estTitle"><div class="hero-in">
+  <p class="prompt" id="estPrompt">$ igel estate check</p>
+  <h1 id="estTitle">Which IGEL builds do you run?</h1>
+  <p class="lead" id="estLead">Track your OS, UMS, Cloud Gateway and app builds. See which security notices are open on each, what upgrading closes, and what changed since your last visit.</p>
+  <div class="hero-bar" role="search"><button class="hero-search" id="heroSearch" type="button">Search builds, issues, ISNs, CVEs, error messages… <kbd>/</kbd></button><button class="btn primary lg" id="heroGo" type="button">Search</button></div>
+  <nav class="pchips" id="pchips" aria-label="Releases by product"></nav>
+</div></section>
+
+<main class="wrap" id="estate">
+  <div class="eos-alerts" id="eosAlerts"></div>
+  <div class="shead"><h2>Tracked builds</h2><span class="r"><a href="releases.html?mine=1">Releases for my products →</a></span></div>
+  <div class="estate" id="estateTiles" aria-live="polite"></div>
+
+  <div class="grid2">
+    <section aria-labelledby="openTitle"><div class="shead"><h2 id="openTitle">Open on my builds</h2><span class="r"><a href="advisories.html">All notices →</a></span></div>
+      <div class="box matrix-wrap" id="openBox"></div></section>
+    <section aria-labelledby="feedTitle"><div class="shead"><h2 id="feedTitle">Since your last visit</h2><span class="r faint mono" id="feedRange"></span></div>
+      <ul class="box feed" id="feed"></ul></section>
   </div>
 
-  <div class="eos-alerts" id="eosAlerts"></div>
-  <div class="sect">Latest releases</div>
+  <section class="detail" id="check" aria-labelledby="detailTitle" hidden>
+    <div class="shead"><h2 id="detailTitle">Build detail</h2></div>
+    <div id="checkAnswer" aria-live="polite"></div>
+  </section>
+
+  <div class="shead"><h2>Latest releases</h2><span class="r"><a href="releases.html">All releases →</a><a href="timeline.html">Timeline →</a></span></div>
   <div class="latest-row" id="latest"></div>
-</div>
-<footer>Data from the IGEL KB release notes (UMS) and the IGEL App Portal changelogs (OS; dates are build dates). The KB lists UMS 12.06.120 as 2024-01-16, which is corrected here to 2025-01-16. Snippets marked ⚠ need verification. Not affiliated with IGEL Technology. Press / to search.<br><a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md" target="_blank" rel="noopener">IGEL Knowledge v0.7.0</a> · <span id="gen"></span> · <a class="repo-source" href="https://github.com/erikgraa/igel-knowledge" target="_blank" rel="noopener">https://github.com/erikgraa/igel-knowledge</a>
-<nav class="footer-tools" aria-label="Resources"><span class="footer-blog"><span aria-hidden="true">&#9997;</span><a class="blog-link" href="https://blog.graa.dev" target="_blank" rel="noopener" title="Erik's blog">blog.graa.dev</a></span></nav><p class="footer-links"><a href="feed.xml">RSS</a> · <a href="feed.json">JSON Feed</a> · <a href="api.html">API</a> · <a href="trivia.html">Trivia &amp; quiz</a></p></footer>
+</main>
+<footer><p class="footer-more"><a href="timeline.html">Timeline</a><a href="upgrades.html">Upgrade notes</a><a href="support.html">Lifecycle</a><a href="features.html">Features</a><a href="api.html">API</a><a href="feed.xml">RSS</a><a href="feed.json">JSON Feed</a><a href="trivia.html">Trivia</a></p>Data from the IGEL KB release notes (UMS) and the IGEL App Portal changelogs (OS; dates are build dates). The KB lists UMS 12.06.120 as 2024-01-16, which is corrected here to 2025-01-16. Snippets marked ⚠ need verification. Not affiliated with IGEL Technology. Press / to search.<br><a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md" target="_blank" rel="noopener">IGEL Knowledge v0.7.0</a> · <span id="gen"></span> · <a class="repo-source" href="https://github.com/erikgraa/igel-knowledge" target="_blank" rel="noopener">https://github.com/erikgraa/igel-knowledge</a>
+<nav class="footer-tools" aria-label="Resources"><span class="footer-blog"><span aria-hidden="true">&#9997;</span><a class="blog-link" href="https://blog.graa.dev" target="_blank" rel="noopener" title="Erik's blog">blog.graa.dev</a></span></nav></footer>
 
 <script src="data.js"></script>
 <script src="freshness.js"></script>
 <script src="search.js"></script>
 <script src="urgency.js"></script>
-<script src="home.js"></script>
 <script src="builds.js"></script>
 <script src="checker.js"></script>
+<script src="estate.js"></script>
 <script src="mybuild.js"></script>
 </body>
 </html>

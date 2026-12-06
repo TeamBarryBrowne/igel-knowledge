@@ -14,7 +14,7 @@
     document.title = 'IGEL Knowledge: releases';
     $('releaseTabs').hidden = true;
     const head = $('releaseHead');
-    head.append(el('h2', 'Pick a release'), el('p', 'Latest build on each track. Every build is also listed on the timeline and in issue search.', 'sub'));
+    head.append(el('h2', 'Pick a release'), el('p', 'Latest build on each track. Every build is also listed under Releases and in issue search.', 'sub'));
     const grid = el('div', '', 'status-tiles');
     for (const t of B.TRACKS) {
       const x = B.latestOn(t);
@@ -32,12 +32,13 @@
   }
 
   const track = B.trackOf(r);
+  $('relPrompt')?.append(' ', el('span', `--id ${r.id}`, 'flag'));
   const featured = window.IGEL.featured.find(f => f.id === r.id);
   const siblings = B.onTrack(track).slice().sort(B.cmp);
   const at = siblings.indexOf(r), prev = siblings[at - 1], next = siblings[at + 1];
   const isLatest = B.latestOn(track) === r;
   document.title = `${r.name} · IGEL Knowledge`;
-  $('crumb').append(' › ', link(B.NAME[track], `timeline.html${['os','lts','ums'].includes(track) ? '#' + r.product : ''}`), ' › ', el('span', B.label(r)));
+  $('crumb').append(' › ', link(B.NAME[track], `releases.html?product=${track}`), ' › ', el('span', B.label(r)));
 
   // ---------- header ----------
   const head = $('releaseHead');
@@ -54,7 +55,7 @@
   if (prev && next) nav.append(' · ');
   if (next) nav.append('Next: ', link(B.label(next), `release.html?id=${encodeURIComponent(next.id)}`), ' →');
   const actions = el('div', '', 'ractions');
-  actions.append(link('Check my build against this', `index.html?build=${encodeURIComponent(r.id)}#check`));
+  actions.append(link('Track this build', `index.html?build=${encodeURIComponent(r.id)}#check`));
   if (r.url) actions.append(link('Official release notes ↗', r.url, true));
   actions.lastElementChild.classList.add('primary');
   const top = el('div', '', 'rhead');
@@ -121,7 +122,7 @@
     li.append(el('small', ` ${x.date || ''}`));
     ul.append(li);
   }
-  near.append(ul, link('Full timeline →', 'timeline.html'));
+  near.append(ul, link('All releases →', `releases.html?product=${track}`));
   side.append(near);
 
   const src = el('section', '', 'panel');

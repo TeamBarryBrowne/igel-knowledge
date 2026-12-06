@@ -74,5 +74,41 @@
     return s;
   }
 
-  window.IGELBuilds = {all, byId, NAME, ICON, KIND, TRACKS, cmp, trackOf, label, onTrack, latestOn, noticeStatus, statusFor, load, el, buildChip, severity, announcedFixes};
+  // Tracked builds ("my estate"): a list of release ids in localStorage. The single-build key of
+  // earlier versions is migrated on first read.
+  const LIST = 'igel-knowledge.myBuilds', ONE = 'igel-knowledge.myBuild';
+  function tracked() {
+    let ids = null;
+    try {
+      ids = JSON.parse(localStorage.getItem(LIST) || 'null');
+      if (!Array.isArray(ids)) { const one = localStorage.getItem(ONE); ids = one ? [one] : []; }
+    } catch { ids = []; }
+    return [...new Set(ids)].map(id => byId.get(id)).filter(Boolean);
+  }
+  function setTracked(list) {
+    try { localStorage.setItem(LIST, JSON.stringify([...new Set(list.map(b => b.id))])); localStorage.removeItem(ONE); } catch {}
+    dispatchEvent(new Event('igel-tracked'));
+  }
+  const track = build => { if (!tracked().includes(build)) setTracked([...tracked(), build]); };
+  const untrack = build => setTracked(tracked().filter(b => b !== build));
+
+  // Everything the estate needs about one build: where it stands and what upgrading to the latest build on its track closes.
+  function summary(build, notices) {
+    const t = trackOf(build);
+    let target = latestOn(t);
+    if (!target || cmp(target, build) < 0) target = build;
+    const statuses = statusFor(build, notices);
+    const open = statuses.filter(s => s.status === 'open'), unnamed = statuses.filter(s => s.status === 'unnamed');
+    const upToDate = target === build;
+    const closed = upToDate ? [] : open.filter(s => noticeStatus(target, s.notice)?.status === 'fixed');
+    const behind = onTrack(t).filter(x => cmp(x, build) > 0).length;
+    return {build, track:t, target, upToDate, statuses, open, unnamed, closed, behind};
+  }
+  const SHORT = {os:'OS', lts:'LTS', ums:'UMS', icg:'ICG', imh:'IMH', imc:'IMC', dualboot:'DB'};
+  function tileIcon(t) {
+    const s = el('span', SHORT[t] || t, `tile-ico product-${t}`); s.setAttribute('aria-hidden', 'true'); return s;
+  }
+
+  window.IGELBuilds = {all, byId, NAME, ICON, KIND, TRACKS, SHORT, cmp, trackOf, label, onTrack, latestOn, noticeStatus, statusFor, load, el, buildChip, severity, announcedFixes,
+    tracked, setTracked, track, untrack, summary, tileIcon};
 })();

@@ -16,7 +16,7 @@
     for (const h of r.lesserHighlights || []) {
       items.push({type: 'highlight', title: h.text, sub: `${r.name} · ${h.area}`,
         security: /security (?:fix|issue)|\bCVE-\d{4}-/i.test(`${h.area} ${h.text}`),
-        href: `timeline.html#${r.id}`, hay: `${r.name} ${h.area} ${h.text}`.toLowerCase(), w: 1});
+        href: `release.html?id=${encodeURIComponent(r.id)}`, hay: `${r.name} ${h.area} ${h.text}`.toLowerCase(), w: 1});
     }
     items.push({type: r.product, title: r.name,
       badge: r.latest ? 'LATEST' : r.latestLts ? 'LATEST LTS' : '', status: r.support && r.support.status,

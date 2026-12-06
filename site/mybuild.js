@@ -1,30 +1,30 @@
+// Header chip: how many builds are tracked and how many notices are open on them.
 (() => {
   const chip = document.getElementById('myBuild');
   const B = window.IGELBuilds;
   if (!chip || !B) return;
-  const SHORT = {os:'OS', lts:'OS', ums:'UMS', icg:'ICG', imh:'IMH', imc:'IMC', dualboot:'Dual Boot'};
   async function refresh() {
-    let id = '';
-    try { id = localStorage.getItem('igel-knowledge.myBuild') || ''; } catch {}
-    const build = B.byId.get(id);
+    const list = B.tracked();
     chip.replaceChildren();
-    if (!build) {
-      chip.textContent = 'Choose my build';
-      chip.href = 'index.html#check';
+    chip.href = 'index.html#estate';
+    if (!list.length) {
+      chip.textContent = 'Track my builds';
       chip.classList.remove('set');
+      chip.title = 'Choose the IGEL builds you run';
       return;
     }
-    chip.href = `index.html?build=${encodeURIComponent(build.id)}#check`;
     chip.classList.add('set');
-    chip.append(B.el('span', 'My build', 'k'), ` ${SHORT[B.trackOf(build)]} ${B.label(build)}`);
+    chip.append(B.el('span', 'tracking', 'k'), list.length === 1 ? ` ${B.SHORT[B.trackOf(list[0])]} ${B.label(list[0])}` : ` ${list.length} builds`);
     try {
-      const statuses = B.statusFor(build, await B.load('advisories'));
-      const open = statuses.filter(s => s.status === 'open').length, unnamed = statuses.filter(s => s.status === 'unnamed').length;
-      chip.append(B.el('span', open ? `${open} open` : unnamed ? `${unnamed} no fix named` : '✓', open ? 'count bad' : unnamed ? 'count warn' : 'count ok'));
-      chip.title = open ? `${open} security notice${open === 1 ? '' : 's'} not fixed in this build` :
-        unnamed ? `${unnamed} newer notice${unnamed === 1 ? '' : 's'} name no fix build for this track` : 'No security notice names a newer fix';
+      const notices = await B.load('advisories');
+      let open = 0, unnamed = 0;
+      for (const b of list) { const s = B.summary(b, notices); open += s.open.length; unnamed += s.unnamed.length; }
+      chip.append(B.el('span', open ? `${open} open` : unnamed ? `${unnamed} no fix` : '✓', open ? 'count bad' : unnamed ? 'count warn' : 'count ok'));
+      chip.title = open ? `${open} security notice${open === 1 ? '' : 's'} not fixed on your tracked builds (counted per build)` :
+        unnamed ? `${unnamed} newer notice${unnamed === 1 ? '' : 's'} name no fix build for your tracks` : 'No security notice names a newer fix';
     } catch {}
   }
   window.IGELMyBuild = {refresh};
+  addEventListener('igel-tracked', refresh);
   refresh();
 })();
