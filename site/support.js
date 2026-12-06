@@ -31,7 +31,7 @@ function render(){
       return [`<li class="compat-event ${esc(s.compatibilityChange || '')}">
         <div class="compat-when"><time datetime="${esc(f.date)}">${fmt(f.date)}</time><span class="build-badge product-${f.product}">${f.product.toUpperCase()} ${esc(f.version)}</span></div>
         <div class="compat-card"><span class="compat-type"><b aria-hidden="true">${symbol}</b> ${label}</span>
-        <h3><a href="index.html#${esc(f.id)}/${i+1}">${esc(s.title)}</a></h3><p>${esc(s.what)}</p></div>
+        <h3><a href="release.html?id=${encodeURIComponent(f.id)}">${esc(s.title)}</a></h3><p>${esc(s.what)}</p></div>
       </li>`];
     })).join('');
   $('compatibility').hidden = !$('platformChanges').childElementCount;

@@ -152,7 +152,7 @@
     body.append(document.createElement('hr'));
     link('Official release notes', s.source || first.url);
     if (f.slides.length) {
-      body.append(' · '); link('Full highlight →', `index.html#${f.id}/${i+1}`);
+      body.append(' · '); link('Release page →', `release.html?id=${encodeURIComponent(f.id)}`);
     }
     dialog.showModal();
   }

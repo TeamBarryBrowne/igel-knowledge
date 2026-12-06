@@ -34,7 +34,7 @@
 </header>
 
 <div class="wrap">
-  <section data-views="default" class="checker" id="check" aria-labelledby="checkTitle">
+  <section class="checker" id="check" aria-labelledby="checkTitle">
     <div class="check-ask">
       <div class="check-intro"><h1 id="checkTitle">What am I missing on my build?</h1>
         <p>Pick your product and the build you run. See which security notices are still open on it, what was fixed since, and what to read before upgrading.</p></div>
@@ -45,64 +45,23 @@
     </div>
     <div class="check-answer" id="checkAnswer" aria-live="polite" hidden></div>
   </section>
-  <nav class="subpages kb-chips" data-section="highlights" aria-label="Highlights pages">
-    <a class="chip" href="index.html">Latest releases</a>
-    <a class="chip" href="index.html?view=featured">Featured releases</a>
-  </nav>
   <div class="filters" id="filters">
     <button class="chip active" data-f="all">All releases</button>
     <button class="chip" data-f="os">IGEL OS 12</button>
     <button class="chip" data-f="ums">UMS 12</button>
-    <button data-views="featured" class="chip" data-f="icg">☁️ Cloud Gateway</button>
-    <button data-views="featured" class="chip" data-f="imh">🧰 Managed Hypervisor</button>
-    <button data-views="featured" class="chip" data-f="imc">📦 Managed Containers</button>
-    <button data-views="featured" class="chip" data-f="dualboot">🔁 Dual Boot</button>
   </div>
 
   <div class="eos-alerts" id="eosAlerts"></div>
-  <div data-views="default">
   <div class="sect">Latest releases</div>
   <div class="latest-row" id="latest"></div>
-  </div>
-
-  <div data-views="featured">
-  <div class="feature-heading"><div class="sect">Featured releases</div><a class="chip" id="allFeatures" href="features.html">Show all features →</a></div>
-  <button class="chip" id="olderHighlights" aria-expanded="false" aria-controls="groups" hidden>Show older releases</button>
-  <div class="groups" id="groups"></div>
-
-  <section class="highlight-picker" aria-labelledby="relTitle">
-    <div class="deck-head"><h2 id="relTitle"></h2><span class="date" id="relDate"></span></div>
-    <p>Choose a highlight to see what changed.</p>
-    <div class="highlight-badges" id="highlightBadges"></div>
-  </section>
-  <div class="stage">
-    <section class="deck" id="deck" aria-label="Highlight details" aria-roledescription="carousel" hidden>
-      <div class="progress" id="progress"></div>
-      <div id="slides"></div>
-      <div class="nav">
-        <div class="dots" id="dots"></div>
-        <div class="arrows"><button id="prev" aria-label="Previous">&#8592;</button><button id="next" aria-label="Next">&#8594;</button></div>
-      </div>
-    </section>
-    <aside>
-      <section class="panel" id="securityHighlight" hidden></section>
-      <section class="panel" id="lesserHighlights" hidden><h4>Also in this release</h4><div></div></section>
-      <div class="panel"><h4>🧱 Under the hood</h4><div class="stack" id="stack"></div></div>
-      <div class="panel"><h4>📄 Source</h4><div id="source" style="font-size:13px"></div></div>
-    </aside>
-  </div>
-  </div>
 </div>
-<footer>Data from the IGEL KB release notes (UMS) and the IGEL App Portal changelogs (OS; dates are build dates). The KB lists UMS 12.06.120 as 2024-01-16, which is corrected here to 2025-01-16. Snippets marked ⚠ need verification. Not affiliated with IGEL Technology. Use ← → to flip slides, / to search.<br><a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md" target="_blank" rel="noopener">IGEL Knowledge v0.7.0</a> · <span id="gen"></span> · <a class="repo-source" href="https://github.com/erikgraa/igel-knowledge" target="_blank" rel="noopener">https://github.com/erikgraa/igel-knowledge</a>
+<footer>Data from the IGEL KB release notes (UMS) and the IGEL App Portal changelogs (OS; dates are build dates). The KB lists UMS 12.06.120 as 2024-01-16, which is corrected here to 2025-01-16. Snippets marked ⚠ need verification. Not affiliated with IGEL Technology. Press / to search.<br><a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md" target="_blank" rel="noopener">IGEL Knowledge v0.7.0</a> · <span id="gen"></span> · <a class="repo-source" href="https://github.com/erikgraa/igel-knowledge" target="_blank" rel="noopener">https://github.com/erikgraa/igel-knowledge</a>
 <nav class="footer-tools" aria-label="Resources"><span class="footer-blog"><span aria-hidden="true">&#9997;</span><a class="blog-link" href="https://blog.graa.dev" target="_blank" rel="noopener" title="Erik's blog">blog.graa.dev</a></span></nav><p class="footer-links"><a href="feed.xml">RSS</a> · <a href="feed.json">JSON Feed</a> · <a href="api.html">API</a> · <a href="trivia.html">Trivia &amp; quiz</a></p></footer>
 
 <script src="data.js"></script>
 <script src="freshness.js"></script>
 <script src="search.js"></script>
-<script src="snippets.js"></script>
 <script src="urgency.js"></script>
-<script src="lesser-highlights.js"></script>
-<script src="subpages.js"></script>
 <script src="home.js"></script>
 <script src="builds.js"></script>
 <script src="checker.js"></script>

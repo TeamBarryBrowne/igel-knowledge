@@ -11,23 +11,28 @@
   let stored = '';
   try { stored = localStorage.getItem(STORE) || ''; } catch {}
   let build = B.byId.get(params.get('build')) || B.byId.get(stored) || null;
-  let track = build ? B.trackOf(build) : 'os';
+  let product = build ? build.product : 'os';
 
   const tracks = $('checkTrack'), select = $('checkBuild'), answer = $('checkAnswer');
-  for (const t of B.TRACKS) {
+  for (const t of B.TRACKS.filter(t => t !== 'lts')) {
     if (!B.onTrack(t).length) continue;
-    const b = el('button', '', `chip product-${t === 'lts' ? 'os' : t}`); b.type = 'button'; b.value = t;
+    const b = el('button', '', `chip product-${t}`); b.type = 'button'; b.value = t;
     const icon = el('span', B.ICON[t]); icon.setAttribute('aria-hidden', 'true');
     b.append(icon, ' ', B.NAME[t]);
-    b.onclick = () => { if (track !== t) { track = t; build = null; fill(); run(true); } };
+    b.onclick = () => { if (product !== t) { product = t; build = null; fill(); run(true); } };
     tracks.append(b);
   }
 
   function fill() {
-    tracks.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.value === track)));
+    tracks.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.value === product)));
     select.replaceChildren(new Option('Choose your installed build…', ''));
-    for (const x of B.onTrack(track).slice().sort((a, b) => B.cmp(b, a))) {
-      select.add(new Option(`${B.label(x)}${x.date ? ' · ' + x.date : ''}`, x.id, false, x === build));
+    const groups = product === 'os' ? [['os', 'Stable'], ['lts', 'LTS (long-term support)']] : [[product, '']];
+    for (const [t, heading] of groups) {
+      const parent = heading ? select.appendChild(Object.assign(document.createElement('optgroup'), {label: heading})) : select;
+      for (const x of B.onTrack(t).slice().sort((a, b) => B.cmp(b, a))) {
+        const option = new Option(`${B.label(x)}${x.date ? ' · ' + x.date : ''}`, x.id, false, x === build);
+        parent.append(option);
+      }
     }
   }
   select.onchange = () => { build = B.byId.get(select.value) || null; run(true); };
@@ -92,6 +97,7 @@
     }
     if (mine !== token) return;
 
+    const track = B.trackOf(build);
     let target = B.latestOn(track);
     if (!target || B.cmp(target, build) < 0) target = build;
     const upToDate = target === build;
@@ -112,6 +118,8 @@
       strong.textContent = `${B.label(build)} is the latest ${B.NAME[track]} build in the catalog.`;
       verdict.append(strong);
       if (open.length) verdict.append(` ${open.length} notice${open.length === 1 ? ' names a fix' : 's name fixes'} not yet in the catalog.`);
+      if (unnamed.length) verdict.append(` ${unnamed.length} newer notice${unnamed.length === 1 ? ' names' : 's name'} no fix build for this track; see below.`);
+      if (!open.length && unnamed.length) verdict.className = 'verdict warn';
     } else {
       strong.textContent = open.length ? `${open.length} security notice${open.length === 1 ? ' is' : 's are'} not fixed in ${B.label(build)}.` :
         `No security notice names a fix newer than ${B.label(build)}.`;
@@ -131,6 +139,7 @@
     if (open.length) out.append(el('h3', 'Open on your build', 'sect'), noticeRows(open, upToDate ? null : target));
     if (unnamed.length) {
       const d = el('details', '', 'earlier');
+      d.open = !open.length;
       d.append(el('summary', `Newer notices with no fix build named (${unnamed.length})`), noticeRows(unnamed));
       out.append(d);
     }

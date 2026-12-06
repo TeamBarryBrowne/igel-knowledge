@@ -46,7 +46,6 @@ const dots = p => visible(p).filter(r => r.kind!=='hotfix' || year!=='all' || $(
 const supp = () => $('supp').checked;
 const spill = r => supp() ? `<span class="pill ${r.support.status}" title="${esc(lineById[r.product+'-'+r.support.line].note)}">${STATUS[r.support.status]}</span>` : '';
 const badges = r => `${r.latest?'<span class="badge latest">LATEST</span>':''}${r.latestLts?'<span class="badge latest">LATEST LTS</span>':''}${spill(r)}`;
-const link = r => r.featured ? `index.html#${r.id}/1` : r.url;
 const cveSearch = r => `issues.html?release=${encodeURIComponent(r.id)}&amp;kind=fixed&amp;security=1&amp;query=CVE-`;
 const advisoriesFor = r => `advisories.html?version=${encodeURIComponent(r.id)}`;
 const issueLink = r => `${window.IGELFixBadge(r)?.outerHTML || ''} <a href="issues.html?release=${encodeURIComponent(r.id)}" aria-label="Issues for ${esc(r.name)}">issues</a> · ${
@@ -123,8 +122,8 @@ function render(){
         const rows = visible(p).filter(r => r.date.startsWith(y) && !folded(r));
         return `<div class="list ${p}"><h3>${LABEL[p]}</h3>${rows.length ? rows.map(r =>
           `<div class="item ${r.kind}" id="${r.id}"><span class="d">${r.date}</span><span><a class="v" href="release.html?id=${encodeURIComponent(r.id)}">${esc(r.label)}</a>${
-            r.kind==='major'?'<span class="badge major">FEATURE</span>':''}${r.lts?'<span class="badge lts">LTS</span>':''}${badges(r)}${r.featured?`<a class="badge feat" href="${link(r)}" aria-label="Open slideshow for ${esc(r.name)}">SLIDESHOW</a>`:''}</span>${
-            `<span>${issueLink(r)} · <a href="${link(r)}"${r.featured?'':' target="_blank" rel="noopener"'}>${r.featured?'slideshow →':'notes ↗'}</a></span>`}${window.IGELUrgency(r).outerHTML}${highlights(r)}${prs(r)}</div>`).join('')
+            r.kind==='major'?'<span class="badge major">FEATURE</span>':''}${r.lts?'<span class="badge lts">LTS</span>':''}${badges(r)}</span>${
+            `<span>${issueLink(r)} · <a href="${esc(r.url)}" target="_blank" rel="noopener">notes ↗</a></span>`}${window.IGELUrgency(r).outerHTML}${highlights(r)}${prs(r)}</div>`).join('')
           : '<div class="empty">No releases</div>'}</div>`;
       }).join('')
     }</div></section>`;
@@ -147,7 +146,7 @@ function reveal(r){
 $('lanes').addEventListener('mouseover', e => {
   const b = e.target.closest('.tl-dot'); if (!b) return;
   const r = byId[b.dataset.id], box = $('tl').getBoundingClientRect(), bb = b.getBoundingClientRect();
-  $('tip').innerHTML = `<b>${esc(r.name)}</b> · ${fmt(r.date)}${r.featured?' · ✨ slideshow':''}${supp()?' · '+STATUS[r.support.status]+' line':''}`;
+  $('tip').innerHTML = `<b>${esc(r.name)}</b> · ${fmt(r.date)}${r.featured?' · curated highlights':''}${supp()?' · '+STATUS[r.support.status]+' line':''}`;
   $('tip').style.left = (bb.left-box.left+bb.width/2)+'px'; $('tip').style.top = (bb.top-box.top)+'px';
   $('tip').style.display = 'block';
 });
@@ -155,7 +154,6 @@ $('lanes').addEventListener('mouseout', () => $('tip').style.display = 'none');
 $('lanes').addEventListener('click', e => {
   const b = e.target.closest('.tl-dot'); if (!b) return;
   const r = byId[b.dataset.id];
-  if (r.featured) { location.href = link(r); return; }
   reveal(r); syncHash();
 });
 $('filters').addEventListener('click', e => {

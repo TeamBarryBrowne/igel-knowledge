@@ -55,7 +55,6 @@
   if (next) nav.append('Next: ', link(B.label(next), `release.html?id=${encodeURIComponent(next.id)}`), ' →');
   const actions = el('div', '', 'ractions');
   actions.append(link('Check my build against this', `index.html?build=${encodeURIComponent(r.id)}#check`));
-  if (featured) actions.append(link('✨ Slideshow', `index.html?view=featured#${r.id}`));
   if (r.url) actions.append(link('Official release notes ↗', r.url, true));
   actions.lastElementChild.classList.add('primary');
   const top = el('div', '', 'rhead');
@@ -143,14 +142,35 @@
     return el('p', 'Loading…', 'callout');
   }
 
+  function highlight(s) {
+    const card = el('details', '', 'panel hl-item');
+    const sum = el('summary');
+    sum.append(el('span', s.area, 'kicker'), el('strong', s.title), el('span', s.what, 'hl-what'));
+    card.append(sum);
+    if (s.why) { const p = el('p'); p.append(el('b', 'Why it matters: '), s.why); card.append(p); }
+    for (const h of s.history || []) {
+      const later = B.byId.get(h.release), p = el('p', '', 'callout');
+      p.append(el('b', `${h.change} in `), later ? link(B.label(later), `release.html?id=${encodeURIComponent(later.id)}`) : h.release, `: ${h.detail}`);
+      card.append(p);
+    }
+    for (const e of s.enable || []) {
+      const block = el('div', '', 'hl-enable');
+      const head = el('div', '', 'hl-enable-head');
+      const copy = el('button', 'Copy', 'chip'); copy.type = 'button';
+      copy.onclick = () => window.IGELSnippets.copy(copy, e.code);
+      head.append(el('span', e.label === 'Warning' ? '⚠️ Warning' : `How to enable · ${e.label}`), copy);
+      block.append(head, window.IGELSnippets.menuGuide(e) || el('pre', e.code));
+      card.append(block);
+    }
+    if (s.note) card.append(el('p', s.note, 'callout'));
+    return card;
+  }
+
   function highlights() {
     const box = el('div', '', 'hl-grid');
     if (featured) {
-      for (const s of featured.slides) {
-        const card = el('article', '', 'panel');
-        card.append(el('span', s.area, 'kicker'), el('h4', s.title), el('p', s.what));
-        box.append(card);
-      }
+      box.className = 'hl-list';
+      for (const s of featured.slides) box.append(highlight(s));
     } else if (r.highlights?.length) {
       for (const h of r.highlights) { const card = el('article', '', 'panel'); card.append(el('h4', h)); box.append(card); }
     } else if (r.lesserHighlights?.length) {

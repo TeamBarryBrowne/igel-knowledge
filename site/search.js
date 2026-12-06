@@ -20,7 +20,7 @@
     }
     items.push({type: r.product, title: r.name,
       badge: r.latest ? 'LATEST' : r.latestLts ? 'LATEST LTS' : '', status: r.support && r.support.status,
-      sub: [r.date, r.kind === 'major' ? 'feature release' : r.kind, r.lts && 'LTS', r.featured && '✨ slideshow'].filter(Boolean).join(' · '),
+      sub: [r.date, r.kind === 'major' ? 'feature release' : r.kind, r.lts && 'LTS', r.featured && 'curated highlights'].filter(Boolean).join(' · '),
       href: `release.html?id=${encodeURIComponent(r.id)}`,
       hay: `${r.name} ${r.label} ${r.version} ${r.date} ${r.product === 'ums' ? 'ums' : 'os'} ${r.lts ? 'lts' : ''} ${r.latest || r.latestLts ? 'latest newest current' : ''} ${r.support ? r.support.status + ' support' : ''}`.toLowerCase(), w: 1});
   }
@@ -41,7 +41,7 @@
   }
   for (const f of featured) {
     f.slides.forEach((s, i) => {
-      const href = `index.html#${f.id}/${i + 1}`, where = `${NAME[f.product]} ${f.version}`;
+      const href = `release.html?id=${encodeURIComponent(f.id)}`, where = `${NAME[f.product]} ${f.version}`;
       items.push({type: 'slide', title: s.title, sub: `${where} · ${s.area}`, href,
         hay: `${s.title} ${s.area} ${where}`.toLowerCase(), w: 2});
       for (const k of keysOf(s.enable.map(e => e.code).join('\n'))) {
